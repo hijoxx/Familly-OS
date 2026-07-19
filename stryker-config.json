@@ -1,0 +1,57 @@
+{
+  "$schema": "https://raw.githubusercontent.com/stryker-mutator/stryker-net/master/src/Stryker.Core/Stryker.Core/stryker-schema.json",
+  "stryker-config": {
+    "project-info": {
+      "name": "FamilyOs",
+      "module": "FamilyOs"
+    },
+    "reporters": [
+      "json",
+      "html",
+      "progress",
+      "cleartext"
+    ],
+    "verbosity": "info",
+    "mutate": [
+      "**/*.cs",
+      "!**/obj/**",
+      "!**/bin/**",
+      "!**/*Tests*/**",
+      "!**/*Test*/**",
+      "!**/Migrations/**",
+      "!**/AssemblyInfo.cs",
+      "!**/GlobalUsings.cs",
+      "!**/Aspire/**",
+      "!**/Api/**",
+      "!**/Providers/**",
+      "!**/*.Infrastructure/**",
+      "!**/Kernel.Shared/**/Mediator/**",
+      "!**/Kernel.Shared/**/Outbox/**",
+      "!**/Kernel.Shared/**/Localization/**",
+      "!**/Kernel.Shared/**/Hateoas/**",
+      "!**/Kernel.Shared/**/DependencyInjection/**",
+      "!**/Kernel.Shared/**/UtcDateTimeProvider.cs",
+      "!**/Errors/*Translations.cs"
+    ],
+    "ignore-mutations": [
+      "string",
+      "linq"
+    ],
+    "ignore-methods": [
+      "ToString",
+      "GetHashCode",
+      "Equals"
+    ],
+    "solution": "FamilyOs.slnx",
+    "since": {
+      "enabled": false
+    },
+    "concurrency": 4,
+    "thresholds": {
+      "high": 80,
+      "low": 60,
+      "break": 50
+    },
+    "mutation-level": "Standard"
+  }
+}

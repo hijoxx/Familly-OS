@@ -1,0 +1,57 @@
+name: 'Diff coverage gate'
+description: >-
+  Fail the build when test coverage on the lines changed in a pull request is
+  below the threshold. Reads Cobertura reports and diffs against the base branch.
+
+inputs:
+  coverage-reports:
+    description: 'Glob(s) of Cobertura XML reports, relative to the repo root. Space-separated for multiple.'
+    required: true
+  base-ref:
+    description: 'Base branch name to diff against (e.g. github.base_ref).'
+    required: true
+  threshold:
+    description: 'Minimum percent coverage required on changed lines.'
+    required: false
+    default: '90'
+
+runs:
+  using: composite
+  steps:
+    - name: Setup Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.11'
+
+    - name: Install diff-cover
+      shell: bash
+      run: python -m pip install --quiet "diff-cover~=9.2"
+
+    - name: Fetch base branch
+      shell: bash
+      env:
+        BASE_REF: ${{ inputs.base-ref }}
+      run: |
+        if [ -f "$(git rev-parse --git-dir)/shallow" ]; then
+          git fetch --no-tags --unshallow origin "$BASE_REF"
+        else
+          git fetch --no-tags origin "$BASE_REF"
+        fi
+
+    - name: Enforce coverage on changed lines
+      shell: bash
+      env:
+        REPORTS: ${{ inputs.coverage-reports }}
+        BASE_REF: ${{ inputs.base-ref }}
+        THRESHOLD: ${{ inputs.threshold }}
+      run: |
+        shopt -s globstar nullglob
+        files=( $REPORTS )
+        if [ ${#files[@]} -eq 0 ]; then
+          echo "::error::No Cobertura coverage reports matched: $REPORTS"
+          exit 1
+        fi
+        echo "Coverage reports: ${files[*]}"
+        diff-cover "${files[@]}" \
+          --compare-branch "origin/$BASE_REF" \
+          --fail-under "$THRESHOLD"

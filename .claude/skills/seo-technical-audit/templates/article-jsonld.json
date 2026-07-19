@@ -1,0 +1,37 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": "https://example.com/blog/article-slug#article",
+  "headline": "The Article Headline (≤ 110 chars)",
+  "description": "One-sentence summary of the article.",
+  "image": [
+    "https://example.com/images/hero-1x1.jpg",
+    "https://example.com/images/hero-4x3.jpg",
+    "https://example.com/images/hero-16x9.jpg"
+  ],
+  "datePublished": "2026-05-15T09:00:00+02:00",
+  "dateModified": "2026-05-15T09:00:00+02:00",
+  "author": {
+    "@type": "Person",
+    "@id": "https://example.com/authors/jane-doe#person",
+    "name": "Jane Doe",
+    "url": "https://example.com/authors/jane-doe",
+    "sameAs": [
+      "https://www.linkedin.com/in/janedoe/",
+      "https://twitter.com/janedoe"
+    ]
+  },
+  "publisher": {
+    "@type": "Organization",
+    "@id": "https://example.com/#organization",
+    "name": "Example Brand",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://example.com/logo.png"
+    }
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://example.com/blog/article-slug"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": "https://example.com/#organization",
+  "name": "Example Brand",
+  "legalName": "Example Brand SAS",
+  "alternateName": "Example",
+  "url": "https://example.com",
+  "logo": {
+    "@type": "ImageObject",
+    "url": "https://example.com/logo.png",
+    "width": 512,
+    "height": 512
+  },
+  "image": "https://example.com/og-image.png",
+  "description": "One-sentence description of what Example Brand does.",
+  "foundingDate": "2024-01-15",
+  "founders": [
+    {
+      "@type": "Person",
+      "@id": "https://example.com/about/jane-doe#person",
+      "name": "Jane Doe",
+      "jobTitle": "Co-founder & CEO",
+      "sameAs": [
+        "https://www.linkedin.com/in/janedoe/",
+        "https://twitter.com/janedoe",
+        "https://www.wikidata.org/wiki/Q987654"
+      ]
+    }
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Paris",
+    "addressCountry": "FR"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/company/example-brand",
+    "https://twitter.com/example_brand",
+    "https://www.instagram.com/example_brand/",
+    "https://www.crunchbase.com/organization/example-brand",
+    "https://www.wikidata.org/wiki/Q123456",
+    "https://en.wikipedia.org/wiki/Example_Brand",
+    "https://github.com/example-brand",
+    "https://www.youtube.com/@example-brand",
+    "https://www.producthunt.com/products/example-brand"
+  ],
+  "contactPoint": [
+    {
+      "@type": "ContactPoint",
+      "contactType": "customer support",
+      "email": "support@example.com",
+      "areaServed": "Worldwide",
+      "availableLanguage": ["en", "fr", "es"]
+    },
+    {
+      "@type": "ContactPoint",
+      "contactType": "press",
+      "email": "press@example.com"
+    }
+  ]
+}

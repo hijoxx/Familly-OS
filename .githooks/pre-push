@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# Pre-push hook: runs scripts/pre-pr-check.ps1 (encoding + EOL + SonarCloud).
+# Bypass for emergencies:  git push --no-verify
+# Skip individual checks:  SKIP_SONAR=1 git push      (also SKIP_ENCODING / SKIP_EOL)
+
+set -e
+
+# Resolve repo root regardless of the directory git invokes the hook from.
+ROOT="$(git rev-parse --show-toplevel)"
+SCRIPT="$ROOT/scripts/pre-pr-check.ps1"
+
+if [ ! -f "$SCRIPT" ]; then
+    echo "pre-push: $SCRIPT missing. Aborting push." >&2
+    echo "pre-push: restore scripts/pre-pr-check.ps1 or bypass explicitly with 'git push --no-verify'." >&2
+    exit 1
+fi
+
+# Pick a PowerShell binary. Prefer pwsh (cross-platform) over powershell.exe.
+if command -v pwsh >/dev/null 2>&1; then
+    PS=pwsh
+elif command -v powershell >/dev/null 2>&1; then
+    PS=powershell
+elif command -v powershell.exe >/dev/null 2>&1; then
+    PS=powershell.exe
+else
+    echo "pre-push: no PowerShell binary found (need pwsh or powershell). Aborting push." >&2
+    echo "pre-push: install pwsh, or explicitly bypass with 'git push --no-verify'." >&2
+    exit 1
+fi
+
+# Detect whether anything is actually being pushed (skip empty / delete-only pushes).
+#
+# Note: git supplies the pushed refs on stdin (<local_ref> <local_sha> <remote_ref>
+# <remote_sha>), but we intentionally do not forward the SHAs to the PowerShell
+# script. The check script computes its scope as `BaseRef...HEAD` (default
+# `origin/main...HEAD`), which already covers the commits being pushed in the
+# overwhelmingly common case of `git push` on the checked-out branch. Honouring
+# arbitrary pushed SHAs would require teaching the check script to diff between
+# multiple ranges; not worth the complexity for a local hook. Use
+# `git push --no-verify` if you need to bypass.
+any_real=0
+while read -r local_ref local_sha remote_ref remote_sha; do
+    if [ -n "$local_sha" ] && [ "$local_sha" != "0000000000000000000000000000000000000000" ]; then
+        any_real=1
+    fi
+done
+
+if [ "$any_real" -eq 0 ]; then
+    exit 0
+fi
+
+exec "$PS" -NoProfile -ExecutionPolicy Bypass -File "$SCRIPT"

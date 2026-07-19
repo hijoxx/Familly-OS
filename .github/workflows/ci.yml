@@ -1,0 +1,72 @@
+name: CI
+
+# Build + unit tests (with coverage) for the .NET solution.
+# Runs on every push to the default branch and on every PR.
+# Additional test tiers (integration via Testcontainers, E2E, mutation) are
+# wired in as the corresponding projects land — see CLAUDE.md ("Testing Rules").
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+env:
+  DOTNET_VERSION: '10.0.x'
+  SOLUTION: 'FamilyOs.slnx'
+
+jobs:
+  build-test:
+    name: build & unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # diff-cover needs git history to diff against the base branch
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Guard — any .NET project yet?
+        id: guard
+        run: |
+          if git ls-files '*.csproj' | grep -q .; then
+            echo "has_projects=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_projects=false" >> "$GITHUB_OUTPUT"
+            echo "No .csproj found yet — skipping build/test (bootstrap state)."
+          fi
+
+      - name: Restore
+        if: steps.guard.outputs.has_projects == 'true'
+        run: dotnet restore ${{ env.SOLUTION }}
+
+      - name: Build
+        if: steps.guard.outputs.has_projects == 'true'
+        run: dotnet build ${{ env.SOLUTION }} --no-restore --configuration Release
+
+      - name: Unit tests with coverage
+        if: steps.guard.outputs.has_projects == 'true'
+        run: |
+          dotnet test ${{ env.SOLUTION }} \
+            --configuration Release --no-build \
+            --collect:"XPlat Code Coverage" --settings coverlet.runsettings \
+            --results-directory ./TestResults
+
+      - name: Enforce diff coverage (>= 90% on changed lines)
+        if: steps.guard.outputs.has_projects == 'true' && github.event_name == 'pull_request'
+        uses: ./.github/actions/diff-coverage
+        with:
+          coverage-reports: '**/TestResults/**/coverage.cobertura.xml'
+          base-ref: ${{ github.base_ref }}
+
+      - name: Upload test results
+        if: always() && steps.guard.outputs.has_projects == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: ./TestResults
+          if-no-files-found: ignore

@@ -1,0 +1,41 @@
+name: PR Title Lint
+
+# Stratégie squash-merge : le titre de la PR devient le message du commit final
+# sur la branche cible, et c'est le seul message qui finit dans l'historique.
+# Ce check Conventional Commits est le garde-fou non-contournable (un hook local
+# peut être passé avec --no-verify, pas ce check CI).
+
+on:
+  pull_request_target:
+    types: [opened, edited, reopened, synchronize, ready_for_review]
+
+permissions:
+  pull-requests: read
+
+jobs:
+  validate:
+    name: validate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate PR title against Conventional Commits
+        uses: amannn/action-semantic-pull-request@v5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          types: |
+            feat
+            fix
+            docs
+            style
+            refactor
+            perf
+            test
+            build
+            ci
+            chore
+            revert
+          requireScope: false
+          subjectPattern: ^(?![A-Z]).+$
+          subjectPatternError: |
+            Le sujet "{subject}" ne doit pas commencer par une majuscule.
+            Exemple attendu : "feat: ajoute la projection d'un créneau dans l'agenda scopé".

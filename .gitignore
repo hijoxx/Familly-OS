@@ -1,0 +1,82 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+*.userprefs
+*.sln.docstates
+*.DotSettings.user
+
+## Build results
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+!src/**/Logs/
+!src/**/Logs/**
+
+## NuGet
+*.nupkg
+*.snupkg
+**/[Pp]ackages/*
+!**/[Pp]ackages/build/
+
+## Visual Studio
+.vs/
+*.rsuser
+*.csproj.user
+*.dbmdl
+*.jfm
+
+## JetBrains Rider
+.idea/
+*.sln.iml
+
+## Stryker
+StrykerOutput/
+*stryker-output*.txt
+
+## Environment
+.env
+*.env.local
+
+## Claude Code (local settings)
+.claude/settings.local.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## Node (for React frontends)
+node_modules/
+dist/
+.vite/
+.turbo/
+
+## TypeScript compiled output emitted next to sources
+src/Web/**/src/**/*.js
+src/Web/**/src/**/*.js.map
+src/Web/**/src/**/*.d.ts
+src/Web/**/src/**/*.d.ts.map
+src/Web/**/tsconfig.tsbuildinfo
+## Hand-written declaration files (preserve)
+!src/Web/**/src/vite-env.d.ts
+
+## Test results
+TestResults/
+coverage/
+*.trx
+
+## SonarCloud
+.sonar/
+.sonarqube/
+/.claude/worktrees
+/.turbo/cache
