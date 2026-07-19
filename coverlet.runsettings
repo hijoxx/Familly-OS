@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat code coverage">
+        <Configuration>
+          <Format>opencover,cobertura</Format>
+          <Exclude>[*]*.Migrations.*,[*]*Tests*,[*.Infrastructure]*</Exclude>
+          <ExcludeByFile>**/Migrations/*.cs,**/Program.cs,**/AssemblyReference.cs,**/Errors/*Translations.cs,**/Mediator/**/*.cs,**/Outbox/**/*.cs,**/Localization/**/*.cs,**/Hateoas/**/*.cs,**/DependencyInjection/**/*.cs,**/Providers/**/*.cs,**/UtcDateTimeProvider.cs,**/*.g.cs</ExcludeByFile>
+          <SingleHit>false</SingleHit>
+          <UseSourceLink>true</UseSourceLink>
+          <IncludeTestAssembly>false</IncludeTestAssembly>
+          <SkipAutoProps>true</SkipAutoProps>
+          <DeterministicReport>false</DeterministicReport>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>
