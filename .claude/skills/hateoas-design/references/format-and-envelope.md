@@ -2,7 +2,7 @@
 
 ## Format choice
 
-| Format | Verdict for Wow | Why |
+| Format | Verdict for FamilyOs | Why |
 |---|---|---|
 | **HAL** (`_links` only) | OK for read-mostly resources | Standard, light. No actions/methods natively — extend with custom keys or drop. |
 | **Siren** (`links` + `actions`) | Closest to our need | First-class `actions` with `method`, `href`, `fields`. Verbose envelope, low tooling. |
@@ -10,7 +10,7 @@
 | **JSON-LD / Hydra** | No | Semantic-web heavy; over-engineered for an internal product API. |
 | **Custom envelope** (`_actions` map) | **Yes** | Small, explicit, generated from a single `IHateoasService`. Matches the "I want available actions on every page" intent. |
 
-## The Wow envelope
+## The FamilyOs envelope
 
 Resource responses opt in by adding two reserved keys at the root:
 

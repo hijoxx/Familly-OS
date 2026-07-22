@@ -1,13 +1,13 @@
 ---
 name: outbox-pattern
-description: Strict rules for Wow's transactional Outbox — IOutboxUnitOfWork, OutboxProcessor, OutboxCleanup. Covers the 10 hard rules (sealed, ILogger not Console, transactional dispatch boundary, retry policy, DLQ, observability, partial indexing, per-BC isolation), the audit checklist, and the failure modes that bit us in the 2026-05 debt audit. Use when touching anything under Kernel.Shared/Outbox or when adding a new BC that emits domain events.
+description: Strict rules for FamilyOs's transactional Outbox — IOutboxUnitOfWork, OutboxProcessor, OutboxCleanup. Covers the 10 hard rules (sealed, ILogger not Console, transactional dispatch boundary, retry policy, DLQ, observability, partial indexing, per-BC isolation), the audit checklist, and the operational-opacity failure modes an outbox is prone to. Use when touching anything under Kernel.Shared/Outbox or when adding a new BC that emits domain events.
 ---
 
-# Skill: Outbox pattern (Wow)
+# Skill: Outbox pattern (FamilyOs)
 
 **Focus:** make sure every domain event raised inside a transaction reaches its handler **exactly once and eventually**, with full observability and bounded retries. The Outbox is the most-critical infrastructure in a hexagonal + DDD system — if it leaks events, the system is silently broken.
 
-The May 2026 technical-debt audit found the Wow Outbox **functionally correct but operationally opaque**: `Console.WriteLine` in production, two non-`sealed` classes at the heart of the dispatch, `DateTime.UtcNow` baked into event timestamps. This skill is the standard to reach 9 / 10.
+The standard this skill enforces exists because an Outbox is easy to ship **functionally correct but operationally opaque**: `Console.WriteLine` instead of `ILogger`, non-`sealed` classes at the heart of the dispatch, `DateTime.UtcNow` baked into event timestamps instead of `ICurrentDateTimeProvider`. This skill is the bar to reach 9 / 10 — and it backs the FamilyOs platform invariant that the append-only journal (`TimeSlot` / `Task` / `Engagement` events) never silently drops an event.
 
 ---
 
@@ -16,7 +16,7 @@ The May 2026 technical-debt audit found the Wow Outbox **functionally correct bu
 1. **Domain events leave the aggregate via `RaiseDomainEvent(...)`**, never via direct repository or bus calls. The use case never knows the bus exists.
 2. **The unit of work is the trust boundary.** `IOutboxUnitOfWork.SaveChangesAsync(ct)` must persist the aggregate **and** the outbox row in the same database transaction. No "save then enqueue."
 3. **One outbox table per bounded-context schema.** No shared outbox. A BC's outbox must never reference another BC's events.
-4. **`ILogger<T>`, never `Console.*`.** Every log line is structured (`{MessageId}`, `{EventType}`, `{Context}`, `{RetryCount}`). The Aspire / OpenTelemetry pipeline catches them. **This is the rule the May 2026 audit caught violated in `OutboxProcessor.cs:91`, `OutboxProcessorHostedService.cs:38,49,63,83`, `OutboxCleanupHostedService.cs:30,41,54,72`.**
+4. **`ILogger<T>`, never `Console.*`.** Every log line is structured (`{MessageId}`, `{EventType}`, `{Context}`, `{RetryCount}`). The Aspire / OpenTelemetry pipeline catches them. **This is the rule most often violated — `Console.*` scattered through `OutboxProcessor.cs` and the hosted services instead of a structured logger.**
 5. **Every concrete Outbox class is `sealed`.** `OutboxMessage`, `OutboxProcessor`, `OutboxProcessorHostedService`, `OutboxCleanupHostedService`, `EfCoreOutboxRepository`, etc.
 6. **`OccurredOn` / `CreatedAt` / `ProcessedAt` come from `ICurrentDateTimeProvider`, never `DateTime.UtcNow` direct.** Tests must freeze time.
 7. **The dispatcher loop typed-catches.** `catch (Exception ex) when (ex is not OperationCanceledException)` — never swallow cancellation.
@@ -60,14 +60,14 @@ The May 2026 technical-debt audit found the Wow Outbox **functionally correct bu
 
 | Layer | File |
 |---|---|
-| Port (UoW) | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/IOutboxUnitOfWork.cs` |
-| Port (repo) | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/IOutboxRepository.cs` |
-| Port (dispatcher) | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/IEventDispatcher.cs` |
-| Domain event base | `src/Kernel.Shared/Wow.Kernel.Shared/{DomainEvent,BaseEvent}.cs` |
-| Outbox row | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/OutboxMessage.cs` |
-| Processor (logic) | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/OutboxProcessor.cs` |
-| Processor hosted | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/OutboxProcessorHostedService.cs` |
-| Cleanup hosted | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/OutboxCleanupHostedService.cs` |
+| Port (UoW) | `src/Kernel.Shared/Outbox/IOutboxUnitOfWork.cs` |
+| Port (repo) | `src/Kernel.Shared/Outbox/IOutboxRepository.cs` |
+| Port (dispatcher) | `src/Kernel.Shared/Outbox/IEventDispatcher.cs` |
+| Domain event base | `src/Kernel.Shared/{DomainEvent,BaseEvent}.cs` |
+| Outbox row | `src/Kernel.Shared/Outbox/OutboxMessage.cs` |
+| Processor (logic) | `src/Kernel.Shared/Outbox/OutboxProcessor.cs` |
+| Processor hosted | `src/Kernel.Shared/Outbox/OutboxProcessorHostedService.cs` |
+| Cleanup hosted | `src/Kernel.Shared/Outbox/OutboxCleanupHostedService.cs` |
 | EF Core adapter (per-BC) | `src/{BC}/{BC}.Infrastructure/Persistence/EfCoreOutboxUnitOfWork.cs` |
 | In-memory dispatcher | `src/Kernel.Shared/.../Outbox/InMemoryEventDispatcher.cs` |
 | RabbitMQ dispatcher | (planned per CLAUDE.md) |
@@ -106,11 +106,11 @@ The May 2026 technical-debt audit found the Wow Outbox **functionally correct bu
 
 ---
 
-## How to fix the May 2026 findings (concrete patches)
+## Concrete patches (the fixes to reach the standard)
 
 ### Fix 1 — `Console.WriteLine` → `ILogger<T>`
 
-`src/Kernel.Shared/Wow.Kernel.Shared/Outbox/OutboxProcessor.cs`:
+`src/Kernel.Shared/Outbox/OutboxProcessor.cs`:
 
 ```csharp
 public sealed class OutboxProcessor(
@@ -175,7 +175,7 @@ After `RetryCount >= MaxRetries`, the row is no longer picked by `GetPendingAsyn
 
 ## Performance notes (for high-throughput BCs)
 
-The Wow plan targets ~500 K DAU with write-heavy ingestion (`LogIngestion`, `EventStore`). The Outbox under those loads:
+FamilyOs's write load is the append-only journal — many small adjustments (`TimeSlot` edits, `Task` status changes, `Engagement` adjustments) across households, each raising a domain event. As that journal grows, the Outbox:
 
 - **Partial index** is mandatory (rule #9). Without it, the polling query becomes `Seq Scan` at ~ 10 M rows.
 - **Batch size** of 100 is fine to 10 k events/s. Above that, increase `batchSize` and parallelise across columns (hash by `id`).
@@ -200,7 +200,7 @@ Cross-link: see `database-performance-audit` rule 9 ("Outbox indexed full-table 
 
 ## Pairs with
 
-- `technical-debt-audit` — the May 2026 audit found the Outbox the single biggest concentration of debt.
+- `technical-debt-audit` — the Outbox is a common concentration of infrastructure debt.
 - `secondary-adapter-pattern` — handlers that write to external services (Resend, Vonage, RabbitMQ) live downstream of the Outbox.
 - `database-performance-audit` — Outbox indexing and partitioning under load.
 - `transactional-email` — email handlers triggered by domain events go through the Outbox, never inline.

@@ -24,7 +24,7 @@ Distilled from Radix, shadcn/ui, Polaris, Carbon React, Material Web Components,
 9. **Form input without label association.** Every form-ish component needs an `id` ↔ `htmlFor` wiring or a `label` prop that renders both. `aria-label` is a fallback, not the default.
 10. **Loading state hidden in a sibling.** If a component can be in a loading state, it owns it: `loading?: boolean` (or `isLoading` — pick one and apply uniformly). Don't ask consumers to stack a `<Skeleton>` on top.
 11. **Variant cardinality > 6 without a documented design rationale.** If `variant` has 10+ values, the prop is doing two jobs. Split into two orthogonal axes (`variant` × `tone`) — or **document the deliberate collapse in a code comment** ("collapsed to avoid prop-explosion") so the next reviewer doesn't refactor it back.
-12. **Component re-exporting a primitive without adding value.** A `<Wow.Div>` wrapping `<div>` is a leak. Wrap when you add tokens, a11y, slots, or behavior — not by reflex.
+12. **Component re-exporting a primitive without adding value.** A `<Ui.Div>` wrapping `<div>` is a leak. Wrap when you add tokens, a11y, slots, or behavior — not by reflex.
 
 ---
 

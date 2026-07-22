@@ -1,4 +1,4 @@
-# Vocabulary — Wow link relations
+# Vocabulary — FamilyOs link relations
 
 Keep this list short and consistent. Add new rels to the BC's `LinkRels.cs` and document them here.
 

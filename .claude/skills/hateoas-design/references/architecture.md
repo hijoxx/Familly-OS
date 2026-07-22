@@ -36,7 +36,7 @@ public sealed record GetRunResult(RunSnapshot Run, RunActions AvailableActions);
 
 ## Per-BC link policy
 
-Each API project (`WowPve.Api`, `WowSso.Api`, …) owns a `Hateoas/` folder with one policy per resource (implementing `IHateoasLinkPolicy<T>`), plus `*RouteNames` and `*Rels` constants classes so route names and `rel` keys are never string literals at the call site.
+The API project (`FamilyOs.Api`) owns a `Hateoas/` folder with one policy per resource (implementing `IHateoasLinkPolicy<T>`), plus `*RouteNames` and `*Rels` constants classes so route names and `rel` keys are never string literals at the call site.
 
 ```csharp
 public sealed class RunLinkPolicy : IHateoasLinkPolicy<GetRunResult>

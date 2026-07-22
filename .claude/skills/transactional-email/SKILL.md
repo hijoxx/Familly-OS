@@ -1,23 +1,23 @@
 ---
 name: transactional-email
-description: Wow's transactional-email standard — outbox-backed delivery, i18n templates via ITranslationProvider, HTML+text rendering, attachments, dev fallback, idempotence, anti-patterns. Covers IEmailSender (generic) vs IIdentityEmailSender (BC-specific), the ResendProvider adapter, the TranslatedIdentityEmailSender pipeline, and the failure modes that bit us in the 2026-05 debt audit (silent attachment drop, fire-and-forget delivery, unvalidated API key). Use when adding a new transactional email, a new email type to a BC, or auditing the email path of any flow that locks/unlocks an account.
+description: FamilyOs's transactional-email standard — outbox-backed delivery, i18n templates via ITranslationProvider, HTML+text rendering, attachments, dev fallback, idempotence, anti-patterns. Covers IEmailSender (generic) vs IIdentityEmailSender (BC-specific), the ResendProvider adapter, the TranslatedIdentityEmailSender pipeline, and the failure modes a transactional-email path is prone to (silent attachment drop, fire-and-forget delivery, unvalidated API key). Use when adding a new transactional email, a new email type to a BC, or auditing the email path of any flow that locks/unlocks an account.
 ---
 
-# Skill: Transactional email (Wow)
+# Skill: Transactional email (FamilyOs)
 
-**Focus:** every email Wow sends — verification, password reset, suspicious-login alert, MFA enabled/disabled, recovery codes regenerated, sessions revoked — must reach the user **deterministically**, in the **user's locale**, with **observable failure**. Today (May 2026) the path is correct in shape but missing resilience, missing attachments, missing tests. This skill is the standard to close those gaps.
+**Focus:** every email FamilyOs sends — circle invitation, verification, password reset, suspicious-login alert, MFA enabled/disabled, recovery codes regenerated, sessions revoked — must reach the user **deterministically**, in the **user's locale**, with **observable failure**. The path must be correct in shape *and* resilient: idempotent, attachment-honest, tested. This skill is that standard.
 
-The Wow email surface scored **5.5 / 10** in the May 2026 technical-debt audit. Three P0 bugs: attachments declared but ignored, send is fire-and-forget (no outbox, no retry), no API-key validation at startup.
+Three P0 failure modes this skill exists to prevent: attachments declared but ignored, send is fire-and-forget (no outbox, no retry), no API-key validation at startup.
 
 ---
 
 ## The 10 hard rules (refuse on sight)
 
 1. **The use case never calls `IEmailSender` directly.** It raises a domain event (`EmailVerificationRequested`, `PasswordResetRequested`, etc.). A handler does the send. This decouples the side effect from the transaction and lets the outbox retry.
-2. **Send goes through the Outbox.** Either the domain event is itself an outbox message (current Wow shape), or an `IEmailDeliveryQueue` port persists a queued send and a background processor delivers it. Either way: **no inline `await sender.SendAsync(...)` from a request handler.**
+2. **Send goes through the Outbox.** Either the domain event is itself an outbox message (the domain-event-as-outbox-message shape), or an `IEmailDeliveryQueue` port persists a queued send and a background processor delivers it. Either way: **no inline `await sender.SendAsync(...)` from a request handler.**
 3. **Subject and body are translation keys**, never literals. `IdentityEmailKeys.EmailVerification.Subject` → resolved via `ITranslationProvider.Translate(key, placeholders, culture)`.
 4. **The user's locale is captured at the event source**, not at the send. (Account creation captured the locale; the email handler reads from the user aggregate.)
-5. **Every contract field of `Email` is honoured by the adapter.** This is the rule the 2026-05 audit caught: `EmailAttachment` was declared on `Email`, ignored by `ResendEmailSender`. P0 silent contract violation.
+5. **Every contract field of `Email` is honoured by the adapter.** The classic silent contract violation: `EmailAttachment` declared on `Email`, ignored by `ResendEmailSender`. P0 — see the `secondary-adapter-pattern` contract-honesty rule.
 6. **`From` / `ReplyTo` come from `IdentityEmailOptions` (or BC-specific options)**, not the use case. Branding lives at the boundary.
 7. **HTML rendering goes through `IEmailTemplateRenderer`.** `DefaultHtmlEmailTemplateRenderer` exists; use it. Never concatenate HTML by hand in the adapter or the handler.
 8. **There is always a plain-text alternative.** `email.PlainTextContent` is never null. Some clients (terminal MUAs, security scanners) render text only.
@@ -61,7 +61,7 @@ The Wow email surface scored **5.5 / 10** in the May 2026 technical-debt audit. 
 
 | Layer | File |
 |---|---|
-| Generic port | `src/Kernel.Shared/Wow.Kernel.Shared/Providers/Email/IEmailSender.cs` |
+| Generic port | `src/Kernel.Shared/Providers/Email/IEmailSender.cs` |
 | Generic contract | `src/Kernel.Shared/.../Email/Email.cs` (`Email`, `EmailAttachment`) |
 | Send settings | `src/Kernel.Shared/.../Email/EmailSettings.cs` |
 | Template renderer port | `src/Kernel.Shared/.../Email/IEmailTemplateRenderer.cs` |
@@ -123,30 +123,30 @@ When you add or modify a transactional email:
 
 ## How to add a new transactional email (worked example)
 
-Say we add a "Coaching plan ready" email when the Coaching BC produces the user's first lever set.
+Say we add a "monthly statement ready" email when the Engagements BC finalises a `MonthlyStatement` for an engagement (product-brief §5.4 — the recap is built automatically and both parties consult it).
 
 ### Step 1 — domain event
 
 ```csharp
-// src/Coaching/Coaching.Domain/Events/CoachingPlanReadyEvent.cs
-namespace Coaching.Domain.Events;
+// src/Engagements/Engagements.Domain/Events/MonthlyStatementReadyEvent.cs
+namespace Engagements.Domain.Events;
 
-public sealed record CoachingPlanReadyEvent(
-    PlayerCoachingProfileId ProfileId,
-    UserId UserId,
+public sealed record MonthlyStatementReadyEvent(
+    MonthlyStatementId StatementId,
+    PersonId RecipientId,
     DateTime OccurredOn) : IDomainEvent;
 ```
 
 ### Step 2 — translation keys
 
 ```csharp
-// src/Coaching/Coaching.Domain/Errors/CoachingEmailKeys.cs
-public static class CoachingEmailKeys
+// src/Engagements/Engagements.Domain/Errors/StatementEmailKeys.cs
+public static class StatementEmailKeys
 {
-    public static class PlanReady
+    public static class StatementReady
     {
-        public static readonly TranslationKey Subject = new("coaching.email.plan-ready.subject");
-        public static readonly TranslationKey Body = new("coaching.email.plan-ready.body");
+        public static readonly TranslationKey Subject = new("engagements.email.statement-ready.subject");
+        public static readonly TranslationKey Body = new("engagements.email.statement-ready.body");
     }
 }
 ```
@@ -156,24 +156,24 @@ Add the strings to whatever the translation store is (resx, json, db).
 ### Step 3 — BC-specific port + adapter
 
 ```csharp
-// src/Coaching/Coaching.Application/Ports/ICoachingEmailSender.cs
-public interface ICoachingEmailSender
+// src/Engagements/Engagements.Application/Ports/IStatementEmailSender.cs
+public interface IStatementEmailSender
 {
-    Task SendPlanReadyAsync(string to, int leverCount, CancellationToken cancellationToken = default);
+    Task SendStatementReadyAsync(string to, string period, CancellationToken cancellationToken = default);
 }
 
-// src/Coaching/Coaching.Infrastructure/Email/TranslatedCoachingEmailSender.cs
-public sealed class TranslatedCoachingEmailSender(
+// src/Engagements/Engagements.Infrastructure/Email/TranslatedStatementEmailSender.cs
+public sealed class TranslatedStatementEmailSender(
     ITranslationProvider translator,
     IEmailTemplateRenderer renderer,
     IEmailSender emailSender,
-    IOptions<CoachingEmailOptions> options) : ICoachingEmailSender
+    IOptions<StatementEmailOptions> options) : IStatementEmailSender
 {
-    public Task SendPlanReadyAsync(string to, int leverCount, CancellationToken cancellationToken = default)
+    public Task SendStatementReadyAsync(string to, string period, CancellationToken cancellationToken = default)
     {
-        var subject = translator.Translate(CoachingEmailKeys.PlanReady.Subject);
-        var body = translator.Translate(CoachingEmailKeys.PlanReady.Body,
-            new Dictionary<string, object> { ["leverCount"] = leverCount });
+        var subject = translator.Translate(StatementEmailKeys.StatementReady.Subject);
+        var body = translator.Translate(StatementEmailKeys.StatementReady.Body,
+            new Dictionary<string, object> { ["period"] = period });
 
         return emailSender.SendAsync(
             new EmailSettings
@@ -194,19 +194,19 @@ public sealed class TranslatedCoachingEmailSender(
 ### Step 4 — handler
 
 ```csharp
-// src/Coaching/Coaching.Application/EventHandlers/SendCoachingPlanReadyHandler.cs
-public sealed class SendCoachingPlanReadyHandler(
-    IPlayerCoachingProfileRepository repository,
-    IUserAccountReader userAccount,
-    ICoachingEmailSender sender) : IEventHandler<CoachingPlanReadyEvent>
+// src/Engagements/Engagements.Application/EventHandlers/SendMonthlyStatementReadyHandler.cs
+public sealed class SendMonthlyStatementReadyHandler(
+    IMonthlyStatementRepository repository,
+    IPersonContactReader personContact,
+    IStatementEmailSender sender) : IEventHandler<MonthlyStatementReadyEvent>
 {
-    public async Task HandleAsync(CoachingPlanReadyEvent @event, CancellationToken cancellationToken)
+    public async Task HandleAsync(MonthlyStatementReadyEvent @event, CancellationToken cancellationToken)
     {
-        var profile = await repository.GetAsync(@event.ProfileId, cancellationToken);
-        var account = await userAccount.GetAsync(@event.UserId, cancellationToken);
-        await sender.SendPlanReadyAsync(
-            account.Email,
-            profile.Levers.Count,
+        var statement = await repository.GetAsync(@event.StatementId, cancellationToken);
+        var contact = await personContact.GetAsync(@event.RecipientId, cancellationToken);
+        await sender.SendStatementReadyAsync(
+            contact.Email,
+            statement.Period,
             cancellationToken);
     }
 }
@@ -215,14 +215,14 @@ public sealed class SendCoachingPlanReadyHandler(
 ### Step 5 — fake
 
 ```csharp
-// src/Coaching/Coaching.Application.UnitTests/TestFixtures/FakeCoachingEmailSender.cs
-public sealed class FakeCoachingEmailSender : ICoachingEmailSender
+// src/Engagements/Engagements.Application.UnitTests/TestFixtures/FakeStatementEmailSender.cs
+public sealed class FakeStatementEmailSender : IStatementEmailSender
 {
-    public List<(string To, int LeverCount)> PlanReadyEmails { get; } = [];
+    public List<(string To, string Period)> StatementReadyEmails { get; } = [];
 
-    public Task SendPlanReadyAsync(string to, int leverCount, CancellationToken cancellationToken = default)
+    public Task SendStatementReadyAsync(string to, string period, CancellationToken cancellationToken = default)
     {
-        PlanReadyEmails.Add((to, leverCount));
+        StatementReadyEmails.Add((to, period));
         return Task.CompletedTask;
     }
 }
@@ -232,28 +232,28 @@ public sealed class FakeCoachingEmailSender : ICoachingEmailSender
 
 ```csharp
 [Fact]
-public async Task Should_send_plan_ready_email_with_lever_count_when_event_raised()
+public async Task Should_send_statement_ready_email_with_period_when_event_raised()
 {
-    var profile = ProfileBuilder.WithLevers(3);
-    var account = AccountBuilder.With(email: "a@b.test");
-    var sender = new FakeCoachingEmailSender();
-    var handler = new SendCoachingPlanReadyHandler(
-        new FakeProfileRepo(profile), new FakeUserAccountReader(account), sender);
+    var statement = StatementBuilder.ForPeriod("2026-06");
+    var contact = ContactBuilder.With(email: "a@b.test");
+    var sender = new FakeStatementEmailSender();
+    var handler = new SendMonthlyStatementReadyHandler(
+        new FakeStatementRepo(statement), new FakePersonContactReader(contact), sender);
 
-    await handler.HandleAsync(new CoachingPlanReadyEvent(profile.Id, account.Id, Clock.Now), default);
+    await handler.HandleAsync(new MonthlyStatementReadyEvent(statement.Id, contact.Id, Clock.Now), default);
 
-    sender.PlanReadyEmails.Should().ContainSingle()
-        .Which.Should().Be(("a@b.test", 3));
+    sender.StatementReadyEmails.Should().ContainSingle()
+        .Which.Should().Be(("a@b.test", "2026-06"));
 }
 ```
 
 ### Step 7 — DI
 
-`Coaching.Infrastructure.DependencyInjection.AddCoaching(...)` registers `TranslatedCoachingEmailSender` and binds `CoachingEmailOptions`. The handler is auto-discovered by the event dispatcher.
+`Engagements.Infrastructure.DependencyInjection.AddEngagements(...)` registers `TranslatedStatementEmailSender` and binds `StatementEmailOptions`. The handler is auto-discovered by the event dispatcher.
 
 ---
 
-## The three fixes from the 2026-05 audit
+## The three fixes to close the common gaps
 
 ### Fix 1 — implement `EmailAttachment` in `ResendEmailSender`
 
@@ -314,7 +314,7 @@ Same for `IdentityEmailOptions.FromAddress`.
 
 ## Cross-references
 
-- `secondary-adapter-pattern` — generic rules for the Resend / Vonage / WCL HTTP adapter shape.
+- `secondary-adapter-pattern` — generic rules for the Resend / Vonage HTTP adapter shape.
 - `outbox-pattern` — the dispatch mechanics behind every email handler.
-- `technical-debt-audit` — provider-surface findings from May 2026.
+- `technical-debt-audit` — covers the provider-surface axis.
 - `authorization-ux` — security-footer requirements mirror the UX expectations for password-related flows.

@@ -1,13 +1,13 @@
 ---
 name: tell-dont-ask-audit
-description: Audit Wow's Application layer for "Tell, Don't Ask" violations and Law of Demeter (LoD) chains. Catches business logic that has leaked from aggregates/VOs into use cases — property chains 3+ deep, VO construction inside handlers, conditional mutations driven by raw aggregate state, repository ports accepting destructured VO parts. Use when reviewing a new use case, doing a quarterly debt pass on a BC, or before extracting a behavior to a new aggregate. Pairs with `technical-debt-audit` (BC-wide grid) and `outbox-pattern` (the other "leaked-from-domain" smell).
+description: Audit FamilyOs's Application layer for "Tell, Don't Ask" violations and Law of Demeter (LoD) chains. Catches business logic that has leaked from aggregates/VOs into use cases — property chains 3+ deep, VO construction inside handlers, conditional mutations driven by raw aggregate state, repository ports accepting destructured VO parts. Use when reviewing a new use case, doing a quarterly debt pass on a BC, or before extracting a behavior to a new aggregate. Pairs with `technical-debt-audit` (BC-wide grid) and `outbox-pattern` (the other "leaked-from-domain" smell).
 ---
 
-# Skill: Tell, Don't Ask audit (Wow)
+# Skill: Tell, Don't Ask audit (FamilyOs)
 
 **Focus:** make sure the **application layer tells** domain objects what to do, never **asks** them for fields to compute, branch, or build with. When a use case starts reading three properties of an aggregate, that triangle is a domain method waiting to be born.
 
-This skill is the companion to the `Application Layer Rules` and `Domain Layer Rules` sections in `CLAUDE.md`. The audit run on 2026-05-19 turned up 8 leaks across 5 BCs — none of them dramatic, all of them the same shape: VO construction or property chains escaping the domain because the handler had a primitive in hand and a deadline.
+This skill is the companion to the `Application Layer Rules` and `Domain Layer Rules` sections in `CLAUDE.md`. A typical audit pass turns up a handful of leaks — none of them dramatic, all of them the same shape: VO construction or property chains escaping the domain because the handler had a primitive in hand and a deadline.
 
 ---
 
@@ -16,7 +16,7 @@ This skill is the companion to the `Application Layer Rules` and `Domain Layer R
 - **Tell, Don't Ask (Cunningham):** if you read an object's state to make a decision, the decision belongs on the object.
 - **Law of Demeter (Lieberherr):** a method should only talk to its parameters, its fields, objects it creates, and its direct collaborators — **not** to friends-of-friends. `a.B.C.D` is the canonical violation.
 
-In Wow's hexagon, both reduce to one rule: **business logic does not live in the application layer.** The use case orchestrates side effects (load, save, dispatch). The aggregate owns the invariants.
+In FamilyOs's hexagon, both reduce to one rule: **business logic does not live in the application layer.** The use case orchestrates side effects (load, save, dispatch). The aggregate owns the invariants.
 
 ---
 
@@ -32,7 +32,7 @@ In Wow's hexagon, both reduce to one rule: **business logic does not live in the
    The use case is acting as a factory for a domain object. Move it: add `static SomeVo.From(aggregate)` or `aggregate.ProjectAsSomeVo()`.
 
 4. **Reading a command DTO field-by-field to build a domain record.**
-   `new ProgressionLever(UseCaseKey.From(l.X), l.Y, new LeverImpactEstimate(l.A, l.B), ...)`. Add `static ProgressionLever.Create(string, int, double, ...)` and let the factory own the VO construction. The use case calls one line.
+   `new RealizedSlot(TimeSlotId.From(s.X), new TimeRange(s.A, s.B), new Money(s.Amt, ...), ...)`. Add `static RealizedSlot.Create(string, DateTime, DateTime, decimal, ...)` and let the factory own the VO construction. The use case calls one line.
 
 5. **`if (aggregate.Status == X)` followed by `aggregate.Foo = Y` (or equivalent through a setter-disguised method).**
    The conditional is an invariant. Move both to a domain method returning `Result`.
@@ -80,18 +80,18 @@ Per use case, in order:
 
 ---
 
-## Worked example (Coaching, 2026-05)
+## Worked example (Engagements)
 
-**Before** — `IngestRunOutcomeUseCase`:
+**Before** — `RecordRealizedSlotsUseCase`:
 
 ```csharp
-domainLevers = command.Levers.Select(l => new ProgressionLever(
-    UseCaseKey: UseCaseKey.From(l.UseCaseKey),
-    Priority: l.Priority,
-    Impact: new LeverImpactEstimate(l.EstimatedDpsGainPct, l.EstimatedDeathsAvoided),
-    NarrativeKey: new TranslationKey(l.NarrativeKey),
-    SourceRunId: command.SourceRunId,
-    AttributedAt: now)).ToList();
+List<RealizedSlot> domainSlots = [.. command.Slots.Select(s => new RealizedSlot(
+    SlotId: TimeSlotId.From(s.SlotId),
+    Period: new TimeRange(s.StartUtc, s.EndUtc),
+    Rate: new Money(s.RateAmount, Currency.From(s.CurrencyCode)),
+    NoteKey: new TranslationKey(s.NoteKey),
+    EngagementId: command.EngagementId,
+    RecordedAt: now))];
 ```
 
 Smell #4 (DTO field-by-field VO construction).
@@ -99,34 +99,34 @@ Smell #4 (DTO field-by-field VO construction).
 **After** — factory on the domain record:
 
 ```csharp
-// Coaching.Domain
-public sealed record ProgressionLever(...)
+// Engagements.Domain
+public sealed record RealizedSlot(...)
 {
-    public static ProgressionLever Create(
-        string useCaseKey, LeverPriority priority,
-        double dpsGainPct, double deathsAvoided,
-        string narrativeKey, Guid sourceRunId, DateTime attributedAt) =>
+    public static RealizedSlot Create(
+        string slotId, DateTime startUtc, DateTime endUtc,
+        decimal rateAmount, string currencyCode,
+        string noteKey, EngagementId engagementId, DateTime recordedAt) =>
         new(
-            UseCaseKey.From(useCaseKey),
-            priority,
-            new LeverImpactEstimate(dpsGainPct, deathsAvoided),
-            new TranslationKey(narrativeKey),
-            sourceRunId,
-            attributedAt);
+            TimeSlotId.From(slotId),
+            new TimeRange(startUtc, endUtc),
+            new Money(rateAmount, Currency.From(currencyCode)),
+            new TranslationKey(noteKey),
+            engagementId,
+            recordedAt);
 }
 
-// Coaching.Application
-domainLevers = command.Levers.Select(l => ProgressionLever.Create(
-    l.UseCaseKey, l.Priority,
-    l.EstimatedDpsGainPct, l.EstimatedDeathsAvoided,
-    l.NarrativeKey, command.SourceRunId, now)).ToList();
+// Engagements.Application
+List<RealizedSlot> domainSlots = [.. command.Slots.Select(s => RealizedSlot.Create(
+    s.SlotId, s.StartUtc, s.EndUtc,
+    s.RateAmount, s.CurrencyCode,
+    s.NoteKey, command.EngagementId, now))];
 ```
 
-Test impact: domain factory becomes the single seam for invariants on lever construction. Use case shrinks to one expression. `ArgumentException` boundary stays where it is.
+Test impact: the domain factory becomes the single seam for invariants on realized-slot construction. The use case shrinks to one expression. The `Result` / `ArgumentException` boundary stays where it is.
 
 ---
 
-## Worked example (Identity, 2026-05)
+## Worked example (Identity)
 
 **Before** — six call sites:
 

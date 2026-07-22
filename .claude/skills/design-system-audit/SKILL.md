@@ -108,7 +108,7 @@ A component lives at the **lowest layer where it makes sense**. Don't promote a 
 
 ## 5. i18n contract
 
-If the system uses an i18n library (e.g. `@wow/i18n`):
+If the system uses an i18n library (e.g. `@familyos/i18n`):
 
 - **Library components own their default strings** through a registration (`uiLibraryTranslations`) AND accept overrides via props (`closeLabel`, `submitLabel`, …).
 - **Internal `useI18nIfAvailable`** so library components don't crash when consumed without a provider — fall back to a documented English default.

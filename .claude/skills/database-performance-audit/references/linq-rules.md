@@ -9,7 +9,7 @@
 | Graph with shared parent via `Include` | `AsNoTrackingWithIdentityResolution()` |
 | Read for write | Default tracking. Load **only** aggregate root. |
 
-A Wow repo returns a Snapshot. So **always project to Snapshot directly**, never `ToList()` of Entity then `Map`. The latter doubles memory and disables column pruning + projection pushdown.
+A FamilyOs repo returns a Snapshot. So **always project to Snapshot directly**, never `ToList()` of Entity then `Map`. The latter doubles memory and disables column pruning + projection pushdown.
 
 ```csharp
 // WRONG
