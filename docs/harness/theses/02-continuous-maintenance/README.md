@@ -49,14 +49,19 @@ actionnable, plan de remédiation. C'est l'outil qui empêche la dérive silenci
 
 ### Dette du harness lui-même (finding réel)
 
-La maintenance s'applique **au harness aussi**. Plusieurs skills ont été portés
-depuis un autre projet et ne sont pas encore recalés sur FamilyOs — par exemple
+La maintenance s'applique **au harness aussi**. La bibliothèque de skills a été
+portée quasi telle quelle depuis un autre projet (« Wow ») et n'est pas encore
+recalée sur FamilyOs : **15 des 29 skills** référencent ce projet tiers (word-boundary
+`wow`, plus `WowPve`, `WowSso`, `Blizzard`, `Warcraft`, `coaching-platform`,
+`@wow/i18n`). Exemple net —
 [`technical-debt-audit/SKILL.md`](../../../../.claude/skills/technical-debt-audit/SKILL.md)
 parle du *« Wow backend »*, de `src/Web/`, d'un « coaching-platform pivot » et de
 `WowPve.E2E.Tests`, aucun n'existant ici. C'est exactement le genre de dette que
-cette thèse dit de ne pas laisser traîner : le playbook
-[`improve-harness.md`](../../playbooks/improve-harness.md) décrit comment re-ancrer
-un skill sur le vrai domaine du repo.
+cette thèse dit de ne pas laisser traîner : le premier audit
+[`docs/audits/2026-07-agent-readiness.md`](../../../audits/2026-07-agent-readiness.md)
+le chiffre, et le playbook
+[`improve-harness.md`](../../playbooks/improve-harness.md) (recette D) décrit comment
+re-ancrer un skill sur le vrai domaine du repo.
 
 ## Ancré dans
 

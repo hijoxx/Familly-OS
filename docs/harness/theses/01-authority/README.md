@@ -16,10 +16,10 @@ doit s'arrêter et demander** plutôt que trancher seul.
 
 La chaîne d'autorité, du plus fort au plus faible :
 
-1. **`CLAUDE.md`** — la loi suprême. Son en-tête est catégorique :
-   > « These instructions OVERRIDE any default behavior and you MUST follow them
-   > exactly as written. »
-   Tout le reste s'y subordonne.
+1. **`CLAUDE.md`** — la loi suprême. Le harness charge ses instructions comme
+   **prioritaires sur les comportements par défaut de l'agent**, et le fichier
+   marque lui-même ses règles cœur « (Mandatory, non-negotiable) », « **NEVER** … »,
+   « La qualité prime sur tout le reste ». Tout le reste s'y subordonne.
 2. **Les gardes mécaniques** — ce qui est imposé par la machine, pas par la
    bonne volonté de l'agent : les hooks de [`.claude/settings.json`](../../../../.claude/settings.json),
    les erreurs de build du [`.editorconfig`](../../../../.editorconfig)
@@ -69,7 +69,7 @@ autorité sur **le scope**, pas sur les règles :
 
 | Fichier | Ce qu'il apporte |
 |---|---|
-| [`CLAUDE.md`](../../../../CLAUDE.md) (en-tête + *Quality Bar*, *Technical Debt Policy*) | La loi et ses non-négociables. |
+| [`CLAUDE.md`](../../../../CLAUDE.md) (règles *(Mandatory)* + *Quality Bar*, *Technical Debt Policy*) | La loi et ses non-négociables. |
 | [`AGENTS.md`](../../../../AGENTS.md) | Le contrat cross-agent qui délègue à `CLAUDE.md`. |
 | [`.claude/settings.json`](../../../../.claude/settings.json) | L'autorité câblée (hooks `SessionStart` + `PreToolUse`). |
 
