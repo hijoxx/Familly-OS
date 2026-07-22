@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.1013726">
+  <PropertyGroup>
+    <StartupCommand>npm run build:lib</StartupCommand>
+    <ShouldRunTests>False</ShouldRunTests>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Build ordering only: serializes the single workspace `npm install` (owned by Wow.I18n) before this build. -->
+    <ProjectReference Include="..\Wow.I18n\Wow.I18n.esproj" />
+  </ItemGroup>
+</Project>
