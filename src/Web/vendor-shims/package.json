@@ -1,0 +1,6 @@
+{
+  "name": "vendor-shims",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Local ESM shims (use-sync-external-store) aliased by @familyos/ui-library's vite config. Not published; referenced by relative path."
+}
