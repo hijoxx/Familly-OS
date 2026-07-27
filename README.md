@@ -9,6 +9,8 @@ la concerne.
 - **Vision produit** → [`docs/product-brief.md`](docs/product-brief.md)
 - **Architecture & séquencement** → [`docs/architecture.md`](docs/architecture.md)
 - **Règles de développement (obligatoires)** → [`CLAUDE.md`](CLAUDE.md)
+- **Contrat cross-agent** → [`AGENTS.md`](AGENTS.md)
+- **Harness engineering (méta : les douze thèses appliquées à ce repo)** → [`docs/harness/`](docs/harness/README.md)
 
 ## Stack
 

@@ -1,13 +1,13 @@
 ---
 name: technical-debt-audit
-description: Periodic technical-debt audit of the Wow backend. Four-axis grid (design-pattern compliance, code smells, test coverage, providers/email surface), per-BC scoring, P0/P1/P2 severity, remediation plan template. Use when running a quarterly debt review, before a major refactor, after a pivot, or when onboarding a new contributor who needs the lay of the land.
+description: Periodic technical-debt audit of the FamilyOs backend. Four-axis grid (design-pattern compliance, code smells, test coverage, providers/email surface), per-BC scoring, P0/P1/P2 severity, remediation plan template. Use when running a quarterly debt review, before a major refactor, after a pivot, or when onboarding a new contributor who needs the lay of the land.
 ---
 
-# Skill: Technical-debt audit (Wow backend)
+# Skill: Technical-debt audit (FamilyOs backend)
 
 **Focus:** produce, on demand, a reproducible debt snapshot of the backend (`src/`, excluding `src/Web/`). Outcome: a `docs/audits/YYYY-MM-technical-debt-audit.md` document with a composite score, top 10 actionable items, and a 2-wave remediation plan.
 
-The first run of this skill produced `docs/audits/2026-05-technical-debt-audit.md` — use it as a worked example.
+This skill writes to `docs/audits/YYYY-MM-technical-debt-audit.md`. It has not been run on FamilyOs yet; the closest existing example in that folder is the agent-readiness review `docs/audits/2026-07-agent-readiness.md`.
 
 ---
 
@@ -15,7 +15,7 @@ The first run of this skill produced `docs/audits/2026-05-technical-debt-audit.m
 
 - Quarterly debt review.
 - Before a major refactor (e.g. swapping the event bus, splitting a BC).
-- After a strategic pivot (e.g. the May 2026 coaching-platform pivot).
+- After a strategic pivot (e.g. a change in the module roadmap or the sharing model).
 - When a new lead engineer joins and needs the lay of the land.
 - When CI starts flapping and you suspect it's mapping or test-isolation drift.
 
@@ -42,7 +42,7 @@ Composite = weighted average (0.30 / 0.20 / 0.30 / 0.20). Tune the weights only 
 
 Spawn four parallel `Explore` sub-agents, one per axis. Each gets a self-contained prompt and reports back in ≤ 800 words. **You** synthesise into the audit doc.
 
-The prompts that worked for the May 2026 run are reproduced verbatim in `references/agent-prompts.md`. Tweak only when the codebase has materially changed since the previous run.
+The starting-point prompts are in `references/agent-prompts.md`. Tweak them to the current state of the codebase before each run.
 
 Do not run the audit as a single mega-prompt to one agent — context overflow kills the result. The whole point is to fan out.
 
@@ -126,8 +126,8 @@ For each BC under `src/`:
 |---|---|
 | Unit-test files & test count | `find src/{BC}/{BC}.Application.UnitTests/ -name '*Tests.cs'`; `grep -c '\\[Fact\\]\\|\\[Theory\\]'` |
 | Integration test count | `find tests/{BC}.IntegrationTests/` (often zero — that's the finding) |
-| E2E test count | `tests/WowPve.E2E.Tests/`, `tests/WowSso.E2E.Tests/` |
-| Architecture-rule count | `tests/Wow.ArchitectureTest/` |
+| E2E test count | `tests/FamilyOs.Scheduling.E2E.Tests/`, `tests/FamilyOs.Identity.E2E.Tests/` |
+| Architecture-rule count | `tests/FamilyOs.ArchitectureTest/` |
 | Mocking framework presence | `grep -r "Moq\\|NSubstitute\\|FakeItEasy" src/`. Must be zero. |
 | AAA / GWT comment presence | `grep -r "// Arrange\\|// Act\\|// Assert\\|// Given\\|// When\\|// Then" src/**/UnitTests/` |
 | `Should_X_When_Y` naming compliance ratio | total `Fact`/`Theory` vs those matching the pattern |
@@ -205,7 +205,7 @@ Always present remediation in three waves with concrete effort + impact:
 | **Wave 2** | This sprint | Structural changes (each ≤ 2 d). New test layers. New skills / architecture tests. |
 | **Wave 3** | This quarter | Polish, naming, opt-in adopting the new patterns. |
 
-Each item in the plan: file path(s), effort estimate, impact statement, owner role. The 2026-05 audit's Wave 1 is the reference shape.
+Each item in the plan: file path(s), effort estimate, impact statement, owner role. The wave format in `docs/harness/playbooks/repository-review.md` is the reference shape.
 
 ---
 
@@ -225,7 +225,7 @@ Each item in the plan: file path(s), effort estimate, impact statement, owner ro
 |---|---|
 | Sub-agent prompts that worked | `references/agent-prompts.md` |
 | Audit-doc template | `references/audit-doc-template.md` |
-| Worked example | `../../docs/audits/2026-05-technical-debt-audit.md` |
+| Closest existing audit | `../../docs/audits/2026-07-agent-readiness.md` |
 
 Pairs with:
 - `outbox-pattern` — the most-violated pattern in the May audit.

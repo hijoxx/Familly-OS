@@ -1,13 +1,13 @@
 ---
 name: secondary-adapter-pattern
-description: How to add a new secondary adapter (HTTP-bound external service like Resend, Vonage, Warcraft Logs, Blizzard, Wago) to the Wow codebase. Covers port definition, options binding + ValidateOnStart, HttpClient via IHttpClientFactory, Polly resilience pipeline, fake + recording HttpMessageHandler, integration tests, outbox-backed delivery for mutating calls, and the contract-honesty rule. Use when wrapping any new external HTTP/SMTP/SMS/queue service in src/Providers/ or *.Infrastructure/.
+description: How to add a new secondary adapter (HTTP-bound external service like Resend, Vonage, a PDF/export service, or S3/CDN) to the FamilyOs codebase. Covers port definition, options binding + ValidateOnStart, HttpClient via IHttpClientFactory, Polly resilience pipeline, fake + recording HttpMessageHandler, integration tests, outbox-backed delivery for mutating calls, and the contract-honesty rule. Use when wrapping any new external HTTP/SMTP/SMS/queue service in src/Providers/ or *.Infrastructure/.
 ---
 
-# Skill: Secondary-adapter pattern (Wow)
+# Skill: Secondary-adapter pattern (FamilyOs)
 
-**Focus:** every external service the Wow backend talks to (Resend, Vonage, WCL GraphQL, Blizzard OAuth + API, Wago, RabbitMQ broker, eventually S3/CDN) goes through a thin **secondary adapter**. The adapter's job is to translate a hexagon-shaped port call into a network call, handle transient failure, and stay observable.
+**Focus:** every external service the FamilyOs backend talks to (Resend for email, Vonage for SMS, the RabbitMQ broker, a PDF/export service, eventually S3/CDN for the documents vault) goes through a thin **secondary adapter**. The adapter's job is to translate a hexagon-shaped port call into a network call, handle transient failure, and stay observable.
 
-The May 2026 technical-debt audit scored the Wow providers surface **5.5 / 10** — clean hexagonal split, but naive `HttpClient.PostAsJsonAsync(...).EnsureSuccessStatusCode()`, no resilience, no `ValidateOnStart`, no Polly, no tests for Resend/Vonage. This skill is the standard to reach 9.
+The failure mode this skill prevents is the naive provider: a clean hexagonal split on the outside, but `HttpClient.PostAsJsonAsync(...).EnsureSuccessStatusCode()` on the inside — no resilience, no `ValidateOnStart`, no Polly, no tests. This skill is the standard to reach 9 / 10.
 
 ---
 
@@ -50,8 +50,8 @@ src/Providers/MyAdapter.UnitTests/
 ### 1. Port
 
 ```csharp
-// src/Kernel.Shared/Wow.Kernel.Shared/Providers/Whatever/IWhateverSender.cs
-namespace Wow.Kernel.Shared.Providers.Whatever;
+// src/Kernel.Shared/Providers/Whatever/IWhateverSender.cs
+namespace FamilyOs.Kernel.Shared.Providers.Whatever;
 
 public interface IWhateverSender
 {
@@ -102,7 +102,7 @@ public sealed class WhateverOptions
 // src/Providers/WhateverProvider/WhateverSender.cs
 using System.Net.Http.Json;
 using Microsoft.Extensions.Logging;
-using Wow.Kernel.Shared.Providers.Whatever;
+using FamilyOs.Kernel.Shared.Providers.Whatever;
 
 namespace WhateverProvider;
 
@@ -147,7 +147,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Options;
-using Wow.Kernel.Shared.Providers.Whatever;
+using FamilyOs.Kernel.Shared.Providers.Whatever;
 
 namespace WhateverProvider;
 
@@ -330,7 +330,7 @@ public static IHttpClientBuilder AddHttpProvider<TOptions, TInterface, TImpl>(
 }
 ```
 
-Migrating Resend / Vonage / WCL / Blizzard / Wago to this shape collapses each provider's DI extension to ~ 10 LOC.
+Migrating each provider (Resend, Vonage, export, …) to this shape collapses its DI extension to ~ 10 LOC.
 
 ---
 
@@ -350,5 +350,5 @@ Migrating Resend / Vonage / WCL / Blizzard / Wago to this shape collapses each p
 
 - `outbox-pattern` — every mutating adapter call is preceded by an outbox dispatch.
 - `transactional-email` — the canonical mutating adapter use case.
-- `technical-debt-audit` — the May 2026 audit found this layer to be the weakest in the codebase.
+- `technical-debt-audit` — the providers layer is a common weak spot.
 - `database-performance-audit` — Polly's circuit breaker shields the database from cascading failures upstream.

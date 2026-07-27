@@ -34,10 +34,10 @@ If any answer is NO, the analysis is not ready.
 
 A well-framed question is worth ten queries.
 
-- **Write the question as a single SMART sentence** before writing any SQL. Bad: *"How is engagement?"*. Good: *"What % of musician accounts created in Q1 2026 logged in ≥ 3 times in their first 14 days?"*
+- **Write the question as a single SMART sentence** before writing any SQL. Bad: *"How is engagement?"*. Good: *"What % of households created in Q1 2026 had ≥ 3 members log in during their first 14 days?"*
 - **Apply 5 Whys** to convert a stakeholder request into the *underlying* question — the surface question is almost never the real one.
 - Distinguish:
-  - **North Star** — single number capturing core user value (e.g. weekly active musicians).
+  - **North Star** — single number capturing core user value (e.g. weekly active households).
   - **Leading indicators** — predictive levers you can move this quarter (signup → activation → first upload).
   - **Lagging indicators** — confirm but cannot be steered directly (revenue, churn).
 
@@ -107,7 +107,7 @@ A series decomposes into **trend + seasonality + residual**. Most "the metric ju
 - **Rolling average matched to the seasonal period:** 7-day for weekday effects, 28- or 30-day for monthly cycles, 12-month for annual. Never compare a Monday raw to a Sunday raw.
 - **Bracket point forecasts with prediction intervals.** A point estimate without uncertainty is a lie of false precision.
 - **Distinguish anomalies from change points.** Anomaly = spike that reverts. Change point = permanent shift in distribution. Different methods, different actions.
-- **Compare like-for-like windows.** YoY usually dominates WoW / MoM for seasonal businesses.
+- **Compare like-for-like windows.** Year-over-year usually dominates week-over-week / month-over-month for seasonal businesses.
 
 ---
 

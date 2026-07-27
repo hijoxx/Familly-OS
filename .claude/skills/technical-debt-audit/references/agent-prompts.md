@@ -7,7 +7,7 @@ Copy-paste, four `Explore` agents in parallel. Each is self-contained; do not ch
 ## Axis 1 — Design-pattern compliance
 
 ```
-Audit la compliance aux design patterns de la codebase Wow (.NET 10, DDD, hexagonal) située dans /home/user/WOW.
+Audit la compliance aux design patterns de la codebase FamilyOs (.NET 10, DDD, hexagonal) située dans /home/user/Familly-OS.
 
 Contexte: Le fichier CLAUDE.md (lis-le en entier) impose des règles strictes :
 - Snapshot Pattern (ToSnapshot/FromSnapshot) sur tous les aggregates
@@ -32,7 +32,7 @@ Réponds en français, rapport structuré (max 800 mots), note /10 par pattern, 
 ## Axis 2 — Code smells
 
 ```
-Audit la dette technique "code smell" de la codebase Wow située dans /home/user/WOW (excluant node_modules, bin, obj, publish, local).
+Audit la dette technique "code smell" de la codebase FamilyOs située dans /home/user/Familly-OS (excluant node_modules, bin, obj, publish, local).
 
 Lis CLAUDE.md pour le contexte.
 
@@ -64,7 +64,7 @@ Réponds en français, rapport structuré (max 1000 mots), note /10.
 ## Axis 3 — Test coverage & quality
 
 ```
-Audit la qualité et couverture de tests de la codebase Wow dans /home/user/WOW.
+Audit la qualité et couverture de tests de la codebase FamilyOs dans /home/user/Familly-OS.
 
 Contexte: CLAUDE.md impose :
 - TDD strict
@@ -84,7 +84,7 @@ Pour chaque BC, compte :
 5. // Given/When/Then ou AAA dans les tests
 6. Ratio Should_X_When_Y vs autres
 7. Tests Skip
-8. tests/Wow.ArchitectureTest/ : combien de règles ?
+8. tests/FamilyOs.ArchitectureTest/ : combien de règles ?
 9. E2E par BC
 10. Stryker
 11. Integration tests testcontainers
@@ -97,7 +97,7 @@ Réponds en français, tableau par BC (Unit/Integration/E2E/Architecture), note 
 ## Axis 4 — Providers & email surface
 
 ```
-Audit le code "providers" de la codebase Wow (.NET 10, hexagonal, DDD) située dans /home/user/WOW.
+Audit le code "providers" de la codebase FamilyOs (.NET 10, hexagonal, DDD) située dans /home/user/Familly-OS.
 
 Contexte: src/Providers/ contient des adapters externes (Resend email, Vonage SMS, Csv/Xlsx export). Identity utilise les emails.
 

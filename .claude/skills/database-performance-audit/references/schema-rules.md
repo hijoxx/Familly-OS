@@ -24,7 +24,7 @@ Any table updated by > 1 use case OR concurrently with an event handler:
 builder.UseXminAsConcurrencyToken();
 ```
 
-Native Npgsql support. Without it, login + Blizzard sync + profile edit on the same user is a lost-update race.
+Native Npgsql support. Without it, login + profile edit + a concurrent scope change on the same user is a lost-update race.
 
 ## Soft delete
 
