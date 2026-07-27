@@ -59,4 +59,4 @@ EFCore.BulkExtensions.PostgreSql is a viable LINQ-style fallback — benchmark b
 
 ## Compiled queries
 
-`EF.CompileAsyncQuery` is for **stable, identified hot paths** (login, single-character fetch, top leaderboard). Save ~20 % CPU on the LINQ translation step. Keep < 5 per BC, else it's gold-plating.
+`EF.CompileAsyncQuery` is for **stable, identified hot paths** (login, a single-person fetch, a hot agenda read). Save ~20 % CPU on the LINQ translation step. Keep < 5 per BC, else it's gold-plating.

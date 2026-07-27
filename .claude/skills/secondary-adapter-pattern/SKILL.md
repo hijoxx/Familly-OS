@@ -266,7 +266,7 @@ public sealed class FakeWhateverSender : IWhateverSender
 
 ## When the adapter mutates external state — outbox it
 
-Reads (`GET /encounters`, `GET /runs/{id}`) can be in-line. **Writes that produce side-effects the user can observe** (send email, send SMS, charge card, post webhook, push notification) must be **outbox-backed**.
+Reads (`GET /engagements`, `GET /statements/{id}`) can be in-line. **Writes that produce side-effects the user can observe** (send email, send SMS, charge card, post webhook, push notification) must be **outbox-backed**.
 
 Pattern: the use case raises a domain event (`PasswordResetRequestedEvent`); the outbox persists it transactionally; a background `EmailDeliveryProcessor` picks it up and calls the adapter; only on success does it mark processed.
 

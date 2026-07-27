@@ -57,7 +57,7 @@ Use when the control's existence is non-secret and the user might want to know w
 ### C. Read-only render
 Use when the data is for the user but they can't edit it.
 - Settings page for a member account showing fields as plain text + a "Contact your admin to change" footer.
-- Profile page on someone else's character.
+- A shared agenda or `TimeSlot` a scoped viewer can see but not edit.
 
 ### D. CTA to request access
 Use when getting access is a defined workflow.
@@ -144,14 +144,14 @@ If the user can act under multiple tenants or assume roles:
 
 ---
 
-## 9. Patterns for our domain (public profiles + claimed character)
+## 9. Patterns for our domain (scoped resources, no public surface)
 
-Mapped to a public PvE/PvP analytics site where the URL is public and anyone can be authenticated:
+FamilyOs is private by design — "jamais de donnée publique dans le compte." Nothing is world-readable; visibility resolves at `(resource × link)`. So the patterns map to **scope**, not to a public URL:
 
-- `/players/:realm/:name` is **always public** — anyone can land there, including the owner. The owner gets a "You" badge + "Edit my info" CTA.
-- **Settings live elsewhere** (`/me/settings`), not on the public profile. Editing settings = editing your linked character, not editing public stats (which are derived from logs).
-- **Don't gate read access** on auth — the corpus is public. Only gate the *write surface* (link a character, edit display name, parse log).
-- **Ownership signals reuse the same components** (Avatar + Badge) — no special skin for the self-view.
+- **A resource renders only for people in its scope.** A shared `TimeSlot` or agenda is visible to its owner and to the persons/circles in its scope — everyone else gets a **404, not a locked view** (don't leak the resource's existence).
+- **The owner sees edit affordances; a scoped viewer sees read-only.** Same components (Avatar + Badge + a "You" / "Shared with you" signal), no special skin for the self-view.
+- **Settings live elsewhere** (`/me/settings`), never mixed into a shared-resource view. Editing a resource ≠ editing account settings.
+- **Gate both read and write** — read on scope membership, write on ownership / edit-right within the scope. The server re-checks on every request; the UI only mirrors it.
 
 ---
 

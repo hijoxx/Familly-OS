@@ -22,16 +22,16 @@ The use case returns a small **flag enum**, not URIs. URIs are an API concern.
 
 ```csharp
 [Flags]
-public enum RunActions
+public enum StatementActions
 {
-    None        = 0,
-    Edit        = 1 << 0,
-    Delete      = 1 << 1,
-    Reparse     = 1 << 2,
-    AssignGuild = 1 << 3,
+    None      = 0,
+    Edit      = 1 << 0,
+    Delete    = 1 << 1,
+    Recompute = 1 << 2,
+    Export    = 1 << 3,
 }
 
-public sealed record GetRunResult(RunSnapshot Run, RunActions AvailableActions);
+public sealed record GetStatementResult(StatementSnapshot Statement, StatementActions AvailableActions);
 ```
 
 ## Per-BC link policy
@@ -39,23 +39,23 @@ public sealed record GetRunResult(RunSnapshot Run, RunActions AvailableActions);
 The API project (`FamilyOs.Api`) owns a `Hateoas/` folder with one policy per resource (implementing `IHateoasLinkPolicy<T>`), plus `*RouteNames` and `*Rels` constants classes so route names and `rel` keys are never string literals at the call site.
 
 ```csharp
-public sealed class RunLinkPolicy : IHateoasLinkPolicy<GetRunResult>
+public sealed class StatementLinkPolicy : IHateoasLinkPolicy<GetStatementResult>
 {
-    public HateoasLinks BuildLinks(GetRunResult response, IHateoasLinkContext ctx)
+    public HateoasLinks BuildLinks(GetStatementResult response, IHateoasLinkContext ctx)
     {
-        var run = response.Run;
+        var statement = response.Statement;
         var actions = new Dictionary<string, HateoasLink>();
 
-        if (response.AvailableActions.HasFlag(RunActions.Edit))
-            actions[HateoasRels.Edit] = ctx.Link(PveRouteNames.Runs.Update, new { id = run.Id }, HateoasMethods.Patch);
+        if (response.AvailableActions.HasFlag(StatementActions.Edit))
+            actions[HateoasRels.Edit] = ctx.Link(StatementRouteNames.Update, new { id = statement.Id }, HateoasMethods.Patch);
 
-        if (response.AvailableActions.HasFlag(RunActions.Delete))
-            actions[HateoasRels.Delete] = ctx.Link(PveRouteNames.Runs.Delete, new { id = run.Id }, HateoasMethods.Delete);
+        if (response.AvailableActions.HasFlag(StatementActions.Delete))
+            actions[HateoasRels.Delete] = ctx.Link(StatementRouteNames.Delete, new { id = statement.Id }, HateoasMethods.Delete);
 
-        if (response.AvailableActions.HasFlag(RunActions.Reparse))
-            actions[HateoasRels.Reparse] = ctx.Link(PveRouteNames.Runs.Reparse, new { id = run.Id }, HateoasMethods.Post);
+        if (response.AvailableActions.HasFlag(StatementActions.Recompute))
+            actions[HateoasRels.Recompute] = ctx.Link(StatementRouteNames.Recompute, new { id = statement.Id }, HateoasMethods.Post);
 
-        var self = ctx.Link(PveRouteNames.Runs.Get, new { id = run.Id }, HateoasMethods.Get);
+        var self = ctx.Link(StatementRouteNames.Get, new { id = statement.Id }, HateoasMethods.Get);
         return new HateoasLinks(Self: self, Actions: actions);
     }
 }
@@ -68,15 +68,15 @@ Named routes — non-negotiable. Without `WithName(...)`, `LinkGenerator` can't 
 ```csharp
 public override void Map(RouteGroupBuilder group)
 {
-    group.MapGet(Get,       "{id}").WithName(PveRouteNames.Runs.Get);
-    group.MapPatch(Edit,    "{id}").WithName(PveRouteNames.Runs.Update);
-    group.MapDelete(Delete, "{id}").WithName(PveRouteNames.Runs.Delete);
-    group.MapPost(Reparse,  "{id}/re-parse").WithName(PveRouteNames.Runs.Reparse);
+    group.MapGet(Get,       "{id}").WithName(StatementRouteNames.Get);
+    group.MapPatch(Edit,    "{id}").WithName(StatementRouteNames.Update);
+    group.MapDelete(Delete, "{id}").WithName(StatementRouteNames.Delete);
+    group.MapPost(Recompute,  "{id}/recompute").WithName(StatementRouteNames.Recompute);
 }
 
 private static async Task<IResult> Get(IMediator mediator, Guid id, CancellationToken ct)
 {
-    var result = await mediator.SendAsync<GetRunRequest, GetRunResult>(new(id), ct);
+    var result = await mediator.SendAsync<GetStatementRequest, GetStatementResult>(new(id), ct);
     return result.Match<IResult>(onSuccess: TypedResults.Ok, onFailure: MapError);
 }
 ```

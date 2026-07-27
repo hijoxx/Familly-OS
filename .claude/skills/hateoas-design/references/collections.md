@@ -9,12 +9,12 @@ Collections need three things: pagination, item-level actions, collection-level 
     ...
   ],
   "_pagination": {
-    "next": { "href": "/api/runs?cursor=abc", "method": "GET" },
+    "next": { "href": "/api/statements?cursor=abc", "method": "GET" },
     "prev": null,
     "total": 1284
   },
   "_actions": {
-    "create": { "href": "/api/runs", "method": "POST", "accepts": "application/json" }
+    "create": { "href": "/api/statements", "method": "POST", "accepts": "application/json" }
   }
 }
 ```

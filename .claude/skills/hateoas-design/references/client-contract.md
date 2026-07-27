@@ -21,14 +21,14 @@ function can(resource: Envelope<unknown>, action: string): boolean {
 UI code becomes:
 
 ```tsx
-{can(run, 'delete') && (
+{can(statement, 'delete') && (
   <DeleteButton
-    onClick={() => fetch(run._actions.delete.href, { method: run._actions.delete.method })}
+    onClick={() => fetch(statement._actions.delete.href, { method: statement._actions.delete.method })}
   />
 )}
 ```
 
-No more hand-maintained `canEditRun(user, run)` on the frontend.
+No more hand-maintained `canEditStatement(user, statement)` on the frontend.
 
 ## Hard rule
 

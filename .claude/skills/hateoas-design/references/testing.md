@@ -10,7 +10,7 @@ Example: "delete owner can delete + edit; viewer can only see (None)".
 
 ## 2. E2E (API)
 
-The endpoint test does `GET /runs/{id}` as different identities and asserts on `response._actions.keys()`. Then it **follows the link**: `request[response._actions.delete.method](response._actions.delete.href)` and asserts the action succeeds. This is the contract test — if it passes, links don't lie.
+The endpoint test does `GET /statements/{id}` as different identities and asserts on `response._actions.keys()`. Then it **follows the link**: `request[response._actions.delete.method](response._actions.delete.href)` and asserts the action succeeds. This is the contract test — if it passes, links don't lie.
 
 ## 3. Architecture test (NetArchTest)
 
@@ -26,7 +26,7 @@ The single most valuable test in this design:
 [Fact]
 public async Task Returned_action_links_must_be_callable_by_the_same_caller()
 {
-    var resp = await Client(asOwner).GetAsync("/api/runs/abc123");
+    var resp = await Client(asOwner).GetAsync("/api/statements/abc123");
     var env = await resp.AsEnvelope<RunResource>();
     foreach (var (rel, action) in env._actions)
     {

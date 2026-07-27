@@ -17,11 +17,11 @@ Resource responses opt in by adding two reserved keys at the root:
 ```jsonc
 {
   // ...resource fields...
-  "_self": { "href": "/api/runs/123", "method": "GET" },
+  "_self": { "href": "/api/statements/123", "method": "GET" },
   "_actions": {
-    "edit":   { "href": "/api/runs/123",          "method": "PATCH", "accepts": "application/json" },
-    "delete": { "href": "/api/runs/123",          "method": "DELETE" },
-    "parse":  { "href": "/api/runs/123/re-parse", "method": "POST" }
+    "edit":   { "href": "/api/statements/123",          "method": "PATCH", "accepts": "application/json" },
+    "delete": { "href": "/api/statements/123",          "method": "DELETE" },
+    "recompute": { "href": "/api/statements/123/recompute", "method": "POST" }
   }
 }
 ```

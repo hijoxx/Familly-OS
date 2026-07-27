@@ -40,7 +40,7 @@ Apply each heuristic as a question. A "no" is a finding.
 - After a destructive or important action, is the result visible (toast, in-page banner, redirect)?
 
 ### 1.2 Match between system and the real world
-- Do labels use the user's vocabulary, not internal model names (`character` not `entity`)?
+- Do labels use the user's vocabulary, not internal model names (`person` not `PersonEntity`)?
 - Are dates and durations formatted per the user's locale (intl, not raw ISO)?
 - Are jargon and acronyms explained on first occurrence (tooltip or microcopy)?
 

@@ -28,7 +28,7 @@ The version we adopt in FamilyOs is **pragmatic Level 3**: a small, opt-in `_act
 3. **A link points to an action the current user cannot perform.** If the policy says "owner only" and the caller isn't owner, the link is **absent**, not disabled. A returned link is a promise.
 4. **Two formats in the same API surface.** Pick one envelope per BC and stay with it.
 5. **Domain or Application layer assembles links.** Link generation is a primary-adapter concern. The use case returns `(Snapshot, AvailableActions flag)`; the API layer translates to URIs.
-6. **Generic `_links` on every endpoint.** Adding hypermedia to high-frequency, anonymous, read-only endpoints (search, leaderboards) burns bandwidth for no client value.
+6. **Generic `_links` on every endpoint.** Adding hypermedia to high-frequency, read-only list endpoints (search, bulk feeds) burns bandwidth for no client value.
 7. **Action URIs without the HTTP method.** Always emit `method`. Optionally `accepts` for body schema hints.
 8. **Different shapes for "no actions" and "actions empty."** If the response includes `_actions`, it's always an object (possibly `{}`), never absent.
 9. **Link names invented per endpoint.** Pick a vocabulary per BC (`LinkRels.cs`) and reuse.
@@ -64,7 +64,7 @@ The version we adopt in FamilyOs is **pragmatic Level 3**: a small, opt-in `_act
 |---|---|
 | 0 — Plumbing | `IHateoasService`, `Envelope`/`Action` DTOs in `SharedKernel`, `AddHateoas()` DI extension. No endpoint changes. |
 | 1 — One pilot resource per BC | Pick the resource with the richest action set. Add `WithName`, write the `LinkPolicy`, opt in. Additive field; no flag needed. |
-| 2 — Frontend consumes one action | Switch one button from "hardcoded route + client `canDelete`" to `run._actions.delete`. Measure: did we delete the client-side authorization check? |
+| 2 — Frontend consumes one action | Switch one button from "hardcoded route + client `canDelete`" to `statement._actions.delete`. Measure: did we delete the client-side authorization check? |
 | 3 — Audit pass | For each remaining resource-detail endpoint, decide add / skip using `references/when-to-add.md`. Document the decision in the endpoint file. |
 | 4 — Architecture test | Lock in: any new endpoint matching the "resource detail" predicate must produce an envelope. |
 

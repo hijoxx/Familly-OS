@@ -26,7 +26,7 @@ In FamilyOs's hexagon, both reduce to one rule: **business logic does not live i
    `session.Id.Value.ToString()`, `aggregate.Owner.Address.City`, `candidate.Pattern.Kind.Name`. The chain is asking. Ask the aggregate directly: `session.IdAsString()` or change the port to accept the VO.
 
 2. **Unwrapping a VO to pass its primitive to a port.**
-   `repository.Find(character.Region, character.RealmSlug, character.Name)` — the port should accept `WowCharacterRef`. Unwrapping happens inside the adapter implementation, where the EF Core query lives.
+   `repository.Find(statement.EngagementId, statement.Year, statement.Month)` — the port should accept `StatementPeriod`. Unwrapping happens inside the adapter implementation, where the EF Core query lives.
 
 3. **`new SomeVo(aggregate.X, aggregate.Y, ...)` inside a use case.**
    The use case is acting as a factory for a domain object. Move it: add `static SomeVo.From(aggregate)` or `aggregate.ProjectAsSomeVo()`.
@@ -188,7 +188,7 @@ grep -rEn "new [A-Z]\w+\(" src/*/*.Application/UseCases/ | grep -v "Result\.\|Fa
 Find repository ports that destructure VOs:
 
 ```bash
-grep -rEn "(string region|string realmSlug|string characterName)" src/*/*.Application/Ports/
+grep -rEn "(EngagementId engagementId, int year, int month)" src/*/*.Application/Ports/
 ```
 
 These are starting points, not verdicts — review each hit against the 6 smells and the "not a violation" list.
