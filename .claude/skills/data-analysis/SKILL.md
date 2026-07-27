@@ -107,7 +107,7 @@ A series decomposes into **trend + seasonality + residual**. Most "the metric ju
 - **Rolling average matched to the seasonal period:** 7-day for weekday effects, 28- or 30-day for monthly cycles, 12-month for annual. Never compare a Monday raw to a Sunday raw.
 - **Bracket point forecasts with prediction intervals.** A point estimate without uncertainty is a lie of false precision.
 - **Distinguish anomalies from change points.** Anomaly = spike that reverts. Change point = permanent shift in distribution. Different methods, different actions.
-- **Compare like-for-like windows.** YoY usually dominates WoW / MoM for seasonal businesses.
+- **Compare like-for-like windows.** Year-over-year usually dominates week-over-week / month-over-month for seasonal businesses.
 
 ---
 
