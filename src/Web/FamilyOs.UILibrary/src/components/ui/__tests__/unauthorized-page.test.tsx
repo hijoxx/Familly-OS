@@ -26,11 +26,11 @@ describe('UnauthorizedPage', () => {
         kind={401}
         title="Sign in required"
         description="You must be signed in to view this page."
-        context="Run /coaching protected"
+        context="Run /planning protected"
       />,
     );
     expect(screen.getByText(/must be signed in/i)).toBeInTheDocument();
-    expect(screen.getByText(/run \/coaching protected/i)).toBeInTheDocument();
+    expect(screen.getByText(/run \/planning protected/i)).toBeInTheDocument();
   });
 
   it('renders primary and secondary action slots', () => {

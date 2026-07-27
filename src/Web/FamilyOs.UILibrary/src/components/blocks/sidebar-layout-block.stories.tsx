@@ -5,7 +5,7 @@ import { Icon } from '../ui/icon';
 
 const sections = [
   {
-    title: 'Coaching',
+    title: 'Foyer',
     items: [
       { id: 'runs', label: 'Runs', icon: <Icon name="log-in" />, isActive: true },
       { id: 'levers', label: 'Levers', icon: <Icon name="log-out" /> },
@@ -28,22 +28,22 @@ type Story = StoryObj<typeof SidebarLayoutBlock>;
 
 export const Default: Story = {
   args: {
-    brand: <span className="font-bold">Wow PvE</span>,
+    brand: <span className="font-bold">FamilyOs</span>,
     sections,
     user: { name: 'Florian', role: 'Mage Fire' },
-    header: <span className="text-sm font-medium">Runs · Mythic+</span>,
+    header: <span className="text-sm font-medium">Runs · Prioritaire</span>,
     children: <div className="text-sm text-muted-foreground">Main content here.</div>,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Wow PvE')).toBeInTheDocument();
+    await expect(canvas.getByText('FamilyOs')).toBeInTheDocument();
     await expect(canvas.getByText('Main content here.')).toBeInTheDocument();
   },
 };
 
 export const Collapsed: Story = {
   args: {
-    brand: <span className="font-bold">Wow PvE</span>,
+    brand: <span className="font-bold">FamilyOs</span>,
     sections,
     user: { name: 'Florian', role: 'Mage Fire' },
     defaultCollapsed: true,

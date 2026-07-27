@@ -12,7 +12,7 @@ type Story = StoryObj<typeof Select>;
 
 export const Default: Story = {
   args: {
-    label: 'Spec',
+    label: 'Catégorie',
     options: [
       { value: 'fire', label: 'Fire' },
       { value: 'frost', label: 'Frost' },
@@ -22,6 +22,6 @@ export const Default: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Spec')).toBeInTheDocument();
+    await expect(canvas.getByText('Catégorie')).toBeInTheDocument();
   },
 };

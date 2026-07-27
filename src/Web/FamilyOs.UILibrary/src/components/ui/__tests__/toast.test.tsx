@@ -20,10 +20,10 @@ describe('Radix Toaster', () => {
     render(<Toaster />);
 
     act(() => {
-      toast('Run analyzed', { description: 'Ara-Kara +18' });
+      toast('Run analyzed', { description: 'Cuisine +18' });
     });
 
     expect(await screen.findByText('Run analyzed')).toBeInTheDocument();
-    expect(screen.getByText('Ara-Kara +18')).toBeInTheDocument();
+    expect(screen.getByText('Cuisine +18')).toBeInTheDocument();
   });
 });

@@ -4,21 +4,21 @@ import { type ColumnDef } from '@tanstack/react-table';
 import { DataTable } from './data-table';
 
 interface Run {
-  dungeon: string;
+  pièce: string;
   level: number;
   timed: boolean;
 }
 
 const columns: ColumnDef<Run>[] = [
-  { accessorKey: 'dungeon', header: 'Dungeon' },
+  { accessorKey: 'pièce', header: 'Pièce' },
   { accessorKey: 'level', header: 'Key' },
   { accessorKey: 'timed', header: 'Timed', cell: ({ row }) => (row.original.timed ? '✓' : '—') },
 ];
 
 const data: Run[] = [
-  { dungeon: 'Ara-Kara', level: 18, timed: true },
-  { dungeon: 'Stonevault', level: 17, timed: true },
-  { dungeon: 'City of Threads', level: 20, timed: false },
+  { pièce: 'Cuisine', level: 18, timed: true },
+  { pièce: 'Garage', level: 17, timed: true },
+  { pièce: 'Buanderie', level: 20, timed: false },
 ];
 
 const meta: Meta<typeof DataTable> = {
@@ -33,8 +33,8 @@ export const Runs: Story = {
   args: { columns, data },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Ara-Kara')).toBeInTheDocument();
-    await expect(canvas.getByText('Stonevault')).toBeInTheDocument();
+    await expect(canvas.getByText('Cuisine')).toBeInTheDocument();
+    await expect(canvas.getByText('Garage')).toBeInTheDocument();
   },
 };
 
@@ -44,13 +44,13 @@ export const SortableFilterablePaginated: Story = {
     data,
     enableSorting: true,
     enableFiltering: true,
-    filterPlaceholder: 'Filter dungeons…',
+    filterPlaceholder: 'Filter pièces…',
     enablePagination: true,
     pageSize: 2,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByPlaceholderText('Filter dungeons…')).toBeInTheDocument();
+    await expect(canvas.getByPlaceholderText('Filter pièces…')).toBeInTheDocument();
     await expect(canvas.getByText('Previous')).toBeInTheDocument();
   },
 };

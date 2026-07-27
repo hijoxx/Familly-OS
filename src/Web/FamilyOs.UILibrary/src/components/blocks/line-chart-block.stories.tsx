@@ -3,16 +3,16 @@ import { expect, within } from 'storybook/test';
 import { LineChartBlock } from './line-chart-block';
 
 const data = [
-  { week: 'S18', ilvl: 600, percentile: 40 },
-  { week: 'S19', ilvl: 605, percentile: 55 },
-  { week: 'S20', ilvl: 610, percentile: 68 },
-  { week: 'S21', ilvl: 614, percentile: 75 },
-  { week: 'S22', ilvl: 619, percentile: 82 },
+  { week: 'S18', niveau: 600, score: 40 },
+  { week: 'S19', niveau: 605, score: 55 },
+  { week: 'S20', niveau: 610, score: 68 },
+  { week: 'S21', niveau: 614, score: 75 },
+  { week: 'S22', niveau: 619, score: 82 },
 ];
 
 const series = [
-  { dataKey: 'ilvl', label: 'Item Level', color: '#8B5CF6' },
-  { dataKey: 'percentile', label: 'Percentile', color: '#06B6D4' },
+  { dataKey: 'niveau', label: 'Item Level', color: '#8B5CF6' },
+  { dataKey: 'score', label: 'Score', color: '#06B6D4' },
 ];
 
 const meta: Meta<typeof LineChartBlock> = {

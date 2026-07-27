@@ -12,14 +12,14 @@ type Story = StoryObj<typeof RadialChartBlock>;
 
 export const SingleArc: Story = {
   args: {
-    title: 'Percentile',
+    title: 'Score',
     data: [{ key: 'pct', label: 'Top 5%', value: 95, color: '#8B5CF6' }],
     centerValue: '95',
-    centerLabel: 'percentile',
+    centerLabel: 'score',
     className: 'w-72',
   },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByText('Percentile')).toBeInTheDocument();
+    await expect(within(canvasElement).getByText('Score')).toBeInTheDocument();
   },
 };
 

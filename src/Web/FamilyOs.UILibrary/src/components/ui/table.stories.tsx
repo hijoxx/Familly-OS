@@ -13,16 +13,16 @@ type Story = StoryObj<typeof Table>;
 export const Default: Story = {
   args: {
     columns: [
-      { key: 'dungeon', header: 'Dungeon' },
-      { key: 'keystone', header: 'Key' },
+      { key: 'pièce', header: 'Pièce' },
+      { key: 'priorité', header: 'Key' },
     ],
     data: [
-      { id: '1', dungeon: 'Ara-Kara', keystone: '+18' },
-      { id: '2', dungeon: 'Stonevault', keystone: '+17' },
+      { id: '1', pièce: 'Cuisine', priorité: '+18' },
+      { id: '2', pièce: 'Garage', priorité: '+17' },
     ],
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Ara-Kara')).toBeInTheDocument();
+    await expect(canvas.getByText('Cuisine')).toBeInTheDocument();
   },
 };

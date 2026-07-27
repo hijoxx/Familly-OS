@@ -20,11 +20,11 @@ export const Default: Story = {
 };
 
 export const Required: Story = {
-  args: { label: 'Battletag', placeholder: 'Florian#2147', required: true, className: 'w-72' },
+  args: { label: 'Identifiant', placeholder: 'florian@example.com', required: true, className: 'w-72' },
 };
 
 export const WithHint: Story = {
-  args: { label: 'Realm', placeholder: 'Hyjal-EU', hint: 'Server-realm slug as used by Blizzard.', className: 'w-72' },
+  args: { label: 'Foyer', placeholder: 'Paris-FR', hint: 'Nom du foyer.', className: 'w-72' },
 };
 
 export const WithError: Story = {

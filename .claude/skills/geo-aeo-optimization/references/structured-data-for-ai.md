@@ -30,12 +30,12 @@ Validate with [validator.schema.org](https://validator.schema.org) and Google Ri
 - **Step-by-step page**: `HowTo` — only when the steps are visibly on the page.
 - **Original research / data page**: `Dataset` with methodology, licence, distribution.
 - **Comparison page**: `Article` + visible table; no specific schema for "comparison" — visible structure does the work.
-- **Wow artist profile**: `MusicGroup` / `Person` with `sameAs` to streaming + social.
-- **Wow release page**: `MusicAlbum` or `MusicRecording` with `byArtist`, `inAlbum`, `releaseDate`, `recordingOf`.
+- **FamilyOs artist profile**: `MusicGroup` / `Person` with `sameAs` to streaming + social.
+- **FamilyOs release page**: `MusicAlbum` or `MusicRecording` with `byArtist`, `inAlbum`, `releaseDate`, `recordingOf`.
 
 ---
 
-## Wow domain-specific schema
+## FamilyOs domain-specific schema
 
 For a music platform, the schema types that matter most for AI citation include:
 
@@ -47,7 +47,7 @@ For a music platform, the schema types that matter most for AI citation include:
 - `MusicPlaylist` — curated playlists.
 - `MusicEvent` — concerts.
 
-Each connects to streaming services via `sameAs`. The graph becomes denser; AI engines cite Wow as the canonical record for the artist.
+Each connects to streaming services via `sameAs`. The graph becomes denser; AI engines cite FamilyOs as the canonical record for the artist.
 
 ---
 

@@ -52,7 +52,7 @@ export function I18nProvider({
   registrations,
   provider,
   defaultLocale,
-  storageKey = 'wow.i18n.locale',
+  storageKey = 'familyos.i18n.locale',
   storage,
   children,
 }: Readonly<I18nProviderProps>) {

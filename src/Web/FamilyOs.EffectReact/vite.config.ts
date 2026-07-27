@@ -9,7 +9,7 @@ export default defineConfig(({ mode }) => {
       build: {
         lib: {
           entry: resolve(import.meta.dirname, 'src/index.ts'),
-          name: 'WowEffectReact',
+          name: 'FamilyOsEffectReact',
           formats: ['es'],
           fileName: 'index',
         },

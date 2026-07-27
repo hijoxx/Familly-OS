@@ -17,10 +17,10 @@ export const Default: Story = {
       { value: 'frost', label: 'Frost' },
       { value: 'arcane', label: 'Arcane' },
     ],
-    placeholder: 'Pick a spec',
+    placeholder: 'Choisir une catégorie',
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByRole('combobox', { name: /pick a spec/i })).toBeInTheDocument();
+    await expect(canvas.getByRole('combobox', { name: /choisir une catégorie/i })).toBeInTheDocument();
   },
 };

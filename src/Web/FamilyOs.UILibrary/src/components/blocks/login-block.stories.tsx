@@ -12,9 +12,9 @@ type Story = StoryObj<typeof LoginBlock>;
 
 export const Basic: Story = {
   args: {
-    brand: <span className="text-lg font-bold">Wow PvE</span>,
+    brand: <span className="text-lg font-bold">FamilyOs</span>,
     title: 'Welcome back',
-    description: 'Sign in to access your coaching dashboard.',
+    description: 'Sign in to access your planning dashboard.',
     footer: <>Don&apos;t have an account? <a className="underline" href="#">Sign up</a></>,
   },
   play: async ({ canvasElement }) => {
@@ -26,7 +26,7 @@ export const Basic: Story = {
 
 export const WithBattleNetOAuth: Story = {
   args: {
-    brand: <span className="text-lg font-bold">Wow PvE</span>,
+    brand: <span className="text-lg font-bold">FamilyOs</span>,
     title: 'Sign in',
     description: 'Use your Battle.net account.',
     oauthProviders: [

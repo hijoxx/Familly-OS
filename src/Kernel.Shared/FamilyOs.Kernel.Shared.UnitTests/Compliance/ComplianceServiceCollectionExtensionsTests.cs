@@ -20,21 +20,21 @@ public sealed class ComplianceServiceCollectionExtensionsTests
     [Fact]
     public void Should_Throw_When_HmacKeyMissing()
     {
-        ((Action)(() => new ServiceCollection().AddWowRedaction(Config(null))))
+        ((Action)(() => new ServiceCollection().AddRedaction(Config(null))))
             .Should().Throw<InvalidOperationException>();
     }
 
     [Fact]
     public void Should_Throw_When_HmacKeyBlank()
     {
-        ((Action)(() => new ServiceCollection().AddWowRedaction(Config("   "))))
+        ((Action)(() => new ServiceCollection().AddRedaction(Config("   "))))
             .Should().Throw<InvalidOperationException>();
     }
 
     [Fact]
     public void Should_Throw_When_HmacKeyNotBase64()
     {
-        ((Action)(() => new ServiceCollection().AddWowRedaction(Config("not valid base64!!!"))))
+        ((Action)(() => new ServiceCollection().AddRedaction(Config("not valid base64!!!"))))
             .Should().Throw<InvalidOperationException>();
     }
 
@@ -44,7 +44,7 @@ public sealed class ComplianceServiceCollectionExtensionsTests
         var validKey = Convert.ToBase64String(new byte[64]);
         var services = new ServiceCollection();
 
-        services.AddWowRedaction(Config(validKey));
+        services.AddRedaction(Config(validKey));
 
         services.BuildServiceProvider().GetService<IRedactorProvider>().Should().NotBeNull();
     }

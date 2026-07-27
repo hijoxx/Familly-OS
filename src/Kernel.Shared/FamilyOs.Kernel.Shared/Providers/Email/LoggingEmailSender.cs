@@ -1,5 +1,5 @@
 using Microsoft.Extensions.Logging;
-using WowGeneratedLogs;
+using GeneratedLogs;
 
 namespace FamilyOs.Kernel.Shared.Providers.Email;
 

@@ -13,7 +13,7 @@ type Story = StoryObj<typeof EmptyState>;
 export const Default: Story = {
   args: {
     title: 'No runs yet',
-    description: 'Import your first combat log to start coaching.',
+    description: 'Import your first document to start planning.',
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);

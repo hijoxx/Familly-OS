@@ -14,12 +14,12 @@ import {
 } from './form';
 import { Input } from './input';
 
-const schema = z.object({ battletag: z.string().min(3, 'At least 3 chars') });
+const schema = z.object({ identifiant: z.string().min(3, 'At least 3 chars') });
 
 function Fixture() {
   const form = useForm<z.infer<typeof schema>>({
     resolver: zodResolver(schema),
-    defaultValues: { battletag: '' },
+    defaultValues: { identifiant: '' },
   });
   return (
     <Form {...form}>
@@ -30,12 +30,12 @@ function Fixture() {
       >
         <FormField
           control={form.control}
-          name="battletag"
+          name="identifiant"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Battletag</FormLabel>
+              <FormLabel>Identifiant</FormLabel>
               <FormControl>
-                <Input placeholder="Florian#2147" {...field} />
+                <Input placeholder="florian@example.com" {...field} />
               </FormControl>
               <FormDescription>Used to import logs.</FormDescription>
               <FormMessage />
@@ -61,8 +61,8 @@ type Story = StoryObj<typeof Fixture>;
 export const Default: Story = {
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Battletag')).toBeInTheDocument();
-    await userEvent.type(canvas.getByPlaceholderText('Florian#2147'), 'ab');
+    await expect(canvas.getByText('Identifiant')).toBeInTheDocument();
+    await userEvent.type(canvas.getByPlaceholderText('florian@example.com'), 'ab');
     await userEvent.click(canvas.getByText('Save'));
     await expect(await canvas.findByText('At least 3 chars')).toBeInTheDocument();
   },

@@ -56,8 +56,8 @@ spotify pre-save campaign    |  —  |    ✓    |     —      |   —    |   �
 musician profile setup       |  ✓  |    ✓    |     ✓      |   ✓    |   ✓    |
 …
 
-Share of voice (Wow vs. closest 3 competitors), top 20 queries:
-  Wow: 11/20 cited (55%)  ↑ from 8/20 last month
+Share of voice (FamilyOs vs. closest 3 competitors), top 20 queries:
+  FamilyOs: 11/20 cited (55%)  ↑ from 8/20 last month
   Competitor A: 14/20
   Competitor B: 6/20
 

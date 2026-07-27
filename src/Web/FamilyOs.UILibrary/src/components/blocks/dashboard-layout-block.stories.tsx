@@ -6,7 +6,7 @@ import { Button } from '../ui/button';
 
 const sections = [
   {
-    title: 'Coaching',
+    title: 'Foyer',
     items: [
       { id: 'runs', label: 'Runs', icon: <Icon name="log-in" />, isActive: true },
       { id: 'levers', label: 'Levers', icon: <Icon name="log-out" /> },
@@ -17,7 +17,7 @@ const sections = [
     title: 'Library',
     items: [
       { id: 'spells', label: 'Spells', icon: <Icon name="log-out" /> },
-      { id: 'encounters', label: 'Encounters', icon: <Icon name="log-in" /> },
+      { id: 'événements', label: 'Événements', icon: <Icon name="log-in" /> },
     ],
   },
 ];
@@ -32,17 +32,17 @@ type Story = StoryObj<typeof DashboardLayoutBlock>;
 
 export const Default: Story = {
   args: {
-    brand: <span className="text-lg font-bold">Wow PvE</span>,
+    brand: <span className="text-lg font-bold">FamilyOs</span>,
     sections,
     user: { name: 'Florian', role: 'Mage Fire' },
     crumbs: [
-      { label: 'Coaching', href: '/coaching' },
+      { label: 'Foyer', href: '/planning' },
       { label: 'Runs' },
     ],
     headerActions: <Button variant="primary" size="sm">New run</Button>,
     sidebarCta: {
-      title: 'Wow Desktop',
-      description: 'Auto-sync your combat logs — Win + Mac.',
+      title: 'FamilyOs Desktop',
+      description: 'Auto-sync your documents — Win + Mac.',
       primaryLabel: 'Download',
       secondaryLabel: 'Learn more',
     },
@@ -50,7 +50,7 @@ export const Default: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Wow Desktop')).toBeInTheDocument();
+    await expect(canvas.getByText('FamilyOs Desktop')).toBeInTheDocument();
     await expect(canvas.getByRole('button', { name: 'Download' })).toBeInTheDocument();
     await expect(canvas.getByText('Dashboard canvas.')).toBeInTheDocument();
   },
@@ -58,7 +58,7 @@ export const Default: Story = {
 
 export const WithToolbar: Story = {
   args: {
-    brand: <span className="text-lg font-bold">Wow PvE</span>,
+    brand: <span className="text-lg font-bold">FamilyOs</span>,
     sections,
     user: { name: 'Florian', role: 'Mage Fire' },
     crumbs: [{ label: 'Runs' }],
@@ -75,7 +75,7 @@ export const WithToolbar: Story = {
 
 export const NoCta: Story = {
   args: {
-    brand: <span className="text-lg font-bold">Wow PvE</span>,
+    brand: <span className="text-lg font-bold">FamilyOs</span>,
     sections,
     user: { name: 'Florian', role: 'Mage Fire' },
     sidebarCta: false,

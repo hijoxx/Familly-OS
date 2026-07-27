@@ -7,10 +7,10 @@
    calme, précise et contemporaine.
 
    Theming model:
-   - :root              => app-agnostic neutrals + PvE light accents (default)
-   - [data-app="pvp"]   => PvP light accent overrides
-   - [data-theme="dark"]                      => neutrals dark + PvE dark accents
-   - [data-theme="dark"][data-app="pvp"]      => PvP dark accent overrides
+   - :root              => app-agnostic neutrals + Default light accents (default)
+   - [data-app="alt"]   => Alt light accent overrides
+   - [data-theme="dark"]                      => neutrals dark + Default dark accents
+   - [data-theme="dark"][data-app="alt"]      => Alt dark accent overrides
    ============================================ */
 
 :root {
@@ -47,7 +47,7 @@
   --color-text-tertiary: #8B8F8C;
   --color-placeholder: #8B8F8C;
 
-  /* ---- Accent Principal — PvE par défaut : Vert Émeraude ---- */
+  /* ---- Accent Principal — Default par défaut : Vert Émeraude ---- */
 
   /* Primary – CTA, éléments interactifs clés */
   --color-primary: #0F766E;
@@ -212,8 +212,8 @@
   --z-toast: 1080;
 }
 
-/* ========== Explicit PvE light (same as :root, for clarity & switching) ========== */
-[data-app="pve"] {
+/* ========== Explicit Default light (same as :root, for clarity & switching) ========== */
+[data-app="default"] {
   --color-primary: #0F766E;
   --color-primary-hover: #14948B;
   --color-primary-light: #E6F4F2;
@@ -226,8 +226,8 @@
   --shadow-focus: 0 0 0 3px rgba(15, 118, 110, 0.20);
 }
 
-/* ========== PvP light — Cramoisi : combat, intensité ========== */
-[data-app="pvp"] {
+/* ========== Alt light — Cramoisi : combat, intensité ========== */
+[data-app="alt"] {
   --color-primary: #B91C1C;
   --color-primary-hover: #DC2626;
   --color-primary-light: #FEE2E2;
@@ -240,7 +240,7 @@
   --shadow-focus: 0 0 0 3px rgba(185, 28, 28, 0.22);
 }
 
-/* ========== Dark Mode — neutrals partagés + PvE dark accents par défaut ========== */
+/* ========== Dark Mode — neutrals partagés + Default dark accents par défaut ========== */
 [data-theme="dark"],
 .dark {
   --color-bg: #121514;
@@ -257,7 +257,7 @@
   --color-text-tertiary: #8B8F8C;
   --color-placeholder: #5F6360;
 
-  /* PvE dark accent (default in dark mode) */
+  /* Default dark accent (default in dark mode) */
   --color-primary: #2DD4BF;
   --color-primary-hover: #5EEAD4;
   --color-primary-light: rgba(45, 212, 191, 0.18);
@@ -280,9 +280,9 @@
   --shadow-focus-error: 0 0 0 3px rgba(248, 113, 113, 0.28);
 }
 
-/* Explicit PvE dark (same as above, beats [data-app="pvp"] light) */
-[data-theme="dark"][data-app="pve"],
-.dark[data-app="pve"] {
+/* Explicit Default dark (same as above, beats [data-app="alt"] light) */
+[data-theme="dark"][data-app="default"],
+.dark[data-app="default"] {
   --color-primary: #2DD4BF;
   --color-primary-hover: #5EEAD4;
   --color-primary-light: rgba(45, 212, 191, 0.18);
@@ -295,9 +295,9 @@
   --shadow-focus: 0 0 0 3px rgba(45, 212, 191, 0.28);
 }
 
-/* ========== PvP dark — Rouge atténué pour fond sombre ========== */
-[data-theme="dark"][data-app="pvp"],
-.dark[data-app="pvp"] {
+/* ========== Alt dark — Rouge atténué pour fond sombre ========== */
+[data-theme="dark"][data-app="alt"],
+.dark[data-app="alt"] {
   --color-primary: #F87171;
   --color-primary-hover: #FCA5A5;
   --color-primary-light: rgba(248, 113, 113, 0.18);

@@ -3,13 +3,13 @@ using Microsoft.Extensions.Compliance.Classification;
 namespace FamilyOs.Kernel.Shared.Compliance;
 
 /// <summary>
-/// Wow's data classification taxonomy used by the redaction pipeline.
+/// The data classification taxonomy used by the redaction pipeline.
 /// Three classes, each backed by a distinct redactor registered in <see cref="ComplianceServiceCollectionExtensions"/>.
 /// </summary>
-public static class WowDataTaxonomy
+public static class DataTaxonomy
 {
     /// <summary>Name of the taxonomy. Reuse for every <see cref="DataClassification"/> we declare here.</summary>
-    public const string TaxonomyName = nameof(WowDataTaxonomy);
+    public const string TaxonomyName = nameof(DataTaxonomy);
 
     /// <summary>
     /// Authentication-grade secrets: passwords, OAuth tokens, refresh tokens, JWT keys, MFA secrets,
@@ -18,7 +18,7 @@ public static class WowDataTaxonomy
     public static DataClassification Secret { get; } = new(TaxonomyName, nameof(Secret));
 
     /// <summary>
-    /// Personally identifiable data: email, phone, battletag, display name, bio, IP address, user-agent.
+    /// Personally identifiable data: email, phone, display name, bio, IP address, user-agent.
     /// HMAC-hashed so logs can correlate across events without leaking the value.
     /// </summary>
     public static DataClassification Pii { get; } = new(TaxonomyName, nameof(Pii));

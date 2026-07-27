@@ -23,6 +23,6 @@
 
 When flagging, link to the relevant reference file:
 
-> `RaidSessionRepository.cs:42` — Returns `IEnumerable<RaidSessionEntity>` instead of `IReadOnlyList<RaidSessionSnapshot>`. See `references/linq-rules.md`. P1.
+> `TimeSlotRepository.cs:42` — Returns `IEnumerable<TimeSlotEntity>` instead of `IReadOnlyList<TimeSlotSnapshot>`. See `references/linq-rules.md`. P1.
 
 The reviewer learns the rule once; the fix is mechanical.

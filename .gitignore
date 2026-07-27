@@ -80,3 +80,4 @@ coverage/
 .sonarqube/
 /.claude/worktrees
 /.turbo/cache
+src/Web/**/debug-storybook.log

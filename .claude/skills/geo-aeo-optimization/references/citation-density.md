@@ -29,7 +29,7 @@ Princeton's GEO research showed that adding citations, statistics, and expert qu
 - Cite-your-own-data pages have outsized GEO lift because every claim is sourced and the source is you.
 - **Methodology page is mandatory**: how the data was collected, sample size, methodology, date range. Engines (and journalists) need this to trust the claim.
 
-For Wow: anonymized platform stats ("the state of independent music in 2026") become recurring annual citation surfaces.
+For FamilyOs: anonymized platform stats ("the state of independent music in 2026") become recurring annual citation surfaces.
 
 ---
 
@@ -38,7 +38,7 @@ For Wow: anonymized platform stats ("the state of independent music in 2026") be
 ### Stat with source
 ```
 Independent artists who release a single before their album see 3.2× more
-first-week streams ([Wow Music Report 2026](URL)).
+first-week streams ([FamilyOs Music Report 2026](URL)).
 ```
 
 ### Expert quote

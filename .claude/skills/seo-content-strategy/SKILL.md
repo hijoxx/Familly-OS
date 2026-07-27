@@ -60,12 +60,12 @@ description: SEO content strategy — intent-first keyword research, topical aut
 
 ---
 
-## Wow-specific notes (creator / musician platform)
+## FamilyOs-specific notes (creator / musician platform)
 
 Promising clusters to seed:
 - "How to grow as an independent musician" pillar → clusters on Spotify algorithms, TikTok music discovery, mailing lists, merch.
-- "Set up your artist profile on Wow" pillar → product-led cluster mixing onboarding + SEO intent.
-- "Music industry data" linkable asset — Wow's own anonymized usage stats become the citation source.
+- "Set up your artist profile on FamilyOs" pillar → product-led cluster mixing onboarding + SEO intent.
+- "Music industry data" linkable asset — FamilyOs's own anonymized usage stats become the citation source.
 - Localized clusters per `fr`, `en`, `es` with **localized examples**, not machine-translated mirrors.
 
 Each cluster has an owner (one person), a quarterly cadence target, and a refresh schedule. Without an owner, the cluster decays.

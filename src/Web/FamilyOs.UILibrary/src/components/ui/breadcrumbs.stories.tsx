@@ -15,11 +15,11 @@ export const Default: Story = {
     <Breadcrumbs>
       <BreadcrumbItem href="/">Home</BreadcrumbItem>
       <BreadcrumbItem href="/runs">Runs</BreadcrumbItem>
-      <BreadcrumbItem>Ara-Kara +18</BreadcrumbItem>
+      <BreadcrumbItem>Cuisine +18</BreadcrumbItem>
     </Breadcrumbs>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Ara-Kara +18')).toBeInTheDocument();
+    await expect(canvas.getByText('Cuisine +18')).toBeInTheDocument();
   },
 };

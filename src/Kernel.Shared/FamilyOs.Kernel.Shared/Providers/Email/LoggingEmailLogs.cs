@@ -1,12 +1,11 @@
 using Microsoft.Extensions.Logging;
 using FamilyOs.Kernel.Shared.Compliance;
 
-namespace WowGeneratedLogs;
+namespace GeneratedLogs;
 
-// Declared outside the `Wow.*` namespace tree because the LoggerMessage source
-// generator emits unqualified `FamilyOs.Kernel.Shared.Compliance.*Attribute` references
-// for [Pii]/[Secret], which collide with the `FamilyOs.Kernel.Shared.Wow` namespace when
-// resolved from any descendant scope.
+// Declared in a top-level namespace, outside the `FamilyOs.Kernel.Shared.*` tree, so the
+// LoggerMessage source generator's unqualified `FamilyOs.Kernel.Shared.Compliance.*Attribute`
+// references for [Pii]/[Secret] resolve unambiguously from the generated code's scope.
 internal static partial class LoggingEmailLogs
 {
     [LoggerMessage(

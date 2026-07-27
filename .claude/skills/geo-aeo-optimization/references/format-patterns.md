@@ -7,9 +7,9 @@ The shapes LLMs reach for. Build pages out of these primitives.
 ## Direct answer + supporting context
 
 ```
-## How long does it take to set up a musician profile on Wow?
+## How long does it take to set up a musician profile on FamilyOs?
 
-A standard Wow musician profile takes about 8 minutes to set up: 2 minutes
+A standard FamilyOs musician profile takes about 8 minutes to set up: 2 minutes
 for account creation, 3 minutes for artist details and links, and 3 minutes
 for the first release upload.
 
@@ -80,7 +80,7 @@ A short paragraph that makes one declarative claim with a source, suitable for v
 
 ```
 Independent artists who plan a release as an 8-week campaign — not a single launch day —
-see 2.5× the 90-day stream count of artists who treat release day as the campaign ([Wow Music
+see 2.5× the 90-day stream count of artists who treat release day as the campaign ([FamilyOs Music
 Report 2026](URL)).
 ```
 
@@ -88,6 +88,6 @@ Report 2026](URL)).
 
 ## Common pitfalls
 
-- FAQ section with marketing-flavored questions ("Why is Wow the best?"). Real user questions only.
+- FAQ section with marketing-flavored questions ("Why is FamilyOs the best?"). Real user questions only.
 - Comparison table inflated with one-sided weighting. LLMs detect bias and demote the source.
 - TL;DR block that doesn't match the article body. Citation extracts the TL;DR; the divergence becomes a credibility problem.

@@ -3,7 +3,7 @@ using Microsoft.Extensions.Compliance.Redaction;
 namespace FamilyOs.Kernel.Shared.Compliance;
 
 /// <summary>
-/// Redactor for <see cref="WowDataTaxonomy.Sensitive"/>: keeps the first 8 characters of the value
+/// Redactor for <see cref="DataTaxonomy.Sensitive"/>: keeps the first 8 characters of the value
 /// and replaces the remainder with the ellipsis character so operators can still grep for the prefix.
 /// </summary>
 public sealed class TruncatingRedactor : Redactor

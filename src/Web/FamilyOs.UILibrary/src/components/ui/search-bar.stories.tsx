@@ -11,10 +11,10 @@ export default meta;
 type Story = StoryObj<typeof SearchBar>;
 
 export const Default: Story = {
-  args: { label: 'Search players', placeholder: 'name-realm' },
+  args: { label: 'Search players', placeholder: 'name-foyer' },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await userEvent.type(canvas.getByPlaceholderText('name-realm'), 'Florian');
-    await expect(canvas.getByPlaceholderText('name-realm')).toHaveValue('Florian');
+    await userEvent.type(canvas.getByPlaceholderText('name-foyer'), 'Florian');
+    await expect(canvas.getByPlaceholderText('name-foyer')).toHaveValue('Florian');
   },
 };

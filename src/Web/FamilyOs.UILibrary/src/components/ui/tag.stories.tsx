@@ -22,18 +22,18 @@ export const Default: Story = {
   },
 };
 
-export const Primary: Story = { args: { children: 'Mythic+', variant: 'primary' } };
+export const Primary: Story = { args: { children: 'Prioritaire', variant: 'primary' } };
 export const Success: Story = { args: { children: 'Timed', variant: 'success' } };
 export const Warning: Story = { args: { children: 'Late', variant: 'warning' } };
 export const Error: Story = { args: { children: 'Wiped', variant: 'error' } };
 export const Info: Story = { args: { children: 'New', variant: 'info' } };
 
 export const Removable: Story = {
-  args: { children: 'PvE', variant: 'success', removable: true, onRemove: () => undefined },
+  args: { children: 'Default', variant: 'success', removable: true, onRemove: () => undefined },
 };
 
 export const WithIcon: Story = {
-  args: { children: 'Coaching', variant: 'primary', icon: <Icon name="log-in" /> },
+  args: { children: 'Foyer', variant: 'primary', icon: <Icon name="log-in" /> },
 };
 
 export const Catalogue: Story = {

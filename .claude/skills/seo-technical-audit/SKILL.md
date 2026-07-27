@@ -72,11 +72,11 @@ Wire alerts into the same channel as production incidents — SEO regressions ha
 
 ---
 
-## Wow-specific notes
+## FamilyOs-specific notes
 
 - Each BC exposing public read endpoints (artist profile, release, event) declares its own canonical + JSON-LD via the API/SSR adapter. Schema generation is part of the BC's primary adapter.
 - A new public route is not "shipped" until: 200 on fresh crawl, self-canonical, indexable, schema validator passes, sitemap entry present, hreflang variants if i18n, Search Console URL inspection green.
-- `tests/Wow.ArchitectureTest/` can be extended with an `SeoConventionTests` suite asserting every HTML-returning controller exposes `canonical`, `title`, `meta description`, ≥ 1 JSON-LD block.
+- `tests/FamilyOs.ArchitectureTest/` can be extended with an `SeoConventionTests` suite asserting every HTML-returning controller exposes `canonical`, `title`, `meta description`, ≥ 1 JSON-LD block.
 
 ---
 

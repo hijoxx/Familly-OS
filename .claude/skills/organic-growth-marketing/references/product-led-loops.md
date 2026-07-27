@@ -13,7 +13,7 @@ Examples:
 - **Calendly's "Share my link"**: every meeting scheduled is a brand impression on the invitee.
 - **Slack's "Invite to workspace"**: invite UI in the main nav, not in admin settings.
 
-For Wow: artist profile sharing, collaborative playlists, co-release attribution — wherever two creators interact, the invite is the loop.
+For FamilyOs: artist profile sharing, collaborative playlists, co-release attribution — wherever two creators interact, the invite is the loop.
 
 ---
 
@@ -26,7 +26,7 @@ Examples:
 - **Loom recordings** with the player UI surfacing the Loom brand.
 - **Cal.com booking pages** with the Cal brand on the public URL.
 
-For Wow: artist profile public pages, release pages, "powered by Wow" badge on embedded player.
+For FamilyOs: artist profile public pages, release pages, "powered by FamilyOs" badge on embedded player.
 
 ---
 

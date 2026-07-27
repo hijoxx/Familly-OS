@@ -26,7 +26,7 @@ Different platforms = different algorithms, different hook styles, different len
 
 ## TikTok — cultural velocity, sound-led
 
-For Wow / music / creator categories: **TikTok is where music discovery happens.** Cannot be skipped.
+For FamilyOs / music / creator categories: **TikTok is where music discovery happens.** Cannot be skipped.
 
 - **Hook in the first 3 seconds.** No intro logos, no "today I'm going to show you". Lead with the surprise or the result.
 - **Native vertical 9:16**, captions on screen (sound off is most of consumption), 15–45 seconds optimal in 2026.
@@ -48,7 +48,7 @@ For Wow / music / creator categories: **TikTok is where music discovery happens.
 
 - Aesthetics-first audience. 7–15 seconds for hook, up to 60 seconds total.
 - Comments + saves are the primary distribution signals.
-- For Wow: artist profile clips, music release teasers, behind-the-scenes — Reels-native.
+- For FamilyOs: artist profile clips, music release teasers, behind-the-scenes — Reels-native.
 
 ---
 

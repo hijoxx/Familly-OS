@@ -38,7 +38,7 @@ JSON-LD is the recommended format. Put it in `<head>` (or anywhere in `<body>` �
 | Service / pricing page | `Service` and/or `Offer` with `priceSpecification`. |
 | Event | `Event` with `startDate`, `location`, `offers`. |
 | Recipe, HowTo, Course, JobPosting, FAQ | Only when the page genuinely matches — fake schema is penalized. |
-| Music release / artist (Wow domain) | `MusicAlbum`, `MusicRecording`, `MusicGroup` — links to streaming `sameAs`. |
+| Music release / artist (FamilyOs domain) | `MusicAlbum`, `MusicRecording`, `MusicGroup` — links to streaming `sameAs`. |
 
 ### 2.3 Validation
 - Validate every type against [validator.schema.org](https://validator.schema.org) AND Google's Rich Results Test.

@@ -13,8 +13,8 @@ import {
 
 const STEPS = [
   { title: 'Account', description: 'Your details' },
-  { title: 'Install', description: 'Find WoW' },
-  { title: 'Logging', description: 'Enable combat log' },
+  { title: 'Install', description: 'Find FamilyOs' },
+  { title: 'Logging', description: 'Enable document' },
   { title: 'Done', description: 'Start uploading' },
 ] as const;
 

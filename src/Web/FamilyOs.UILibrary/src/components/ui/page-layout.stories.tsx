@@ -35,7 +35,7 @@ export const Default: Story = {
 export const WithActions: Story = {
   args: {
     title: 'Runs',
-    subtitle: 'All recent dungeon runs.',
+    subtitle: 'All recent pièce runs.',
     headerActions: <Button>New run</Button>,
     children: <Body />,
   },
@@ -43,7 +43,7 @@ export const WithActions: Story = {
 
 export const WithSidebar: Story = {
   args: {
-    title: 'Coaching',
+    title: 'Foyer',
     sidebar: <Sidebar />,
     children: <Body />,
   },
@@ -51,7 +51,7 @@ export const WithSidebar: Story = {
 
 export const SidebarRight: Story = {
   args: {
-    title: 'Coaching',
+    title: 'Foyer',
     sidebar: <Sidebar />,
     sidebarPosition: 'right',
     children: <Body />,

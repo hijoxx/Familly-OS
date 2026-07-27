@@ -12,11 +12,11 @@ public sealed class DefaultHtmlEmailTemplateRendererTests
     [Fact]
     public void Should_RenderClickableAnchor_When_BodyContainsUrl()
     {
-        const string url = "https://sso.wow.gg/auth/callback?token=abc&return_url=https://app.wow.gg/auth/callback";
+        const string url = "https://sso.familyos.example/auth/callback?token=abc&return_url=https://app.familyos.example/auth/callback";
 
         var html = _renderer.RenderHtml("Sign in", $"Click the link below:\n{url}");
 
-        const string encoded = "https://sso.wow.gg/auth/callback?token=abc&amp;return_url=https://app.wow.gg/auth/callback";
+        const string encoded = "https://sso.familyos.example/auth/callback?token=abc&amp;return_url=https://app.familyos.example/auth/callback";
         html.Should().Contain($"<a href=\"{encoded}\"");
         html.Should().Contain($">{encoded}</a>");
     }

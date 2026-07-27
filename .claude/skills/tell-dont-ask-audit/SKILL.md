@@ -1,9 +1,9 @@
 ---
 name: tell-dont-ask-audit
-description: Audit Wow's Application layer for "Tell, Don't Ask" violations and Law of Demeter (LoD) chains. Catches business logic that has leaked from aggregates/VOs into use cases — property chains 3+ deep, VO construction inside handlers, conditional mutations driven by raw aggregate state, repository ports accepting destructured VO parts. Use when reviewing a new use case, doing a quarterly debt pass on a BC, or before extracting a behavior to a new aggregate. Pairs with `technical-debt-audit` (BC-wide grid) and `outbox-pattern` (the other "leaked-from-domain" smell).
+description: Audit FamilyOs's Application layer for "Tell, Don't Ask" violations and Law of Demeter (LoD) chains. Catches business logic that has leaked from aggregates/VOs into use cases — property chains 3+ deep, VO construction inside handlers, conditional mutations driven by raw aggregate state, repository ports accepting destructured VO parts. Use when reviewing a new use case, doing a quarterly debt pass on a BC, or before extracting a behavior to a new aggregate. Pairs with `technical-debt-audit` (BC-wide grid) and `outbox-pattern` (the other "leaked-from-domain" smell).
 ---
 
-# Skill: Tell, Don't Ask audit (Wow)
+# Skill: Tell, Don't Ask audit (FamilyOs)
 
 **Focus:** make sure the **application layer tells** domain objects what to do, never **asks** them for fields to compute, branch, or build with. When a use case starts reading three properties of an aggregate, that triangle is a domain method waiting to be born.
 
@@ -16,7 +16,7 @@ This skill is the companion to the `Application Layer Rules` and `Domain Layer R
 - **Tell, Don't Ask (Cunningham):** if you read an object's state to make a decision, the decision belongs on the object.
 - **Law of Demeter (Lieberherr):** a method should only talk to its parameters, its fields, objects it creates, and its direct collaborators — **not** to friends-of-friends. `a.B.C.D` is the canonical violation.
 
-In Wow's hexagon, both reduce to one rule: **business logic does not live in the application layer.** The use case orchestrates side effects (load, save, dispatch). The aggregate owns the invariants.
+In FamilyOs's hexagon, both reduce to one rule: **business logic does not live in the application layer.** The use case orchestrates side effects (load, save, dispatch). The aggregate owns the invariants.
 
 ---
 
@@ -26,7 +26,7 @@ In Wow's hexagon, both reduce to one rule: **business logic does not live in the
    `session.Id.Value.ToString()`, `aggregate.Owner.Address.City`, `candidate.Pattern.Kind.Name`. The chain is asking. Ask the aggregate directly: `session.IdAsString()` or change the port to accept the VO.
 
 2. **Unwrapping a VO to pass its primitive to a port.**
-   `repository.Find(character.Region, character.RealmSlug, character.Name)` — the port should accept `WowCharacterRef`. Unwrapping happens inside the adapter implementation, where the EF Core query lives.
+   `repository.Find(person.HouseholdId, person.CircleId, person.Name)` — the port should accept `PersonRef`. Unwrapping happens inside the adapter implementation, where the EF Core query lives.
 
 3. **`new SomeVo(aggregate.X, aggregate.Y, ...)` inside a use case.**
    The use case is acting as a factory for a domain object. Move it: add `static SomeVo.From(aggregate)` or `aggregate.ProjectAsSomeVo()`.
@@ -47,7 +47,7 @@ In Wow's hexagon, both reduce to one rule: **business logic does not live in the
 - Reading `aggregate.Id` to pass to another repository/aggregate — IDs are the public contract.
 - Reading one property to project into a response DTO (read-side, queries).
 - **Cross-BC mapping in a use case** (anti-corruption layer): mapping `KnowledgeMining.PatternKind` → `EncounterKnowledge.UseCaseKind` is an ACL. Neither domain should know the other. Keep it in the use case.
-- **Snapshot access across BC boundaries**: snapshots are the cross-BC integration contract. Reading `encounterSnapshot.UseCases.SelectMany(...)` from another BC's use case is by design.
+- **Snapshot access across BC boundaries**: snapshots are the cross-BC integration contract. Reading `engagementSnapshot.UseCases.SelectMany(...)` from another BC's use case is by design.
 - Reading a property inside the infrastructure adapter to assemble an external payload (`new Claim("sid", sessionId.Value.ToString())` inside `JwtTokenGenerator`). The leaf adapter that owns the wire format is allowed to know.
 
 ---
@@ -80,7 +80,7 @@ Per use case, in order:
 
 ---
 
-## Worked example (Coaching, 2026-05)
+## Worked example (Engagements, 2026-05)
 
 **Before** — `IngestRunOutcomeUseCase`:
 
@@ -99,7 +99,7 @@ Smell #4 (DTO field-by-field VO construction).
 **After** — factory on the domain record:
 
 ```csharp
-// Coaching.Domain
+// Engagements.Domain
 public sealed record ProgressionLever(...)
 {
     public static ProgressionLever Create(
@@ -115,7 +115,7 @@ public sealed record ProgressionLever(...)
             attributedAt);
 }
 
-// Coaching.Application
+// Engagements.Application
 domainLevers = command.Levers.Select(l => ProgressionLever.Create(
     l.UseCaseKey, l.Priority,
     l.EstimatedDpsGainPct, l.EstimatedDeathsAvoided,
@@ -188,7 +188,7 @@ grep -rEn "new [A-Z]\w+\(" src/*/*.Application/UseCases/ | grep -v "Result\.\|Fa
 Find repository ports that destructure VOs:
 
 ```bash
-grep -rEn "(string region|string realmSlug|string characterName)" src/*/*.Application/Ports/
+grep -rEn "(string householdId|string circleId|string personName)" src/*/*.Application/Ports/
 ```
 
 These are starting points, not verdicts — review each hit against the 6 smells and the "not a violation" list.

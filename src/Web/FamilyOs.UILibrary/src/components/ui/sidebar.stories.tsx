@@ -13,10 +13,10 @@ type Story = StoryObj<typeof Sidebar>;
 
 export const Default: Story = {
   args: {
-    logo: <span className="font-bold">Wow PvE</span>,
+    logo: <span className="font-bold">FamilyOs</span>,
     sections: [
       {
-        title: 'Coaching',
+        title: 'Foyer',
         items: [
           { id: 'runs', label: 'Runs', icon: <Icon name="log-in" />, isActive: true },
           { id: 'levers', label: 'Levers', icon: <Icon name="log-in" /> },
@@ -27,6 +27,6 @@ export const Default: Story = {
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Wow PvE')).toBeInTheDocument();
+    await expect(canvas.getByText('FamilyOs')).toBeInTheDocument();
   },
 };

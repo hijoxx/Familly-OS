@@ -80,11 +80,11 @@ Expect first citations to appear within 4–8 weeks of structural changes (engin
 
 ---
 
-## Wow-specific notes
+## FamilyOs-specific notes
 
-- "What is Wow", "How does Wow work", "Wow vs [competitor]" — own-brand AI-search queries. Make sure homepage, About, and comparison pages are GEO-clean from day one.
+- "What is FamilyOs", "How does FamilyOs work", "FamilyOs vs [competitor]" — own-brand AI-search queries. Make sure homepage, About, and comparison pages are GEO-clean from day one.
 - Music industry has high-volume informational queries ("how to release music independently", "how to grow on Spotify", "what is a split sheet") — each is a citation-rich landing surface. Build them with the chunk-first format.
-- Artist profile pages are entity pages by nature. `MusicGroup` / `Person` schema + `sameAs` to Spotify, Apple Music, Bandcamp, Wikipedia, Discogs. Turns Wow profiles into authoritative entity records that AI engines cite.
+- Artist profile pages are entity pages by nature. `MusicGroup` / `Person` schema + `sameAs` to Spotify, Apple Music, Bandcamp, Wikipedia, Discogs. Turns FamilyOs profiles into authoritative entity records that AI engines cite.
 - Original data from the platform (anonymized aggregate stats — "X % of indie releases hit Y in their first month") becomes the linkable asset and the GEO moat at the same time.
 
 ---

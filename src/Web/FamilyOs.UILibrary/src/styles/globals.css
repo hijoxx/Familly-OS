@@ -56,7 +56,7 @@
   --color-error-strong: var(--error-strong);
   --color-error-subtle: var(--error-subtle);
 
-  /* Top-tier achievement (mythic+, legendary percentile). */
+  /* Top-tier achievement (Prioritaire, legendary score). */
   --color-legendary: var(--legendary);
   --color-legendary-foreground: var(--legendary-foreground);
   --color-legendary-strong: var(--legendary-strong);
@@ -91,7 +91,7 @@
 }
 
 /* ============================================
-   Light (PvE default — Vert Émeraude)
+   Light (Default default — Vert Émeraude)
    ============================================ */
 :root {
   /* Radius: shadcn default lg; Cantabile keeps medium-tight */
@@ -146,7 +146,7 @@
   --error-strong: #991B1B;
   --error-subtle: #FEE2E2;
 
-  /* Legendary — top-tier achievement (mythic+, top percentile) */
+  /* Legendary — top-tier achievement (Prioritaire, top score) */
   --legendary: #7C3AED;
   --legendary-foreground: #FFFFFF;
   --legendary-strong: #5B21B6;
@@ -174,8 +174,8 @@
   --chart-5: #C084FC;
 }
 
-/* PvP light — Cramoisi */
-[data-app="pvp"] {
+/* Alt light — Cramoisi */
+[data-app="alt"] {
   --primary: #B91C1C;
   --primary-foreground: #FFFFFF;
   --accent: #FEE2E2;
@@ -184,7 +184,7 @@
 }
 
 /* ============================================
-   Dark (PvE default — Teal lumineux)
+   Dark (Default default — Teal lumineux)
    ============================================ */
 [data-theme="dark"] {
   --background: #121514;
@@ -255,8 +255,8 @@
   --chart-5: #C084FC;
 }
 
-/* PvP dark — Rouge atténué */
-[data-theme="dark"][data-app="pvp"] {
+/* Alt dark — Rouge atténué */
+[data-theme="dark"][data-app="alt"] {
   --primary: #F87171;
   --primary-foreground: #2A0A0A;
   --accent: rgba(248, 113, 113, 0.18);

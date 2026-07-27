@@ -27,13 +27,13 @@ export interface DesktopAppCtaProps extends HTMLAttributes<HTMLElement> {
 
 /**
  * Compact CTA card designed to fit in a Sidebar footer (or anywhere else).
- * Promotes downloading the Wow Desktop ingestion app — but the copy is fully
+ * Promotes downloading the FamilyOs Desktop ingestion app — but the copy is fully
  * overridable so the same component can pitch any product nudge.
  */
 export const DesktopAppCta = forwardRef<HTMLElement, DesktopAppCtaProps>((
   {
     title = 'Get the desktop app',
-    description = 'Sync your combat logs automatically — no copy-paste.',
+    description = 'Sync your documents automatically — no copy-paste.',
     primaryLabel = 'Download',
     primaryHref,
     onPrimaryClick,

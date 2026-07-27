@@ -84,19 +84,19 @@ Expected output: owned audience asset > 0; one functioning loop with measurable 
 
 ---
 
-## Wow-specific notes (musician / creator platform)
+## FamilyOs-specific notes (musician / creator platform)
 
 The product naturally maps to multiple loops at once — pick which one to engineer first.
 
 - **UGC loop (highest-leverage for music platforms):** every artist profile / release page / embedded player is a branded public surface. Every fan share, every collaboration post, every TikTok with a track is an impression. Make the brand visible (badge, link, share affordance) without being intrusive.
 - **Collaboration loop:** co-release credits, collaborative playlists, split-sheet flows. Each second collaborator is a likely-new-user invite.
-- **Data loop / linkable asset:** Wow's anonymized aggregate data becomes the recurring annual report cited industry-wide.
-- **Community:** the "indie artist who treats their release like a launch" archetype has shared interest. A Wow community around release strategy / promotion / fan-building has product-market fit that broader "musicians" doesn't.
+- **Data loop / linkable asset:** FamilyOs's anonymized aggregate data becomes the recurring annual report cited industry-wide.
+- **Community:** the "indie artist who treats their release like a launch" archetype has shared interest. A FamilyOs community around release strategy / promotion / fan-building has product-market fit that broader "musicians" doesn't.
 - **TikTok / Reels:** non-optional for the audience. Native short-form clips of artist stories, release teasers, micro-tutorials.
 - **Newsletter:** founder-voiced editorial on the indie music economy. Compounds slowly, durably; becomes credibility surface for press / partnerships / hiring.
 - **Localization:** music industry is national/regional in language and taste. Distinct content + community per language market (`fr`, `en`, `es`).
 
-The Wow bounded contexts already encode the entities that drive the loops. Growth's job is to surface those entities as public, shareable, branded artifacts — so usage of the product is, itself, marketing of the product.
+The FamilyOs bounded contexts already encode the entities that drive the loops. Growth's job is to surface those entities as public, shareable, branded artifacts — so usage of the product is, itself, marketing of the product.
 
 ---
 

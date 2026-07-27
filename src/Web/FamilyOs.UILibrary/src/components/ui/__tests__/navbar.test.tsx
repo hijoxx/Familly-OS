@@ -6,15 +6,15 @@ import { Navbar, NavItem } from '../navbar';
 describe('Navbar', () => {
   it('renders the nav landmark with brand, children, and actions', () => {
     render(
-      <Navbar brand={<span>WOW</span>} actions={<button type="button">Profile</button>}>
+      <Navbar brand={<span>FamilyOs</span>} actions={<button type="button">Profile</button>}>
         <NavItem href="/runs">Runs</NavItem>
-        <NavItem href="/cohorts" active>
-          Cohorts
+        <NavItem href="/groupes" active>
+          Groupes
         </NavItem>
       </Navbar>,
     );
     expect(screen.getByRole('navigation')).toBeInTheDocument();
-    expect(screen.getByText('WOW')).toBeInTheDocument();
+    expect(screen.getByText('FamilyOs')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Runs' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Profile' })).toBeInTheDocument();
   });

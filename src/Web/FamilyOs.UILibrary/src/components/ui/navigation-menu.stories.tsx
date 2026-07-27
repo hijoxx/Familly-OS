@@ -22,7 +22,7 @@ export const Default: Story = {
     <NavigationMenu>
       <NavigationMenuList>
         <NavigationMenuItem>
-          <NavigationMenuTrigger>Coaching</NavigationMenuTrigger>
+          <NavigationMenuTrigger>Foyer</NavigationMenuTrigger>
           <NavigationMenuContent>
             <NavigationMenuLink href="/levers">Levers</NavigationMenuLink>
             <NavigationMenuLink href="/runs">Runs</NavigationMenuLink>
@@ -33,6 +33,6 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Coaching')).toBeInTheDocument();
+    await expect(canvas.getByText('Foyer')).toBeInTheDocument();
   },
 };

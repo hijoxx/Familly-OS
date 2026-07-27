@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from 'react';
 
-export type AppName = 'pve' | 'pvp';
+export type AppName = 'default' | 'alt';
 export type ThemeMode = 'light' | 'dark' | 'system';
 export type ResolvedTheme = 'light' | 'dark';
 

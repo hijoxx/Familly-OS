@@ -5,11 +5,11 @@ using Microsoft.Extensions.DependencyInjection;
 namespace FamilyOs.Kernel.Shared.Compliance;
 
 /// <summary>
-/// Registers the Wow redaction stack on the DI container:
+/// Registers the redaction stack on the DI container:
 /// <list type="bullet">
-///   <item><see cref="WowDataTaxonomy.Secret"/> → <see cref="ErasingRedactor"/> (<c>***</c>)</item>
-///   <item><see cref="WowDataTaxonomy.Pii"/> → HMAC-SHA256 redactor (correlation-preserving)</item>
-///   <item><see cref="WowDataTaxonomy.Sensitive"/> → <see cref="TruncatingRedactor"/> (first 8 chars + ellipsis)</item>
+///   <item><see cref="DataTaxonomy.Secret"/> → <see cref="ErasingRedactor"/> (<c>***</c>)</item>
+///   <item><see cref="DataTaxonomy.Pii"/> → HMAC-SHA256 redactor (correlation-preserving)</item>
+///   <item><see cref="DataTaxonomy.Sensitive"/> → <see cref="TruncatingRedactor"/> (first 8 chars + ellipsis)</item>
 /// </list>
 ///
 /// The HMAC key is read from <c>Compliance:HmacKey</c> and is required in every environment.
@@ -20,7 +20,7 @@ public static class ComplianceServiceCollectionExtensions
 {
     public const string HmacKeyConfigPath = "Compliance:HmacKey";
 
-    public static IServiceCollection AddWowRedaction(
+    public static IServiceCollection AddRedaction(
         this IServiceCollection services,
         IConfiguration configuration)
     {
@@ -28,13 +28,13 @@ public static class ComplianceServiceCollectionExtensions
 
         services.AddRedaction(builder =>
         {
-            builder.SetRedactor<ErasingRedactor>(WowDataTaxonomy.Secret);
-            builder.SetRedactor<TruncatingRedactor>(WowDataTaxonomy.Sensitive);
+            builder.SetRedactor<ErasingRedactor>(DataTaxonomy.Secret);
+            builder.SetRedactor<TruncatingRedactor>(DataTaxonomy.Sensitive);
             builder.SetHmacRedactor(options =>
             {
                 options.Key = Convert.ToBase64String(hmacKey);
                 options.KeyId = 1;
-            }, WowDataTaxonomy.Pii);
+            }, DataTaxonomy.Pii);
         });
 
         return services;

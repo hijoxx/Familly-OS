@@ -141,7 +141,7 @@ public sealed class EmailRendererOptions
 {
     public const string SectionName = "Email:Renderer";
 
-    public string BrandName { get; set; } = "WoW";
+    public string BrandName { get; set; } = "FamilyOs";
     public string BrandColor { get; set; } = "#0f172a";
-    public string FooterText { get; set; } = "© WoW — This is an automated message.";
+    public string FooterText { get; set; } = "© FamilyOs — This is an automated message.";
 }

@@ -24,7 +24,7 @@ export const Default: Story = {
       <DrawerContent>
         <DrawerHeader>
           <DrawerTitle>Run details</DrawerTitle>
-          <DrawerDescription>Inspect a Mythic+ run.</DrawerDescription>
+          <DrawerDescription>Inspect a Prioritaire run.</DrawerDescription>
         </DrawerHeader>
       </DrawerContent>
     </Drawer>

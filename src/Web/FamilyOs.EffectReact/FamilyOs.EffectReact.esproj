@@ -4,7 +4,7 @@
     <ShouldRunTests>False</ShouldRunTests>
   </PropertyGroup>
   <ItemGroup>
-    <!-- Build ordering only: serializes the single workspace `npm install` (owned by Wow.I18n) before this build. -->
-    <ProjectReference Include="..\Wow.I18n\Wow.I18n.esproj" />
+    <!-- Build ordering only: serializes the single workspace `npm install` (owned by FamilyOs.I18n) before this build. -->
+    <ProjectReference Include="..\FamilyOs.I18n\FamilyOs.I18n.esproj" />
   </ItemGroup>
 </Project>

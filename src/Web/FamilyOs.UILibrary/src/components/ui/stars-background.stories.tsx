@@ -13,11 +13,11 @@ type Story = StoryObj<typeof StarsBackground>;
 export const Dark: Story = {
   render: () => (
     <StarsBackground className="flex h-64 w-full items-center justify-center bg-slate-900 text-white">
-      <span>Coaching night</span>
+      <span>Foyer night</span>
     </StarsBackground>
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Coaching night')).toBeInTheDocument();
+    await expect(canvas.getByText('Foyer night')).toBeInTheDocument();
   },
 };

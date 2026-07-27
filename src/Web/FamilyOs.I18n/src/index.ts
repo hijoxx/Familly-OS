@@ -1,5 +1,5 @@
 // ===========================================
-// WOW I18N — Frontend mirror of SharedKernel.Localization
+// FAMILYOS I18N — Frontend mirror of SharedKernel.Localization
 // ===========================================
 
 // Core primitives

@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
       build: {
         lib: {
           entry: path.resolve(__dirname, 'src/index.ts'),
-          name: 'WowUI',
+          name: 'FamilyOsUI',
           formats: ['es'],
           fileName: 'index',
         },
@@ -36,7 +36,7 @@ export default defineConfig(({ mode }) => {
             globals: {
               react: 'React',
               'react-dom': 'ReactDOM',
-              '@familyos/i18n': 'WowI18n',
+              '@familyos/i18n': 'FamilyOsI18n',
             },
           },
         },

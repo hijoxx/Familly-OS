@@ -6,7 +6,7 @@ import { Button } from '../ui/button';
 
 const sections = [
   {
-    title: 'Coaching',
+    title: 'Foyer',
     items: [
       { id: 'runs', label: 'Runs', icon: <Icon name="log-in" />, isActive: true },
       { id: 'levers', label: 'Levers', icon: <Icon name="log-out" /> },
@@ -24,20 +24,20 @@ type Story = StoryObj<typeof SidebarInsetBlock>;
 
 export const WithBreadcrumbs: Story = {
   args: {
-    brand: <span className="font-bold">Wow PvE</span>,
+    brand: <span className="font-bold">FamilyOs</span>,
     sections,
     user: { name: 'Florian', role: 'Mage Fire' },
     crumbs: [
       { label: 'Home', href: '/' },
       { label: 'Runs', href: '/runs' },
-      { label: 'Ara-Kara +18' },
+      { label: 'Cuisine +18' },
     ],
     headerActions: <Button variant="outline" size="sm">Export</Button>,
     children: <div className="text-sm text-muted-foreground">Inset content goes here.</div>,
   },
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Ara-Kara +18')).toBeInTheDocument();
+    await expect(canvas.getByText('Cuisine +18')).toBeInTheDocument();
     await expect(canvas.getByText('Export')).toBeInTheDocument();
   },
 };

@@ -10,7 +10,7 @@ export default defineConfig(({ mode }) => {
       build: {
         lib: {
           entry: path.resolve(__dirname, 'src/index.ts'),
-          name: 'WowI18n',
+          name: 'FamilyOsI18n',
           formats: ['es'],
           fileName: 'index',
         },

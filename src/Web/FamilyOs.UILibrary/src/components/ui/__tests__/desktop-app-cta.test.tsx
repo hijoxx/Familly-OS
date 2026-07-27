@@ -8,7 +8,7 @@ describe('DesktopAppCta', () => {
     render(<DesktopAppCta />);
     expect(screen.getByText('Get the desktop app')).toBeInTheDocument();
     expect(
-      screen.getByText('Sync your combat logs automatically — no copy-paste.'),
+      screen.getByText('Sync your documents automatically — no copy-paste.'),
     ).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Download' })).toBeInTheDocument();
   });
@@ -17,12 +17,12 @@ describe('DesktopAppCta', () => {
     render(
       <DesktopAppCta
         title="Try Pro"
-        description="Unlock cohorts"
+        description="Unlock groupes"
         primaryLabel="Upgrade"
       />,
     );
     expect(screen.getByText('Try Pro')).toBeInTheDocument();
-    expect(screen.getByText('Unlock cohorts')).toBeInTheDocument();
+    expect(screen.getByText('Unlock groupes')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Upgrade' })).toBeInTheDocument();
   });
 
@@ -36,9 +36,9 @@ describe('DesktopAppCta', () => {
   });
 
   it('renders a primary link when primaryHref is provided', () => {
-    render(<DesktopAppCta primaryHref="https://wow.example/download" />);
+    render(<DesktopAppCta primaryHref="https://familyos.example/download" />);
     const link = screen.getByRole('link', { name: 'Download' });
-    expect(link).toHaveAttribute('href', 'https://wow.example/download');
+    expect(link).toHaveAttribute('href', 'https://familyos.example/download');
   });
 
   it('fires onDismiss when the dismiss button is clicked', async () => {

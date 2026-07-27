@@ -12,7 +12,7 @@ type Story = StoryObj<typeof Navbar>;
 
 export const Default: Story = {
   render: () => (
-    <Navbar brand={<span className="font-bold">Wow PvE</span>} actions={<span>Profile</span>}>
+    <Navbar brand={<span className="font-bold">FamilyOs</span>} actions={<span>Profile</span>}>
       <NavItem active>Home</NavItem>
       <NavItem>Runs</NavItem>
       <NavItem>Levers</NavItem>
@@ -20,6 +20,6 @@ export const Default: Story = {
   ),
   play: async ({ canvasElement }) => {
     const canvas = within(canvasElement);
-    await expect(canvas.getByText('Wow PvE')).toBeInTheDocument();
+    await expect(canvas.getByText('FamilyOs')).toBeInTheDocument();
   },
 };

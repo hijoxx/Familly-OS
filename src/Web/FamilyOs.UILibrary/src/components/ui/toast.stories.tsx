@@ -9,7 +9,7 @@ function Fixture() {
       <div className="flex gap-2">
         <button
           type="button"
-          onClick={() => toast('Run analyzed', { description: 'Ara-Kara +18' })}
+          onClick={() => toast('Run analyzed', { description: 'Cuisine +18' })}
           className="rounded-md bg-primary px-3 py-1.5 text-sm text-primary-foreground"
         >
           Trigger toast
@@ -18,7 +18,7 @@ function Fixture() {
           type="button"
           onClick={() =>
             toast('Ingestion failed', {
-              description: 'Warcraft Logs rate limit reached',
+              description: 'Sync service rate limit reached',
               variant: 'error',
               action: (
                 <ToastAction

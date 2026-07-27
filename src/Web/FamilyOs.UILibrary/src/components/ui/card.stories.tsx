@@ -13,7 +13,7 @@ type Story = StoryObj<typeof Card>;
 export const Default: Story = {
   args: {
     title: 'Run analyzed',
-    subtitle: 'M+18 Ara-Kara',
+    subtitle: 'M+18 Cuisine',
     children: 'Body content.',
   },
   play: async ({ canvasElement }) => {

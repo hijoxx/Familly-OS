@@ -5,7 +5,7 @@ import type { SidebarSection } from '../../ui/sidebar';
 
 const sections: SidebarSection[] = [
   {
-    title: 'Coaching',
+    title: 'Foyer',
     items: [
       { id: 'home', label: 'Home', icon: <span data-testid="icon-home" /> },
       { id: 'levers', label: 'Levers', icon: <span data-testid="icon-levers" /> },

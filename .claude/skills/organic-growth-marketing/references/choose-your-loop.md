@@ -36,7 +36,7 @@ A loop is a closed system where one user's action generates input that produces 
 - Users contribute data → product becomes more valuable → attracts more users → more data → …
 - **Inputs**: contribution incentives.
 - **Gain**: marginal value per data point × growth in user base.
-- **Wins for**: review platforms (G2), data products (Glassdoor), benchmarking (RevenueCat), maps (Waze), playlists / discovery (Spotify, Wow).
+- **Wins for**: review platforms (G2), data products (Glassdoor), benchmarking (RevenueCat), maps (Waze), playlists / discovery (Spotify, FamilyOs).
 
 ---
 
@@ -60,7 +60,7 @@ Map your product to one or two of the above. Be honest:
 
 ---
 
-## Wow case
+## FamilyOs case
 
 The product has 3 loops simultaneously available:
 - UGC (artist profiles, releases, embedded players in the wild).
