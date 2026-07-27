@@ -1,11 +1,11 @@
 ---
 name: hateoas-design
-description: HATEOAS / Richardson Maturity Level 3 — design rules for adding hypermedia controls (available actions per response) to Wow's Minimal-API endpoints. Covers format choice (custom over HAL/Siren), authorization-driven link visibility, per-BC link policies, response envelopes, client contract, pitfalls. Use when adding `_links` / `_actions` to an endpoint, designing a new resource response, or auditing an existing one.
+description: HATEOAS / Richardson Maturity Level 3 — design rules for adding hypermedia controls (available actions per response) to FamilyOs's Minimal-API endpoints. Covers format choice (custom over HAL/Siren), authorization-driven link visibility, per-BC link policies, response envelopes, client contract, pitfalls. Use when adding `_links` / `_actions` to an endpoint, designing a new resource response, or auditing an existing one.
 ---
 
 # Skill: HATEOAS Design (Richardson Level 3)
 
-**Focus:** make each API response self-describing about *what the current user can do next* on this resource, without leaking actions they can't perform and without re-doing authorization on the client. Pairs with `authorization-ux` (UI mirror) and the Wow CLAUDE.md architecture rules.
+**Focus:** make each API response self-describing about *what the current user can do next* on this resource, without leaking actions they can't perform and without re-doing authorization on the client. Pairs with `authorization-ux` (UI mirror) and the FamilyOs CLAUDE.md architecture rules.
 
 The point is **not** "pure REST." The point is **collapsing the request-permission round-trip**: the response that returns a resource already tells the client which mutations are open right now, with the URI and HTTP verb to invoke them. The frontend stops guessing; it just renders what the server hands it.
 
@@ -15,7 +15,7 @@ The point is **not** "pure REST." The point is **collapsing the request-permissi
 
 HATEOAS is a constraint Roy Fielding considered a *pre-condition of REST*. Almost no major public API implements it. There are good reasons (bandwidth, no client consumes generic hypermedia, no agreed format, auth-context coupling).
 
-The version we adopt in Wow is **pragmatic Level 3**: a small, opt-in `_actions` block on selected resources, driven by the same authorization the backend already enforces. We do **not** ship a generic Siren engine; we ship a thin `IHateoasService` (with per-resource `IHateoasLinkPolicy<T>` implementations) that the endpoint pipeline calls when relevant.
+The version we adopt in FamilyOs is **pragmatic Level 3**: a small, opt-in `_actions` block on selected resources, driven by the same authorization the backend already enforces. We do **not** ship a generic Siren engine; we ship a thin `IHateoasService` (with per-resource `IHateoasLinkPolicy<T>` implementations) that the endpoint pipeline calls when relevant.
 
 **If the only justification for adding hypermedia is "REST purity," reject the change.** The justification must be a concrete client benefit: removing a `GET /me/permissions` round-trip, removing a hand-maintained `canEdit` mirror on the frontend, enabling a generic action menu.
 
@@ -85,7 +85,7 @@ The version we adopt in Wow is **pragmatic Level 3**: a small, opt-in `_actions`
 | Versioning and evolution of rels | `references/versioning.md` |
 | Testing — unit / E2E / architecture tests; the "link doesn't lie" test | `references/testing.md` |
 | Pitfalls — observed mistakes | `references/pitfalls.md` |
-| Vocabulary — link relations used in Wow | `references/vocabulary.md` |
+| Vocabulary — link relations used in FamilyOs | `references/vocabulary.md` |
 
 ---
 

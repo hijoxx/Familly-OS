@@ -1,0 +1,282 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ============================================
+   CANTABILE → shadcn theme mapping (HIJ-403)
+   "Atelier Contemporain — Le Geste Musical"
+   ============================================ */
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+
+  /* Status / display semantics — used by Badge, Alert, Tag, Toast. Per status, four roles: solid fill, foreground (on fill), strong (text on alpha bg), subtle (alert bg). */
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-success-strong: var(--success-strong);
+  --color-success-subtle: var(--success-subtle);
+
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-warning-strong: var(--warning-strong);
+  --color-warning-subtle: var(--warning-subtle);
+
+  --color-info: var(--info);
+  --color-info-foreground: var(--info-foreground);
+  --color-info-strong: var(--info-strong);
+  --color-info-subtle: var(--info-subtle);
+
+  /* Error aliases the existing destructive scale; both names allowed. */
+  --color-error: var(--destructive);
+  --color-error-foreground: var(--destructive-foreground);
+  --color-error-strong: var(--error-strong);
+  --color-error-subtle: var(--error-subtle);
+
+  /* Top-tier achievement (Prioritaire, legendary score). */
+  --color-legendary: var(--legendary);
+  --color-legendary-foreground: var(--legendary-foreground);
+  --color-legendary-strong: var(--legendary-strong);
+  --color-legendary-subtle: var(--legendary-subtle);
+
+  /* Avatar identity palette — picked by name hash, not semantic. */
+  --color-avatar-1: var(--avatar-1);
+  --color-avatar-2: var(--avatar-2);
+  --color-avatar-3: var(--avatar-3);
+  --color-avatar-4: var(--avatar-4);
+  --color-avatar-5: var(--avatar-5);
+  --color-avatar-6: var(--avatar-6);
+  --color-avatar-7: var(--avatar-7);
+
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --radius-xs: calc(var(--radius) - 6px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* ============================================
+   Light (Default default — Vert Émeraude)
+   ============================================ */
+:root {
+  /* Radius: shadcn default lg; Cantabile keeps medium-tight */
+  --radius: 0.75rem;
+
+  /* Neutres chauds */
+  --background: #F4F3F2;
+  --foreground: #1C1E1D;
+
+  --card: #FFFFFF;
+  --card-foreground: #1C1E1D;
+
+  --popover: #FFFFFF;
+  --popover-foreground: #1C1E1D;
+
+  /* Accent principal — Vert Émeraude */
+  --primary: #0F766E;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary — gris pierre clair pour fonds tertiaires */
+  --secondary: #EBEAE8;
+  --secondary-foreground: #1C1E1D;
+
+  /* Muted — utilisé pour fonds plus subtils (chips inactifs, table headers) */
+  --muted: #EBEAE8;
+  --muted-foreground: #5F6360;
+
+  /* Accent — hover state for ghost-like surfaces */
+  --accent: #E6F4F2;
+  --accent-foreground: #0D5D57;
+
+  /* Destructive — red 600 */
+  --destructive: #DC2626;
+  --destructive-foreground: #FFFFFF;
+
+  /* Status semantics — light mode */
+  --success: #10B981;
+  --success-foreground: #FFFFFF;
+  --success-strong: #166534;
+  --success-subtle: #DCFCE7;
+
+  --warning: #F59E0B;
+  --warning-foreground: #1C1E1D;
+  --warning-strong: #92400E;
+  --warning-subtle: #FEF3C7;
+
+  --info: #2563EB;
+  --info-foreground: #FFFFFF;
+  --info-strong: #1E40AF;
+  --info-subtle: #DBEAFE;
+
+  --error-strong: #991B1B;
+  --error-subtle: #FEE2E2;
+
+  /* Legendary — top-tier achievement (Prioritaire, top score) */
+  --legendary: #7C3AED;
+  --legendary-foreground: #FFFFFF;
+  --legendary-strong: #5B21B6;
+  --legendary-subtle: #EDE9FE;
+
+  /* Avatar identity palette — distinct hues cycled by name hash */
+  --avatar-1: #F59E0B;
+  --avatar-2: #F43F5E;
+  --avatar-3: #10B981;
+  --avatar-4: #0EA5E9;
+  --avatar-5: #8B5CF6;
+  --avatar-6: #EC4899;
+  --avatar-7: #78716C;
+
+  /* Borders + input chrome */
+  --border: #E6E4E2;
+  --input: #E6E4E2;
+  --ring: rgba(15, 118, 110, 0.40);
+
+  /* Charts — palette accordée (warm + emerald + accent corail) */
+  --chart-1: #0F766E;
+  --chart-2: #F59E0B;
+  --chart-3: #FB7185;
+  --chart-4: #2563EB;
+  --chart-5: #C084FC;
+}
+
+/* Alt light — Cramoisi */
+[data-app="alt"] {
+  --primary: #B91C1C;
+  --primary-foreground: #FFFFFF;
+  --accent: #FEE2E2;
+  --accent-foreground: #7F1D1D;
+  --ring: rgba(185, 28, 28, 0.42);
+}
+
+/* ============================================
+   Dark (Default default — Teal lumineux)
+   ============================================ */
+[data-theme="dark"] {
+  --background: #121514;
+  --foreground: #F4F3F2;
+
+  --card: #1B1F1D;
+  --card-foreground: #F4F3F2;
+
+  --popover: #1B1F1D;
+  --popover-foreground: #F4F3F2;
+
+  /* Vert teal sur fond sombre */
+  --primary: #2DD4BF;
+  --primary-foreground: #052E2B;
+
+  --secondary: #2A2D2B;
+  --secondary-foreground: #F4F3F2;
+
+  --muted: #2A2D2B;
+  --muted-foreground: #C9C6C3;
+
+  --accent: rgba(45, 212, 191, 0.18);
+  --accent-foreground: #5EEAD4;
+
+  --destructive: #F87171;
+  --destructive-foreground: #2A0A0A;
+
+  /* Status semantics — dark mode */
+  --success: #34D399;
+  --success-foreground: #052E1A;
+  --success-strong: #6EE7B7;
+  --success-subtle: rgba(52, 211, 153, 0.16);
+
+  --warning: #FBBF24;
+  --warning-foreground: #1C1006;
+  --warning-strong: #FCD34D;
+  --warning-subtle: rgba(251, 191, 36, 0.16);
+
+  --info: #60A5FA;
+  --info-foreground: #0A1A35;
+  --info-strong: #93C5FD;
+  --info-subtle: rgba(96, 165, 250, 0.16);
+
+  --error-strong: #FCA5A5;
+  --error-subtle: rgba(248, 113, 113, 0.16);
+
+  --legendary: #A78BFA;
+  --legendary-foreground: #1F0A35;
+  --legendary-strong: #C4B5FD;
+  --legendary-subtle: rgba(167, 139, 250, 0.16);
+
+  --avatar-1: #FBBF24;
+  --avatar-2: #FB7185;
+  --avatar-3: #34D399;
+  --avatar-4: #38BDF8;
+  --avatar-5: #A78BFA;
+  --avatar-6: #F472B6;
+  --avatar-7: #A8A29E;
+
+  --border: rgba(255, 255, 255, 0.12);
+  --input: rgba(255, 255, 255, 0.15);
+  --ring: rgba(45, 212, 191, 0.48);
+
+  --chart-1: #2DD4BF;
+  --chart-2: #FBBF24;
+  --chart-3: #FB7185;
+  --chart-4: #60A5FA;
+  --chart-5: #C084FC;
+}
+
+/* Alt dark — Rouge atténué */
+[data-theme="dark"][data-app="alt"] {
+  --primary: #F87171;
+  --primary-foreground: #2A0A0A;
+  --accent: rgba(248, 113, 113, 0.18);
+  --accent-foreground: #FCA5A5;
+  --ring: rgba(248, 113, 113, 0.50);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-foreground);
+  }
+}

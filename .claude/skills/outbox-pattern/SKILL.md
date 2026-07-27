@@ -1,13 +1,13 @@
 ---
 name: outbox-pattern
-description: Strict rules for Wow's transactional Outbox — IOutboxUnitOfWork, OutboxProcessor, OutboxCleanup. Covers the 10 hard rules (sealed, ILogger not Console, transactional dispatch boundary, retry policy, DLQ, observability, partial indexing, per-BC isolation), the audit checklist, and the failure modes that bit us in the 2026-05 debt audit. Use when touching anything under Kernel.Shared/Outbox or when adding a new BC that emits domain events.
+description: Strict rules for FamilyOs's transactional Outbox — IOutboxUnitOfWork, OutboxProcessor, OutboxCleanup. Covers the 10 hard rules (sealed, ILogger not Console, transactional dispatch boundary, retry policy, DLQ, observability, partial indexing, per-BC isolation), the audit checklist, and the failure modes that bit us in the 2026-05 debt audit. Use when touching anything under Kernel.Shared/Outbox or when adding a new BC that emits domain events.
 ---
 
-# Skill: Outbox pattern (Wow)
+# Skill: Outbox pattern (FamilyOs)
 
 **Focus:** make sure every domain event raised inside a transaction reaches its handler **exactly once and eventually**, with full observability and bounded retries. The Outbox is the most-critical infrastructure in a hexagonal + DDD system — if it leaks events, the system is silently broken.
 
-The May 2026 technical-debt audit found the Wow Outbox **functionally correct but operationally opaque**: `Console.WriteLine` in production, two non-`sealed` classes at the heart of the dispatch, `DateTime.UtcNow` baked into event timestamps. This skill is the standard to reach 9 / 10.
+The May 2026 technical-debt audit found the FamilyOs Outbox **functionally correct but operationally opaque**: `Console.WriteLine` in production, two non-`sealed` classes at the heart of the dispatch, `DateTime.UtcNow` baked into event timestamps. This skill is the standard to reach 9 / 10.
 
 ---
 
@@ -60,14 +60,14 @@ The May 2026 technical-debt audit found the Wow Outbox **functionally correct bu
 
 | Layer | File |
 |---|---|
-| Port (UoW) | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/IOutboxUnitOfWork.cs` |
-| Port (repo) | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/IOutboxRepository.cs` |
-| Port (dispatcher) | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/IEventDispatcher.cs` |
-| Domain event base | `src/Kernel.Shared/Wow.Kernel.Shared/{DomainEvent,BaseEvent}.cs` |
-| Outbox row | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/OutboxMessage.cs` |
-| Processor (logic) | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/OutboxProcessor.cs` |
-| Processor hosted | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/OutboxProcessorHostedService.cs` |
-| Cleanup hosted | `src/Kernel.Shared/Wow.Kernel.Shared/Outbox/OutboxCleanupHostedService.cs` |
+| Port (UoW) | `src/Kernel.Shared/FamilyOs.Kernel.Shared/Outbox/IOutboxUnitOfWork.cs` |
+| Port (repo) | `src/Kernel.Shared/FamilyOs.Kernel.Shared/Outbox/IOutboxRepository.cs` |
+| Port (dispatcher) | `src/Kernel.Shared/FamilyOs.Kernel.Shared/Outbox/IEventDispatcher.cs` |
+| Domain event base | `src/Kernel.Shared/FamilyOs.Kernel.Shared/{DomainEvent,BaseEvent}.cs` |
+| Outbox row | `src/Kernel.Shared/FamilyOs.Kernel.Shared/Outbox/OutboxMessage.cs` |
+| Processor (logic) | `src/Kernel.Shared/FamilyOs.Kernel.Shared/Outbox/OutboxProcessor.cs` |
+| Processor hosted | `src/Kernel.Shared/FamilyOs.Kernel.Shared/Outbox/OutboxProcessorHostedService.cs` |
+| Cleanup hosted | `src/Kernel.Shared/FamilyOs.Kernel.Shared/Outbox/OutboxCleanupHostedService.cs` |
 | EF Core adapter (per-BC) | `src/{BC}/{BC}.Infrastructure/Persistence/EfCoreOutboxUnitOfWork.cs` |
 | In-memory dispatcher | `src/Kernel.Shared/.../Outbox/InMemoryEventDispatcher.cs` |
 | RabbitMQ dispatcher | (planned per CLAUDE.md) |
@@ -110,7 +110,7 @@ The May 2026 technical-debt audit found the Wow Outbox **functionally correct bu
 
 ### Fix 1 — `Console.WriteLine` → `ILogger<T>`
 
-`src/Kernel.Shared/Wow.Kernel.Shared/Outbox/OutboxProcessor.cs`:
+`src/Kernel.Shared/FamilyOs.Kernel.Shared/Outbox/OutboxProcessor.cs`:
 
 ```csharp
 public sealed class OutboxProcessor(
@@ -175,7 +175,7 @@ After `RetryCount >= MaxRetries`, the row is no longer picked by `GetPendingAsyn
 
 ## Performance notes (for high-throughput BCs)
 
-The Wow plan targets ~500 K DAU with write-heavy ingestion (`LogIngestion`, `EventStore`). The Outbox under those loads:
+The FamilyOs plan targets ~500 K DAU with write-heavy ingestion (`LogIngestion`, `EventStore`). The Outbox under those loads:
 
 - **Partial index** is mandatory (rule #9). Without it, the polling query becomes `Seq Scan` at ~ 10 M rows.
 - **Batch size** of 100 is fine to 10 k events/s. Above that, increase `batchSize` and parallelise across columns (hash by `id`).

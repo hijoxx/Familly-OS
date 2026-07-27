@@ -9,19 +9,19 @@
 | Graph with shared parent via `Include` | `AsNoTrackingWithIdentityResolution()` |
 | Read for write | Default tracking. Load **only** aggregate root. |
 
-A Wow repo returns a Snapshot. So **always project to Snapshot directly**, never `ToList()` of Entity then `Map`. The latter doubles memory and disables column pruning + projection pushdown.
+A FamilyOs repo returns a Snapshot. So **always project to Snapshot directly**, never `ToList()` of Entity then `Map`. The latter doubles memory and disables column pruning + projection pushdown.
 
 ```csharp
 // WRONG
-var entities = await _db.RaidSessions.Include(s => s.Pulls).ToListAsync();
+var entities = await _db.TimeSlots.Include(s => s.Occurrences).ToListAsync();
 return entities.Select(e => e.ToSnapshot()).ToList();
 
 // RIGHT
-return await _db.RaidSessions
+return await _db.TimeSlots
     .Where(s => s.UserId == userId)
-    .Select(s => new RaidSessionSnapshot(
+    .Select(s => new TimeSlotSnapshot(
         s.Id, s.StartedAt, s.EndedAt,
-        s.Pulls.Select(p => new PullSnapshot(p.Id, p.BossId, p.Result)).ToList()))
+        s.Occurrences.Select(p => new PullSnapshot(p.Id, p.BossId, p.Result)).ToList()))
     .AsNoTracking()
     .ToListAsync();
 ```

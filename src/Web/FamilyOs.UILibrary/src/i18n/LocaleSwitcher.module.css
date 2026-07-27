@@ -1,0 +1,20 @@
+/* The control itself is the shared <Select> trigger (styled via triggerVariants);
+   these classes only cover flag sizing and the flag+name row inside each option. */
+
+.trigger {
+  width: auto;
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--spacing-2, 0.5rem);
+}
+
+.flag {
+  width: 1.25rem;
+  height: auto;
+  flex-shrink: 0;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08);
+}

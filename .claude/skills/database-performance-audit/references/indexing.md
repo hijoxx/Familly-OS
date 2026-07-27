@@ -38,7 +38,7 @@ CREATE INDEX idx_outbox_pending
   WHERE processed_at IS NULL;
 ```
 
-Wow-typical use cases: outbox (pending), runs (timed only), sessions (active only).
+FamilyOs-typical use cases: outbox (pending), timeslots (realized only), sessions (active only).
 
 ## GIN on JSONB
 

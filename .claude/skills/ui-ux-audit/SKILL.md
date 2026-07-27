@@ -79,7 +79,7 @@ Apply each heuristic as a question. A "no" is a finding.
 - 4xx/5xx have distinct UX: 4xx invites correction, 5xx invites retry + status link.
 
 ### 1.10 Help and documentation
-- Empty states teach the feature ("No runs yet — drag your combat log here").
+- Empty states teach the feature ("No documents yet — drop a file here").
 - Tooltips on icon-only controls.
 - Link to docs from the surface where the question arises, not from a generic Help menu.
 

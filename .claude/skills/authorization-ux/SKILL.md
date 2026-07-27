@@ -146,7 +146,7 @@ If the user can act under multiple tenants or assume roles:
 
 ## 9. Patterns for our domain (public profiles + claimed character)
 
-Mapped to a public PvE/PvP analytics site where the URL is public and anyone can be authenticated:
+Mapped to a public public analytics site where the URL is public and anyone can be authenticated:
 
 - `/players/:realm/:name` is **always public** — anyone can land there, including the owner. The owner gets a "You" badge + "Edit my info" CTA.
 - **Settings live elsewhere** (`/me/settings`), not on the public profile. Editing settings = editing your linked character, not editing public stats (which are derived from logs).

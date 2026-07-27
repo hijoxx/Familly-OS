@@ -16,7 +16,7 @@ The endpoint test does `GET /runs/{id}` as different identities and asserts on `
 
 - All endpoints that return a public resource carry `WithName`.
 - All controllers don't reference `LinkGenerator` directly — they go through `IHateoasService`.
-- Add to `tests/Wow.ArchitectureTest/`.
+- Add to `tests/FamilyOs.ArchitectureTest/`.
 
 ## The "link doesn't lie" test
 

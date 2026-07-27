@@ -1,11 +1,6 @@
 <Solution>
-  <!--
-    Main solution. Projects are added here as bounded contexts land, e.g.:
-
-      <Folder Name="/src/Kernel.Shared/">
-        <Project Path="src/Kernel.Shared/FamilyOs.Kernel.Shared/FamilyOs.Kernel.Shared.csproj" />
-      </Folder>
-
-    See CLAUDE.md ("Project Structure") for the target layout.
-  -->
+  <Folder Name="/src/Kernel.Shared/">
+    <Project Path="src/Kernel.Shared/FamilyOs.Kernel.Shared/FamilyOs.Kernel.Shared.csproj" />
+    <Project Path="src/Kernel.Shared/FamilyOs.Kernel.Shared.UnitTests/FamilyOs.Kernel.Shared.UnitTests.csproj" />
+  </Folder>
 </Solution>

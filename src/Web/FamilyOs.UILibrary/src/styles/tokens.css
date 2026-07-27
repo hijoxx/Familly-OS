@@ -1,0 +1,414 @@
+/* ============================================
+   CANTABILE DESIGN TOKENS
+   "Atelier Contemporain" — Le Geste Musical
+
+   Une interface fluide, arrondie avec retenue,
+   rythmée comme un geste musical,
+   calme, précise et contemporaine.
+
+   Theming model:
+   - :root              => app-agnostic neutrals + Default light accents (default)
+   - [data-app="alt"]   => Alt light accent overrides
+   - [data-theme="dark"]                      => neutrals dark + Default dark accents
+   - [data-theme="dark"][data-app="alt"]      => Alt dark accent overrides
+   ============================================ */
+
+:root {
+  /* ========== Palette — Atelier Contemporain ========== */
+
+  /* ---- Neutres (fondations — 90% de l'UI) ---- */
+
+  /* Gris chaud – background principal */
+  --color-bg: #F4F3F2;
+  --color-bg-warm: #F4F3F2;
+
+  /* Blanc cassé – surfaces élevées (cards, modals, popovers) */
+  --color-surface: #FFFFFF;
+  --color-white: #FFFFFF;
+
+  /* Gris pierre clair – bordures / séparateurs */
+  --color-border: #E6E4E2;
+  --color-border-light: #EBEAE8;
+
+  /* Gris pierre moyen – UI secondaire (placeholders, disabled) */
+  --color-muted: #C9C6C3;
+  --color-disabled: #C9C6C3;
+
+  /* ---- Texte — Lisible longtemps, sans fatigue ---- */
+
+  /* Texte principal (noir chaud, jamais pur) */
+  --color-text: #1C1E1D;
+  --color-text-primary: #1C1E1D;
+
+  /* Texte secondaire */
+  --color-text-secondary: #5F6360;
+
+  /* Texte tertiaire / hint */
+  --color-text-tertiary: #8B8F8C;
+  --color-placeholder: #8B8F8C;
+
+  /* ---- Accent Principal — Default par défaut : Vert Émeraude ---- */
+
+  /* Primary – CTA, éléments interactifs clés */
+  --color-primary: #0F766E;
+  --color-primary-hover: #14948B;
+  --color-primary-light: #E6F4F2;
+  --color-primary-dark: #0D5D57;
+  --color-on-primary: #FFFFFF;
+
+  /* Aliases pour compatibilité */
+  --color-emerald: #0F766E;
+  --color-emerald-light: #14948B;
+  --color-emerald-soft: #E6F4F2;
+
+  /* ---- Accent Secondaire — Corail (rare, émotionnel ≤5%) ---- */
+
+  --color-accent: #FB7185;
+  --color-accent-light: #FFE4E8;
+  --color-coral: #FB7185;
+  --color-coral-light: #FFE4E8;
+
+  /* ---- États Fonctionnels ---- */
+
+  --color-success: #16A34A;
+  --color-success-light: #DCFCE7;
+  --color-success-text: #166534;
+
+  --color-warning: #F59E0B;
+  --color-warning-light: #FEF3C7;
+  --color-warning-text: #92400E;
+
+  --color-error: #DC2626;
+  --color-error-light: #FEE2E2;
+  --color-error-text: #991B1B;
+
+  --color-info: #2563EB;
+  --color-info-light: #DBEAFE;
+  --color-info-text: #1E40AF;
+
+  /* ---- Legacy Neutrals (compatibilité) ---- */
+  --color-gray-50: #F4F3F2;
+  --color-gray-100: #EBEAE8;
+  --color-gray-200: #E6E4E2;
+  --color-gray-300: #D4D2CF;
+  --color-gray-400: #C9C6C3;
+  --color-gray-500: #8B8F8C;
+  --color-gray-600: #5F6360;
+  --color-gray-700: #3D403E;
+  --color-gray-800: #2A2D2B;
+  --color-gray-900: #1C1E1D;
+
+  /* ---- Category Colors (for Calendar, Events) ---- */
+  --color-yellow: #FEF3C7;
+  --color-yellow-border: #FCD34D;
+  --color-yellow-text: #92400E;
+
+  --color-green: #DCFCE7;
+  --color-green-border: #4ADE80;
+  --color-green-text: #166534;
+
+  --color-blue: #DBEAFE;
+  --color-blue-border: #60A5FA;
+  --color-blue-text: #1E40AF;
+
+  --color-purple: #F3E8FF;
+  --color-purple-border: #C084FC;
+  --color-purple-text: #6B21A8;
+
+  --color-pink: #FCE7F3;
+  --color-pink-border: #F472B6;
+  --color-pink-text: #9D174D;
+
+  --color-beige: #FEF3E2;
+  --color-beige-border: #FDBA74;
+  --color-beige-text: #9A3412;
+
+  /* ========== Typography — Stabilité avant style ========== */
+
+  /* Sans-serif humaniste — tient sur la durée */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+
+  /* ========== Spacing — Rythme visuel (multiples de 4) ========== */
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;   /* 4px */
+  --spacing-2: 0.5rem;    /* 8px */
+  --spacing-3: 0.75rem;   /* 12px */
+  --spacing-4: 1rem;      /* 16px */
+  --spacing-5: 1.25rem;   /* 20px */
+  --spacing-6: 1.5rem;    /* 24px */
+  --spacing-8: 2rem;      /* 32px */
+  --spacing-10: 2.5rem;   /* 40px */
+  --spacing-12: 3rem;     /* 48px */
+  --spacing-16: 4rem;     /* 64px */
+  --spacing-20: 5rem;     /* 80px */
+  --spacing-24: 6rem;     /* 96px */
+
+  /* ========== Border Radius ========== */
+  --radius-xs: 0.25rem;   /* 4px */
+  --radius-sm: 0.5rem;    /* 8px */
+  --radius-md: 0.75rem;   /* 12px */
+  --radius-lg: 1rem;      /* 16px max */
+
+  --radius-none: 0;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.5rem;
+  --radius-full: 9999px;
+
+  /* ========== Shadows — Légères, diffuses, jamais dramatiques ========== */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.06), 0 2px 4px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.10), 0 8px 16px rgba(0, 0, 0, 0.06);
+
+  /* Focus ring — visible mais calme (lié à --color-primary) */
+  --shadow-focus: 0 0 0 3px rgba(15, 118, 110, 0.20);
+  --shadow-focus-error: 0 0 0 3px rgba(220, 38, 38, 0.20);
+
+  /* ========== Transitions — Lent, intentionnel, musical ========== */
+  --ease-musical: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out: ease-out;
+
+  --transition-fast: 180ms var(--ease-musical);
+  --transition-normal: 220ms var(--ease-musical);
+  --transition-slow: 280ms var(--ease-musical);
+
+  --transition-color: color 180ms var(--ease-musical);
+  --transition-bg: background-color 180ms var(--ease-musical);
+  --transition-border: border-color 180ms var(--ease-musical);
+  --transition-shadow: box-shadow 220ms var(--ease-musical);
+  --transition-transform: transform 220ms var(--ease-musical);
+  --transition-opacity: opacity 180ms var(--ease-musical);
+  --transition-all: all 220ms var(--ease-musical);
+
+  /* ========== Z-Index ========== */
+  --z-base: 0;
+  --z-indicator: 1;
+  --z-dropdown: 1000;
+  --z-sticky: 1020;
+  --z-fixed: 1030;
+  --z-modal-backdrop: 1040;
+  --z-modal: 1050;
+  --z-popover: 1060;
+  --z-tooltip: 1070;
+  --z-toast: 1080;
+}
+
+/* ========== Explicit Default light (same as :root, for clarity & switching) ========== */
+[data-app="default"] {
+  --color-primary: #0F766E;
+  --color-primary-hover: #14948B;
+  --color-primary-light: #E6F4F2;
+  --color-primary-dark: #0D5D57;
+  --color-on-primary: #FFFFFF;
+
+  --color-accent: #FB7185;
+  --color-accent-light: #FFE4E8;
+
+  --shadow-focus: 0 0 0 3px rgba(15, 118, 110, 0.20);
+}
+
+/* ========== Alt light — Cramoisi : combat, intensité ========== */
+[data-app="alt"] {
+  --color-primary: #B91C1C;
+  --color-primary-hover: #DC2626;
+  --color-primary-light: #FEE2E2;
+  --color-primary-dark: #7F1D1D;
+  --color-on-primary: #FFFFFF;
+
+  --color-accent: #D97706;
+  --color-accent-light: #FEF3C7;
+
+  --shadow-focus: 0 0 0 3px rgba(185, 28, 28, 0.22);
+}
+
+/* ========== Dark Mode — neutrals partagés + Default dark accents par défaut ========== */
+[data-theme="dark"],
+.dark {
+  --color-bg: #121514;
+  --color-bg-warm: #121514;
+  --color-surface: #1B1F1D;
+
+  --color-border: #2A2D2B;
+  --color-border-light: #3D403E;
+  --color-muted: #5F6360;
+
+  --color-text: #F4F3F2;
+  --color-text-primary: #F4F3F2;
+  --color-text-secondary: #C9C6C3;
+  --color-text-tertiary: #8B8F8C;
+  --color-placeholder: #5F6360;
+
+  /* Default dark accent (default in dark mode) */
+  --color-primary: #2DD4BF;
+  --color-primary-hover: #5EEAD4;
+  --color-primary-light: rgba(45, 212, 191, 0.18);
+  --color-primary-dark: #14B8A6;
+  --color-on-primary: #052E2B;
+
+  --color-gray-50: #1B1F1D;
+  --color-gray-100: #2A2D2B;
+  --color-gray-200: #3D403E;
+  --color-gray-800: #E6E4E2;
+  --color-gray-900: #F4F3F2;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.20);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.35);
+  --shadow-xl: 0 16px 48px rgba(0, 0, 0, 0.45);
+
+  --shadow-focus: 0 0 0 3px rgba(45, 212, 191, 0.28);
+  --shadow-focus-error: 0 0 0 3px rgba(248, 113, 113, 0.28);
+}
+
+/* Explicit Default dark (same as above, beats [data-app="alt"] light) */
+[data-theme="dark"][data-app="default"],
+.dark[data-app="default"] {
+  --color-primary: #2DD4BF;
+  --color-primary-hover: #5EEAD4;
+  --color-primary-light: rgba(45, 212, 191, 0.18);
+  --color-primary-dark: #14B8A6;
+  --color-on-primary: #052E2B;
+
+  --color-accent: #FB7185;
+  --color-accent-light: rgba(251, 113, 133, 0.18);
+
+  --shadow-focus: 0 0 0 3px rgba(45, 212, 191, 0.28);
+}
+
+/* ========== Alt dark — Rouge atténué pour fond sombre ========== */
+[data-theme="dark"][data-app="alt"],
+.dark[data-app="alt"] {
+  --color-primary: #F87171;
+  --color-primary-hover: #FCA5A5;
+  --color-primary-light: rgba(248, 113, 113, 0.18);
+  --color-primary-dark: #DC2626;
+  --color-on-primary: #2A0A0A;
+
+  --color-accent: #FBBF24;
+  --color-accent-light: rgba(251, 191, 36, 0.18);
+
+  --shadow-focus: 0 0 0 3px rgba(248, 113, 113, 0.30);
+}
+
+/* ========== Base Styles ========== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-normal);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: background-color 220ms var(--ease-musical), color 220ms var(--ease-musical);
+}
+
+/* ========== Focus States — Visible mais calme ==========
+   Fallback focus indicator for bare interactive elements (raw <a>, native
+   controls) that don't ship their own ring. Component primitives override
+   this with `focus-visible:outline-none` + their own `ring-2 ring-ring/30`,
+   so this never doubles up — and crucially it's an `outline`, not a
+   `box-shadow`, so it can't fight a floating surface's elevation shadow
+   (that was leaking a teal halo around dropdowns / popovers). */
+:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Respecter prefers-reduced-motion (a11y) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ========== Selection ========== */
+::selection {
+  background-color: var(--color-primary-light);
+  color: var(--color-primary-dark);
+}
+
+/* ========== Scrollbar — Discret ========== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-muted);
+  border-radius: var(--radius-sm);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* ========== Skip link — accessibilité clavier ========== */
+.skip-to-content {
+  position: absolute;
+  top: -64px;
+  left: var(--spacing-4);
+  z-index: var(--z-toast);
+  padding: var(--spacing-3) var(--spacing-4);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  transition: top var(--transition-normal);
+}
+
+.skip-to-content:focus,
+.skip-to-content:focus-visible {
+  top: var(--spacing-4);
+  outline: none;
+  box-shadow: var(--shadow-focus);
+}
+
+/* ========== Visually hidden — accessibilité ========== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

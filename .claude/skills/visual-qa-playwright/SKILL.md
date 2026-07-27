@@ -190,7 +190,7 @@ Track findings as P0 / P1 / P2 with the screenshot filename as proof.
 - Fail the job if any diff > 0.5% pixels.
 - Generate an HTML report in the artifact bundle.
 
-For Wow, the lightweight path is **the contact sheet only**, reviewed by a human at audit time. Don't wire a pixel-diff gate without a process to approve baselines.
+For FamilyOs, the lightweight path is **the contact sheet only**, reviewed by a human at audit time. Don't wire a pixel-diff gate without a process to approve baselines.
 
 ---
 

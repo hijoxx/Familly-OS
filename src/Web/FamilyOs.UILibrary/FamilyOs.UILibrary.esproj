@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.VisualStudio.JavaScript.Sdk/1.0.1013726">
+  <PropertyGroup>
+    <StartupCommand>npm run storybook</StartupCommand>
+    <ShouldRunTests>False</ShouldRunTests>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Build ordering only: serializes the single workspace `npm install` (owned by FamilyOs.I18n) before this build. -->
+    <ProjectReference Include="..\FamilyOs.I18n\FamilyOs.I18n.esproj" />
+  </ItemGroup>
+</Project>

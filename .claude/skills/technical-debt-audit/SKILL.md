@@ -1,9 +1,9 @@
 ---
 name: technical-debt-audit
-description: Periodic technical-debt audit of the Wow backend. Four-axis grid (design-pattern compliance, code smells, test coverage, providers/email surface), per-BC scoring, P0/P1/P2 severity, remediation plan template. Use when running a quarterly debt review, before a major refactor, after a pivot, or when onboarding a new contributor who needs the lay of the land.
+description: Periodic technical-debt audit of the FamilyOs backend. Four-axis grid (design-pattern compliance, code smells, test coverage, providers/email surface), per-BC scoring, P0/P1/P2 severity, remediation plan template. Use when running a quarterly debt review, before a major refactor, after a pivot, or when onboarding a new contributor who needs the lay of the land.
 ---
 
-# Skill: Technical-debt audit (Wow backend)
+# Skill: Technical-debt audit (FamilyOs backend)
 
 **Focus:** produce, on demand, a reproducible debt snapshot of the backend (`src/`, excluding `src/Web/`). Outcome: a `docs/audits/YYYY-MM-technical-debt-audit.md` document with a composite score, top 10 actionable items, and a 2-wave remediation plan.
 
@@ -15,7 +15,7 @@ The first run of this skill produced `docs/audits/2026-05-technical-debt-audit.m
 
 - Quarterly debt review.
 - Before a major refactor (e.g. swapping the event bus, splitting a BC).
-- After a strategic pivot (e.g. the May 2026 coaching-platform pivot).
+- After a strategic pivot (e.g. the May 2026 engagements-platform pivot).
 - When a new lead engineer joins and needs the lay of the land.
 - When CI starts flapping and you suspect it's mapping or test-isolation drift.
 
@@ -126,8 +126,8 @@ For each BC under `src/`:
 |---|---|
 | Unit-test files & test count | `find src/{BC}/{BC}.Application.UnitTests/ -name '*Tests.cs'`; `grep -c '\\[Fact\\]\\|\\[Theory\\]'` |
 | Integration test count | `find tests/{BC}.IntegrationTests/` (often zero — that's the finding) |
-| E2E test count | `tests/WowPve.E2E.Tests/`, `tests/WowSso.E2E.Tests/` |
-| Architecture-rule count | `tests/Wow.ArchitectureTest/` |
+| E2E test count | `tests/Scheduling.E2E.Tests/`, `tests/Identity.E2E.Tests/` |
+| Architecture-rule count | `tests/FamilyOs.ArchitectureTest/` |
 | Mocking framework presence | `grep -r "Moq\\|NSubstitute\\|FakeItEasy" src/`. Must be zero. |
 | AAA / GWT comment presence | `grep -r "// Arrange\\|// Act\\|// Assert\\|// Given\\|// When\\|// Then" src/**/UnitTests/` |
 | `Should_X_When_Y` naming compliance ratio | total `Fact`/`Theory` vs those matching the pattern |

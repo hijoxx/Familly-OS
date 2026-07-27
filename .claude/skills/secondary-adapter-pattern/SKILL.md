@@ -1,13 +1,13 @@
 ---
 name: secondary-adapter-pattern
-description: How to add a new secondary adapter (HTTP-bound external service like Resend, Vonage, Warcraft Logs, Blizzard, Wago) to the Wow codebase. Covers port definition, options binding + ValidateOnStart, HttpClient via IHttpClientFactory, Polly resilience pipeline, fake + recording HttpMessageHandler, integration tests, outbox-backed delivery for mutating calls, and the contract-honesty rule. Use when wrapping any new external HTTP/SMTP/SMS/queue service in src/Providers/ or *.Infrastructure/.
+description: How to add a new secondary adapter (HTTP-bound external service like Resend, Vonage, Google Calendar, OpenWeather, Mapbox) to the FamilyOs codebase. Covers port definition, options binding + ValidateOnStart, HttpClient via IHttpClientFactory, Polly resilience pipeline, fake + recording HttpMessageHandler, integration tests, outbox-backed delivery for mutating calls, and the contract-honesty rule. Use when wrapping any new external HTTP/SMTP/SMS/queue service in src/Providers/ or *.Infrastructure/.
 ---
 
-# Skill: Secondary-adapter pattern (Wow)
+# Skill: Secondary-adapter pattern (FamilyOs)
 
-**Focus:** every external service the Wow backend talks to (Resend, Vonage, WCL GraphQL, Blizzard OAuth + API, Wago, RabbitMQ broker, eventually S3/CDN) goes through a thin **secondary adapter**. The adapter's job is to translate a hexagon-shaped port call into a network call, handle transient failure, and stay observable.
+**Focus:** every external service the FamilyOs backend talks to (Resend, Vonage, Google Calendar GraphQL, OpenWeather API, Mapbox, RabbitMQ broker, eventually S3/CDN) goes through a thin **secondary adapter**. The adapter's job is to translate a hexagon-shaped port call into a network call, handle transient failure, and stay observable.
 
-The May 2026 technical-debt audit scored the Wow providers surface **5.5 / 10** — clean hexagonal split, but naive `HttpClient.PostAsJsonAsync(...).EnsureSuccessStatusCode()`, no resilience, no `ValidateOnStart`, no Polly, no tests for Resend/Vonage. This skill is the standard to reach 9.
+The May 2026 technical-debt audit scored the FamilyOs providers surface **5.5 / 10** — clean hexagonal split, but naive `HttpClient.PostAsJsonAsync(...).EnsureSuccessStatusCode()`, no resilience, no `ValidateOnStart`, no Polly, no tests for Resend/Vonage. This skill is the standard to reach 9.
 
 ---
 
@@ -50,8 +50,8 @@ src/Providers/MyAdapter.UnitTests/
 ### 1. Port
 
 ```csharp
-// src/Kernel.Shared/Wow.Kernel.Shared/Providers/Whatever/IWhateverSender.cs
-namespace Wow.Kernel.Shared.Providers.Whatever;
+// src/Kernel.Shared/FamilyOs.Kernel.Shared/Providers/Whatever/IWhateverSender.cs
+namespace FamilyOs.Kernel.Shared.Providers.Whatever;
 
 public interface IWhateverSender
 {
@@ -102,7 +102,7 @@ public sealed class WhateverOptions
 // src/Providers/WhateverProvider/WhateverSender.cs
 using System.Net.Http.Json;
 using Microsoft.Extensions.Logging;
-using Wow.Kernel.Shared.Providers.Whatever;
+using FamilyOs.Kernel.Shared.Providers.Whatever;
 
 namespace WhateverProvider;
 
@@ -147,7 +147,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Http.Resilience;
 using Microsoft.Extensions.Options;
-using Wow.Kernel.Shared.Providers.Whatever;
+using FamilyOs.Kernel.Shared.Providers.Whatever;
 
 namespace WhateverProvider;
 
@@ -266,7 +266,7 @@ public sealed class FakeWhateverSender : IWhateverSender
 
 ## When the adapter mutates external state — outbox it
 
-Reads (`GET /encounters`, `GET /runs/{id}`) can be in-line. **Writes that produce side-effects the user can observe** (send email, send SMS, charge card, post webhook, push notification) must be **outbox-backed**.
+Reads (`GET /timeslots`, `GET /engagements/{id}`) can be in-line. **Writes that produce side-effects the user can observe** (send email, send SMS, charge card, post webhook, push notification) must be **outbox-backed**.
 
 Pattern: the use case raises a domain event (`PasswordResetRequestedEvent`); the outbox persists it transactionally; a background `EmailDeliveryProcessor` picks it up and calls the adapter; only on success does it mark processed.
 
@@ -330,7 +330,7 @@ public static IHttpClientBuilder AddHttpProvider<TOptions, TInterface, TImpl>(
 }
 ```
 
-Migrating Resend / Vonage / WCL / Blizzard / Wago to this shape collapses each provider's DI extension to ~ 10 LOC.
+Migrating Resend / Vonage / Google Calendar / OpenWeather / Mapbox to this shape collapses each provider's DI extension to ~ 10 LOC.
 
 ---
 
