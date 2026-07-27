@@ -107,7 +107,7 @@ sur un vrai changement.
 |---|---|---|
 | [`.claude/commands/tdd.md`](../../.claude/commands/tdd.md) | Machine à états TDD pilotable (`/tdd`). | 12, 11 |
 | [`.claude/commands/extract-tests.md`](../../.claude/commands/extract-tests.md) | Génère une spec de tests depuis un doc fonctionnel. | 12, 11 |
-| [`.claude/skills/`](../../.claude/skills/) | 29 skills : audits, patterns, design system — chacun un outil nommé et déclenchable. | 12, 02 |
+| [`.claude/skills/`](../../.claude/skills/) | 25 skills : audits, patterns, design system — chacun un outil nommé et déclenchable. | 12, 02 |
 | [`scripts/pre-pr-check.ps1`](../../scripts/pre-pr-check.ps1) | Vérifs pré-PR (encodage, EOL, Sonar) exécutables à la main. | 12, 09 |
 | [`scripts/install-hooks.ps1`](../../scripts/install-hooks.ps1) | Installe les hooks git. | 12 |
 

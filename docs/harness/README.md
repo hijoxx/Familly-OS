@@ -8,7 +8,7 @@ agent (Claude Code, ou un autre) travaille de façon fiable et reproductible : l
 règles qu'il suit, le contexte qu'il retrouve, les outils qu'il pilote, les
 preuves qu'il produit, les garde-fous au moment de livrer.
 
-FamilyOs a déjà un harness dense — un `CLAUDE.md` de 25 Ko, 29 skills, les
+FamilyOs a déjà un harness dense — un `CLAUDE.md` de 25 Ko, 25 skills, les
 commandes `/tdd` et `/extract-tests`, un hook de session qui installe le SDK, des
 gates CI de couverture, des hooks git. Cette anthologie **ne crée pas** un harness :
 elle **nomme, explique et cartographie** celui qui existe déjà, pour qu'il reste

@@ -34,10 +34,10 @@ If any answer is NO, the analysis is not ready.
 
 A well-framed question is worth ten queries.
 
-- **Write the question as a single SMART sentence** before writing any SQL. Bad: *"How is engagement?"*. Good: *"What % of musician accounts created in Q1 2026 logged in ≥ 3 times in their first 14 days?"*
+- **Write the question as a single SMART sentence** before writing any SQL. Bad: *"How is engagement?"*. Good: *"What % of households created in Q1 2026 had ≥ 3 members log in during their first 14 days?"*
 - **Apply 5 Whys** to convert a stakeholder request into the *underlying* question — the surface question is almost never the real one.
 - Distinguish:
-  - **North Star** — single number capturing core user value (e.g. weekly active musicians).
+  - **North Star** — single number capturing core user value (e.g. weekly active households).
   - **Leading indicators** — predictive levers you can move this quarter (signup → activation → first upload).
   - **Lagging indicators** — confirm but cannot be steered directly (revenue, churn).
 

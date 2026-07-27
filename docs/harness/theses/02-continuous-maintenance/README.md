@@ -15,7 +15,7 @@ séparée du travail — c'est une condition pour que le harness continue de fon
 
 ## Dans FamilyOs
 
-**La connaissance est cristallisée en 29 skills.** Chaque skill sous
+**La connaissance est cristallisée en 25 skills.** Chaque skill sous
 [`.claude/skills/`](../../../../.claude/skills/) est une unité : un `SKILL.md` avec
 une `description` qui contrôle *quand* il se déclenche, et des `references/` qui ne
 se chargent qu'au besoin. Des audits (`technical-debt-audit`, `tell-dont-ask-audit`,
@@ -47,27 +47,28 @@ actionnable, plan de remédiation. C'est l'outil qui empêche la dérive silenci
   repoussée avec raison.
 - Un skill qui parle du domaine d'**un autre projet** — voir ci-dessous.
 
-### Dette du harness lui-même (finding réel)
+### Dette du harness lui-même (finding réel, liquidé)
 
-La maintenance s'applique **au harness aussi**. La bibliothèque de skills a été
-portée quasi telle quelle depuis un autre projet (« Wow ») et n'est pas encore
-recalée sur FamilyOs : **15 des 29 skills** référencent ce projet tiers (word-boundary
-`wow`, plus `WowPve`, `WowSso`, `Blizzard`, `Warcraft`, `coaching-platform`,
-`@wow/i18n`). Exemple net —
-[`technical-debt-audit/SKILL.md`](../../../../.claude/skills/technical-debt-audit/SKILL.md)
-parle du *« Wow backend »*, de `src/Web/`, d'un « coaching-platform pivot » et de
-`WowPve.E2E.Tests`, aucun n'existant ici. C'est exactement le genre de dette que
-cette thèse dit de ne pas laisser traîner : le premier audit
+La maintenance s'applique **au harness aussi** — et cette anthologie en a fait la
+démonstration. La bibliothèque de skills avait été portée quasi telle quelle depuis
+un autre projet (« Wow », plus un cluster marketing d'une plateforme musicale) : noms
+de projet, chemins fantômes (`WowPve.E2E.Tests`, `@wow/i18n`), services externes
+gaming (Warcraft Logs, Blizzard), exemples travaillés dans un domaine « Coaching », et
+une fausse historique d'audit (« mai 2026 »). L'audit
 [`docs/audits/2026-07-agent-readiness.md`](../../../audits/2026-07-agent-readiness.md)
-le chiffre, et le playbook
-[`improve-harness.md`](../../playbooks/improve-harness.md) (recette D) décrit comment
-re-ancrer un skill sur le vrai domaine du repo.
+l'a chiffré (finding **F1**), puis le playbook
+[`improve-harness.md`](../../playbooks/improve-harness.md) (recette D) l'a liquidé :
+les skills backend/infra ont été **re-ancrés** sur FamilyOs (BC `Identity`, `Circles`,
+`Scheduling`, `Engagements` ; `@familyos/i18n` ; domaine `TimeSlot` / `Engagement` /
+`MonthlyStatement`), et le cluster marketing/SEO — sans surface dans un OS privé — a
+été **retiré**. C'est la boucle [`feedback`](../06-feedback/README.md) qui se referme :
+une dette trouvée par un audit, traitée dans la foulée, pas « notée pour plus tard ».
 
 ## Ancré dans
 
 | Fichier | Ce qu'il apporte |
 |---|---|
-| [`.claude/skills/`](../../../../.claude/skills/) | 29 unités de savoir réutilisables et découvrables. |
+| [`.claude/skills/`](../../../../.claude/skills/) | 25 unités de savoir réutilisables et découvrables. |
 | [`CLAUDE.md`](../../../../CLAUDE.md) → *Technical Debt Policy* | La règle « pas de dette non traitée ». |
 | [`.claude/skills/technical-debt-audit/`](../../../../.claude/skills/technical-debt-audit/) | L'outil d'audit périodique. |
 

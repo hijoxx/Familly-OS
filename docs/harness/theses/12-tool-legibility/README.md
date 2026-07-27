@@ -24,7 +24,7 @@ détection de type de test. L'agent sait exactement ce que la commande va faire,
 où elle s'arrête. [`/extract-tests`](../../../../.claude/commands/extract-tests.md)
 déclare son INPUT, son GOAL, sa méthodologie et son format de sortie.
 
-**Les skills sont une surface d'outils auto-descriptive.** Les 29 skills sous
+**Les skills sont une surface d'outils auto-descriptive.** Les 25 skills sous
 [`.claude/skills/`](../../../../.claude/skills/) portent chacun une `description` qui
 dit *quand* les déclencher — ils sont découvrables et sélectionnables, pas cachés.
 
