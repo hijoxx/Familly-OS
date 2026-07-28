@@ -1,0 +1,1726 @@
+<meta charset="utf-8">
+<title>FamilyOs — Maquettes & workflows</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+/* ============================================================= RESET */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+h1,h2,h3,h4,p{margin:0}
+ul{margin:0;padding:0;list-style:none}
+
+/* ============================================================= TOKENS */
+:root{
+  --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,"Times New Roman",serif;
+  --font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-mono:ui-monospace,"SF Mono","Cascadia Mono","Segoe UI Mono",Menlo,Consolas,monospace;
+
+  --canvas:#ECE6DB;   --panel:#FBF8F3;  --panel-2:#F2ECE1;
+  --ink:#2A2620;      --ink-2:#6E655A;  --ink-3:#9C9284;
+  --line:#E2DACC;     --line-2:#D3C9B8;
+  --brand:#1E5B54;    --on-brand:#FBF8F3;  --brand-2:#2C7A70;
+  --ember:#CE8A3C;
+  --ok:#5E9160; --warn:#C08A22; --alert:#C0553F;
+
+  --p-clay:#C0653F; --p-teal:#2E8C86; --p-plum:#8A5A83;
+  --p-gold:#96721E; --p-slate:#5A78A0; --p-rose:#BC6079; --p-sage:#5E9160;
+
+  --bezel:#17140F; --bezel-2:#241F18;
+  --shadow:0 1px 2px rgba(41,33,20,.05),0 8px 24px -12px rgba(41,33,20,.18);
+  --shadow-lg:0 30px 70px -30px rgba(30,25,15,.5),0 12px 30px -18px rgba(30,25,15,.35);
+  --r-xs:7px; --r-sm:10px; --r:14px; --r-lg:20px; --r-xl:30px;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --canvas:#1E1B15; --panel:#282420; --panel-2:#312C26;
+    --ink:#EEE8DC; --ink-2:#B4AA9B; --ink-3:#847A6C;
+    --line:#38322A; --line-2:#463F35;
+    --brand:#54B3A6; --on-brand:#0F2E2A; --brand-2:#6FC6BA;
+    --ember:#E0A253;
+    --ok:#77B37A; --warn:#D9AC4B; --alert:#DB7259;
+    --p-clay:#D07E56; --p-teal:#48ABA4; --p-plum:#B080A8;
+    --p-gold:#C6A24E; --p-slate:#84A0C4; --p-rose:#D486A0; --p-sage:#79B37C;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+    --shadow-lg:0 34px 80px -30px rgba(0,0,0,.75),0 12px 30px -18px rgba(0,0,0,.5);
+  }
+}
+:root[data-theme="light"]{
+  --canvas:#ECE6DB; --panel:#FBF8F3; --panel-2:#F2ECE1;
+  --ink:#2A2620; --ink-2:#6E655A; --ink-3:#9C9284;
+  --line:#E2DACC; --line-2:#D3C9B8;
+  --brand:#1E5B54; --on-brand:#FBF8F3; --brand-2:#2C7A70; --ember:#CE8A3C;
+  --ok:#5E9160; --warn:#C08A22; --alert:#C0553F;
+  --p-clay:#C0653F; --p-teal:#2E8C86; --p-plum:#8A5A83; --p-gold:#96721E;
+  --p-slate:#5A78A0; --p-rose:#BC6079; --p-sage:#5E9160;
+  --shadow:0 1px 2px rgba(41,33,20,.05),0 8px 24px -12px rgba(41,33,20,.18);
+  --shadow-lg:0 30px 70px -30px rgba(30,25,15,.5),0 12px 30px -18px rgba(30,25,15,.35);
+}
+:root[data-theme="dark"]{
+  --canvas:#1E1B15; --panel:#282420; --panel-2:#312C26;
+  --ink:#EEE8DC; --ink-2:#B4AA9B; --ink-3:#847A6C;
+  --line:#38322A; --line-2:#463F35;
+  --brand:#54B3A6; --on-brand:#0F2E2A; --brand-2:#6FC6BA; --ember:#E0A253;
+  --ok:#77B37A; --warn:#D9AC4B; --alert:#DB7259;
+  --p-clay:#D07E56; --p-teal:#48ABA4; --p-plum:#B080A8; --p-gold:#C6A24E;
+  --p-slate:#84A0C4; --p-rose:#D486A0; --p-sage:#79B37C;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px -14px rgba(0,0,0,.6);
+  --shadow-lg:0 34px 80px -30px rgba(0,0,0,.75),0 12px 30px -18px rgba(0,0,0,.5);
+}
+
+/* ============================================================= PAGE */
+body{
+  font-family:var(--font-ui);
+  color:var(--ink);
+  background:var(--canvas);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1200px 600px at 80% -5%, color-mix(in srgb,var(--ember) 8%,transparent), transparent 70%);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.icon{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2.5px solid var(--brand);outline-offset:2px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+
+/* ============================================================= MASTHEAD */
+.mast{padding:clamp(48px,9vw,110px) 0 34px;position:relative}
+.brandline{display:flex;align-items:center;gap:11px;margin-bottom:clamp(30px,6vw,60px)}
+.brandmark{width:34px;height:34px;border-radius:9px;background:var(--brand);color:var(--on-brand);
+  display:grid;place-items:center;box-shadow:var(--shadow)}
+.brandmark .icon{font-size:19px;stroke-width:2}
+.brandword{font-weight:700;letter-spacing:-.01em;font-size:19px}
+.brandword b{color:var(--brand-2);font-weight:800}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brand-2)}
+.mast h1{font-family:var(--font-serif);font-weight:600;letter-spacing:-.02em;line-height:1.03;
+  font-size:clamp(2.5rem,7vw,5rem);margin:16px 0 0;text-wrap:balance;max-width:15ch}
+.mast .lede{font-size:clamp(1.05rem,2.2vw,1.32rem);color:var(--ink-2);max-width:60ch;margin-top:22px;text-wrap:pretty}
+.mast .lede b{color:var(--ink);font-weight:600}
+.principles{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.principles li{font-size:12.5px;font-weight:600;color:var(--ink-2);background:var(--panel);
+  border:1px solid var(--line);border-radius:999px;padding:7px 13px;box-shadow:var(--shadow)}
+.principles li span{color:var(--brand-2)}
+
+/* ============================================================= TOC / NAV */
+.toc{position:sticky;top:0;z-index:40;margin-top:26px;
+  background:color-mix(in srgb,var(--canvas) 86%,transparent);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc__row{display:flex;gap:5px;overflow-x:auto;padding:11px 0;scrollbar-width:thin}
+.toc a{white-space:nowrap;font-size:12.5px;font-weight:600;color:var(--ink-2);
+  padding:7px 12px;border-radius:999px;border:1px solid transparent;transition:.15s}
+.toc a:hover{color:var(--ink);background:var(--panel)}
+.toc a .n{color:var(--brand-2);font-variant-numeric:tabular-nums;margin-right:6px;font-family:var(--font-mono);font-size:11px}
+
+/* ============================================================= PLATE */
+.plate{padding:clamp(46px,8vw,84px) 0;border-bottom:1px solid var(--line);scroll-margin-top:68px}
+.plate__head{max-width:70ch;margin-bottom:34px}
+.plate__kicker{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.plate__kicker .tag{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--brand-2);background:color-mix(in srgb,var(--brand) 12%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--brand) 22%,var(--line));padding:5px 10px;border-radius:999px}
+.plate__kicker .bc{font-size:11.5px;font-weight:600;color:var(--ink-3);font-family:var(--font-mono)}
+.plate h2{font-family:var(--font-serif);font-weight:600;letter-spacing:-.018em;line-height:1.08;
+  font-size:clamp(1.7rem,3.6vw,2.5rem);text-wrap:balance}
+.plate__desc{font-size:1.06rem;color:var(--ink-2);margin-top:14px;text-wrap:pretty}
+.plate__desc b{color:var(--ink);font-weight:600}
+
+/* step strip */
+.steps{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;counter-reset:s}
+.steps li{counter-increment:s;position:relative;flex:1 1 190px;min-width:170px;
+  background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 15px 14px 46px;
+  font-size:13.5px;color:var(--ink-2);box-shadow:var(--shadow)}
+.steps li::before{content:counter(s);position:absolute;left:12px;top:13px;width:24px;height:24px;
+  border-radius:50%;background:var(--brand);color:var(--on-brand);font-weight:700;font-size:12.5px;
+  display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.steps li b{color:var(--ink);font-weight:600;display:block;margin-bottom:1px}
+
+/* ============================================================= STAGE (device pairing) */
+.stage{display:flex;flex-wrap:wrap;gap:clamp(18px,2.6vw,32px);align-items:flex-start}
+.frame{margin:0;min-width:0}
+.frame--mobile{flex:0 0 auto}
+.frame--web{flex:1 1 500px;min-width:0}
+.frame__cap{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3);margin-bottom:12px}
+.frame__cap .icon{font-size:14px;color:var(--brand-2)}
+/* desktop mockup scales to fit its column (set by JS); fully visible, no clip */
+.stage__scroll{overflow:hidden}
+
+/* ============================================================= PHONE */
+.phone{width:360px;max-width:92vw;background:var(--bezel);border-radius:var(--r-xl);
+  padding:11px;box-shadow:var(--shadow-lg);position:relative}
+.phone::after{content:"";position:absolute;left:50%;bottom:6px;transform:translateX(-50%);
+  width:110px;height:4px;border-radius:3px;background:rgba(255,255,255,.32)}
+.phone__screen{background:var(--canvas);border-radius:calc(var(--r-xl) - 9px);overflow:hidden;
+  display:flex;flex-direction:column;min-height:640px}
+.statusbar{display:flex;align-items:center;justify-content:space-between;padding:9px 20px 5px;
+  background:var(--panel);color:var(--ink);font-size:12.5px;font-weight:600}
+.statusbar .sb-i{display:flex;align-items:center;gap:6px}
+.statusbar .sb-i .icon{font-size:15px}
+.appbar{background:var(--panel);padding:6px 16px 13px;border-bottom:1px solid var(--line);
+  display:flex;align-items:center;gap:12px}
+.appbar__t{font-size:19px;font-weight:700;letter-spacing:-.02em;flex:1;min-width:0}
+.appbar__t small{display:block;font-size:11.5px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.appbar .ib{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  color:var(--ink-2);background:var(--panel-2);border:1px solid var(--line)}
+.appbar .ib .icon{font-size:17px}
+.pbody{padding:15px 14px 20px;display:flex;flex-direction:column;gap:12px;overflow:hidden;flex:1}
+.tabbar{display:flex;background:var(--panel);border-top:1px solid var(--line);padding:8px 6px 12px}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:10px;font-weight:600;color:var(--ink-3);padding:4px 0}
+.tabbar a .icon{font-size:21px}
+.tabbar a.on{color:var(--brand-2)}
+.tabbar a.on .icon{stroke-width:2.1}
+
+/* ============================================================= DESKTOP */
+.desktop{width:1040px;transform-origin:top left;background:var(--panel);border-radius:var(--r-lg);overflow:hidden;
+  box-shadow:var(--shadow-lg);border:1px solid var(--line-2)}
+.browserbar{display:flex;align-items:center;gap:14px;padding:11px 16px;background:var(--panel-2);
+  border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:7px}
+.dots i{width:11px;height:11px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#E4695A}.dots i:nth-child(2){background:#E5B94A}.dots i:nth-child(3){background:#66B87A}
+.omni{flex:1;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:999px;
+  padding:6px 14px;font-size:12.5px;color:var(--ink-3);display:flex;align-items:center;gap:8px;font-family:var(--font-mono)}
+.omni .icon{font-size:13px;color:var(--ok)}
+.omni b{color:var(--ink-2);font-weight:600}
+.dbody{display:grid;grid-template-columns:236px 1fr;min-height:660px}
+
+/* sidebar */
+.sidebar{background:var(--panel-2);border-right:1px solid var(--line);padding:16px 12px;
+  display:flex;flex-direction:column;gap:5px}
+.side-brand{display:flex;align-items:center;gap:9px;padding:5px 8px 12px}
+.side-brand .brandmark{width:28px;height:28px;border-radius:8px}
+.side-brand .brandmark .icon{font-size:16px}
+.side-brand b{font-size:15px;font-weight:800;letter-spacing:-.01em}
+.side-brand b span{color:var(--brand-2)}
+.circle-switch{display:flex;align-items:center;gap:9px;background:var(--panel);border:1px solid var(--line);
+  border-radius:var(--r);padding:8px 10px;margin-bottom:8px;box-shadow:var(--shadow)}
+.circle-switch .badge{width:26px;height:26px;border-radius:7px;background:var(--brand);color:var(--on-brand);
+  display:grid;place-items:center;font-weight:700;font-size:12px}
+.circle-switch .cs-t{flex:1;min-width:0;line-height:1.15}
+.circle-switch .cs-t b{font-size:12.5px;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.circle-switch .cs-t small{font-size:10.5px;color:var(--ink-3)}
+.circle-switch .icon{font-size:15px;color:var(--ink-3)}
+.side-group{font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;
+  color:var(--ink-3);padding:12px 10px 5px}
+.side-nav{display:flex;align-items:center;gap:11px;padding:8px 10px;border-radius:9px;
+  font-size:13.5px;font-weight:600;color:var(--ink-2);transition:.12s}
+.side-nav .icon{font-size:18px;color:var(--ink-3)}
+.side-nav:hover{background:var(--panel);color:var(--ink)}
+.side-nav.on{background:var(--brand);color:var(--on-brand)}
+.side-nav.on .icon{color:var(--on-brand)}
+.side-nav .pill{margin-left:auto;font-size:10.5px;font-weight:700;background:var(--panel);color:var(--ink-2);
+  border:1px solid var(--line);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.side-nav.on .pill{background:rgba(255,255,255,.22);color:var(--on-brand);border-color:transparent}
+.side-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 8px 4px;border-top:1px solid var(--line)}
+.side-foot .name{font-size:12.5px;font-weight:700;line-height:1.1}
+.side-foot .name small{display:block;font-size:10.5px;color:var(--ink-3);font-weight:500}
+.side-foot .icon{margin-left:auto;font-size:16px;color:var(--ink-3)}
+
+/* workarea */
+.workarea{display:flex;flex-direction:column;min-width:0}
+.worktop{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1px solid var(--line)}
+.worktop h3{font-size:19px;font-weight:800;letter-spacing:-.02em}
+.worktop h3 small{display:block;font-size:12px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.worktop .spacer{flex:1}
+.worksearch{background:var(--panel-2);border:1px solid var(--line);border-radius:999px;padding:7px 13px;
+  font-size:12.5px;color:var(--ink-3);display:flex;align-items:center;gap:8px;min-width:190px}
+.worksearch .icon{font-size:15px}
+.workmain{padding:22px;display:flex;flex-direction:column;gap:16px;flex:1}
+.cols{display:grid;grid-template-columns:1fr 320px;gap:18px;align-items:start}
+.cols--even{grid-template-columns:1fr 1fr}
+
+/* ============================================================= UI KIT */
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;border-radius:10px;
+  padding:9px 15px;background:var(--brand);color:var(--on-brand);box-shadow:var(--shadow);white-space:nowrap}
+.btn .icon{font-size:16px}
+.btn--ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line-2);box-shadow:none}
+.btn--sm{padding:6px 11px;font-size:12px;border-radius:8px}
+.btn--block{width:100%;justify-content:center}
+
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--who,var(--p-slate));color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:13px;flex:none;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,#000 12%,transparent)}
+.avatar.sm{width:26px;height:26px;font-size:11px}
+.avatar.lg{width:46px;height:46px;font-size:17px}
+.avatar.xl{width:60px;height:60px;font-size:22px}
+.who-clay{--who:var(--p-clay)}.who-teal{--who:var(--p-teal)}.who-plum{--who:var(--p-plum)}
+.who-gold{--who:var(--p-gold)}.who-slate{--who:var(--p-slate)}.who-rose{--who:var(--p-rose)}
+.who-sage{--who:var(--p-sage)}.who-brand{--who:var(--brand)}.who-ember{--who:var(--ember)}
+.stack{display:flex}
+.stack .avatar{margin-left:-9px;box-shadow:inset 0 0 0 1.5px rgba(0,0,0,.1),0 0 0 2px var(--panel)}
+.stack .avatar:first-child{margin-left:0}
+.stack .more{width:26px;height:26px;border-radius:50%;background:var(--panel-2);border:1.5px solid var(--line-2);
+  color:var(--ink-2);display:grid;place-items:center;font-size:10.5px;font-weight:700;margin-left:-9px;
+  box-shadow:0 0 0 2px var(--panel)}
+
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card--flat{box-shadow:none;background:var(--panel-2)}
+.card__h{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
+.card__h h4{font-size:13.5px;font-weight:700}
+.card__h .icon{font-size:16px;color:var(--brand-2)}
+.card__h .spacer{flex:1}
+.card__b{padding:14px 15px;display:flex;flex-direction:column;gap:11px}
+
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;
+  border-radius:999px;padding:4px 10px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2)}
+.chip .dot{width:8px;height:8px;border-radius:50%;background:var(--who,var(--ink-3))}
+.chip--scope{background:color-mix(in srgb,var(--who,var(--brand)) 13%,var(--panel));
+  border-color:color-mix(in srgb,var(--who,var(--brand)) 26%,var(--line));color:var(--ink)}
+.chip--brand{background:color-mix(in srgb,var(--brand) 13%,var(--panel));border-color:color-mix(in srgb,var(--brand) 26%,var(--line));color:var(--brand-2)}
+
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:700;letter-spacing:.02em;
+  border-radius:999px;padding:3px 9px;text-transform:uppercase}
+.badge .icon{font-size:12px}
+.b-ok{background:color-mix(in srgb,var(--ok) 16%,var(--panel));color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 30%,transparent)}
+.b-warn{background:color-mix(in srgb,var(--warn) 16%,var(--panel));color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 30%,transparent)}
+.b-alert{background:color-mix(in srgb,var(--alert) 16%,var(--panel));color:var(--alert);border:1px solid color-mix(in srgb,var(--alert) 30%,transparent)}
+.b-plan{background:var(--panel-2);color:var(--ink-2);border:1px solid var(--line-2)}
+.b-ember{background:color-mix(in srgb,var(--ember) 18%,var(--panel));color:var(--ember);border:1px solid color-mix(in srgb,var(--ember) 34%,transparent)}
+
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* list rows */
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row__main{flex:1;min-width:0}
+.row__main b{font-size:13.5px;font-weight:600;display:block;line-height:1.25}
+.row__main small{font-size:12px;color:var(--ink-3);display:flex;align-items:center;gap:6px;margin-top:2px}
+.row__main small .icon{font-size:13px}
+.row__end{display:flex;align-items:center;gap:8px;flex:none}
+
+/* agenda */
+.agenda{display:flex;flex-direction:column;gap:2px;position:relative}
+.slot{display:grid;grid-template-columns:52px 1fr;gap:10px;padding:9px 4px;position:relative}
+.slot__time{font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);text-align:right;padding-top:9px;font-variant-numeric:tabular-nums}
+.slot__card{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--who,var(--p-slate));
+  border-radius:10px;padding:9px 11px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.slot__card.ghost{opacity:.55;border-style:dashed;box-shadow:none;background:var(--panel-2)}
+.slot__card.cancel{opacity:.6}
+.slot__card.cancel .slot__t b{text-decoration:line-through;color:var(--ink-3)}
+.slot__t{display:flex;align-items:center;gap:9px}
+.slot__t b{font-size:13px;font-weight:600;flex:1;min-width:0;line-height:1.2}
+.slot__t .mono{font-size:11px;color:var(--ink-3)}
+.slot__meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.slot__type{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--who,var(--ink-3))}
+.nowline{display:flex;align-items:center;gap:8px;padding:2px 4px 2px 0;margin-left:52px}
+.nowline .t{font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--ember)}
+.nowline .l{flex:1;height:2px;background:var(--ember);border-radius:2px;position:relative}
+.nowline .l::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:7px;height:7px;border-radius:50%;background:var(--ember)}
+
+/* week grid (desktop agenda) */
+.week{display:grid;grid-template-columns:44px repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--panel)}
+.week .wh{padding:9px 6px;text-align:center;font-size:11px;font-weight:700;color:var(--ink-2);border-bottom:1px solid var(--line);border-left:1px solid var(--line)}
+.week .wh small{display:block;font-size:15px;color:var(--ink);font-weight:800}
+.week .wh.today{background:color-mix(in srgb,var(--ember) 14%,var(--panel));color:var(--ember)}
+.week .wh.today small{color:var(--ember)}
+.week .wh:first-child{border-left:0}
+.week .wtime{border-left:0;border-bottom:1px solid var(--line);padding:6px 4px;text-align:right;font-family:var(--font-mono);font-size:10px;color:var(--ink-3);min-height:52px}
+.week .wcell{border-left:1px solid var(--line);border-bottom:1px solid var(--line);padding:4px;min-height:52px;position:relative}
+.week .wev{border-radius:7px;padding:5px 7px;font-size:10.5px;font-weight:600;line-height:1.2;color:#fff;
+  background:var(--who,var(--p-slate));margin-bottom:3px}
+.week .wev small{display:block;font-weight:500;opacity:.9;font-size:9.5px}
+.week .wev.soft{background:color-mix(in srgb,var(--who) 20%,var(--panel));color:var(--ink);
+  border:1px solid color-mix(in srgb,var(--who) 40%,var(--line))}
+.week .wev.soft small{opacity:.7}
+
+/* mini legend */
+.legend{display:flex;flex-wrap:wrap;gap:7px 14px;font-size:11.5px;color:var(--ink-2)}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:3px;background:var(--who);display:block}
+
+/* scope viewer (interactive) */
+.viewer{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 4px}
+.viewer button{display:flex;align-items:center;gap:9px;background:var(--panel);border:1.5px solid var(--line-2);
+  border-radius:var(--r);padding:9px 13px;font-size:13px;font-weight:600;color:var(--ink-2);transition:.14s}
+.viewer button .avatar{width:28px;height:28px;font-size:11px}
+.viewer button small{display:block;font-size:11px;color:var(--ink-3);font-weight:500}
+.viewer button.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--panel));color:var(--ink);box-shadow:var(--shadow)}
+.viewer button.on small{color:var(--brand-2)}
+.viewpanel{background:color-mix(in srgb,var(--brand) 6%,var(--panel));border:1px solid var(--line);
+  border-radius:var(--r);padding:13px 15px;font-size:13px;color:var(--ink-2);margin-top:6px;display:flex;gap:11px;align-items:flex-start}
+.viewpanel .icon{font-size:18px;color:var(--brand-2);flex:none;margin-top:1px}
+.viewpanel b{color:var(--ink);font-weight:700}
+
+/* callout */
+.callout{background:color-mix(in srgb,var(--ember) 9%,var(--panel));border:1px solid color-mix(in srgb,var(--ember) 26%,var(--line));
+  border-radius:var(--r);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--ink-2)}
+.callout .icon{font-size:19px;color:var(--ember);flex:none;margin-top:1px}
+.callout b{color:var(--ink);font-weight:700}
+
+/* misc */
+.divide{height:1px;background:var(--line);margin:3px 0}
+.muted{color:var(--ink-3)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:13px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px}
+.tile .k{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);display:flex;align-items:center;gap:7px}
+.tile .k .icon{font-size:15px;color:var(--brand-2)}
+.tile .v{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.tile .v small{font-size:12px;font-weight:600;color:var(--ink-3)}
+
+/* input mock */
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:11.5px;font-weight:700;color:var(--ink-2)}
+.input{background:var(--panel);border:1.5px solid var(--line-2);border-radius:10px;padding:10px 12px;
+  font-size:13px;color:var(--ink);display:flex;align-items:center;gap:8px}
+.input.ph{color:var(--ink-3)}
+.input .icon{font-size:16px;color:var(--ink-3)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{font-size:12px;font-weight:600;border:1.5px solid var(--line-2);border-radius:8px;padding:7px 11px;color:var(--ink-2);background:var(--panel)}
+.seg button.on{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 11%,var(--panel));color:var(--brand-2)}
+
+.sheet-title{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin:2px 0 2px}
+
+.fabwrap{position:relative}
+.fab{position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:17px;background:var(--brand);
+  color:var(--on-brand);display:grid;place-items:center;box-shadow:0 10px 22px -8px color-mix(in srgb,var(--brand) 70%,transparent)}
+.fab .icon{font-size:24px;stroke-width:2.2}
+
+/* doc / file tiles */
+.filetile{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px}
+.filetile .ft-ic{width:38px;height:46px;border-radius:6px;background:color-mix(in srgb,var(--who,var(--p-slate)) 16%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--who,var(--p-slate)) 32%,var(--line));color:var(--who,var(--p-slate));
+  display:grid;place-items:center}
+.filetile .ft-ic .icon{font-size:19px}
+.filetile b{font-size:12.5px;font-weight:600;line-height:1.25}
+.filetile small{font-size:11px;color:var(--ink-3)}
+
+/* note cards */
+.note{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--who,var(--ember));
+  border-radius:0 0 var(--r) var(--r);padding:13px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:7px}
+.note h5{font-size:13px;font-weight:700}
+.note .val{font-family:var(--font-mono);font-size:15px;font-weight:600;letter-spacing:.04em}
+.note p{font-size:12px;color:var(--ink-2)}
+
+/* checklist */
+.check{display:flex;align-items:center;gap:11px;padding:9px 2px;border-bottom:1px solid var(--line);font-size:13.5px}
+.check:last-child{border-bottom:0}
+.check .box{width:20px;height:20px;border-radius:6px;border:2px solid var(--line-2);flex:none;display:grid;place-items:center;color:transparent}
+.check.done .box{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.check.done span{color:var(--ink-3);text-decoration:line-through}
+.check .box .icon{font-size:13px;stroke-width:2.6}
+.check .q{margin-left:auto;font-family:var(--font-mono);font-size:12px;color:var(--ink-3)}
+
+/* history timeline */
+.tl{display:flex;flex-direction:column;gap:0;position:relative;padding-left:6px}
+.tl li{display:grid;grid-template-columns:14px 1fr;gap:12px;padding:0 0 15px}
+.tl li:last-child{padding-bottom:0}
+.tl .node{position:relative;display:flex;justify-content:center}
+.tl .node::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--who,var(--brand));margin-top:4px;z-index:1;box-shadow:0 0 0 3px var(--panel)}
+.tl li:not(:last-child) .node::after{content:"";position:absolute;top:12px;bottom:-15px;width:2px;background:var(--line-2)}
+.tl .ev b{font-size:13px;font-weight:600}
+.tl .ev p{font-size:12.5px;color:var(--ink-2);margin-top:1px}
+.tl .ev time{font-size:11px;color:var(--ink-3);font-family:var(--font-mono)}
+
+/* statement table */
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);box-shadow:var(--shadow)}
+table.tbl{width:100%;border-collapse:collapse;font-size:12.5px;min-width:440px}
+.tbl th{text-align:left;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);
+  padding:11px 14px;border-bottom:1px solid var(--line);background:var(--panel-2)}
+.tbl td{padding:11px 14px;border-bottom:1px solid var(--line);color:var(--ink-2)}
+.tbl td b{color:var(--ink);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{text-align:right;font-family:var(--font-mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+.tbl tfoot td{background:var(--panel-2);font-weight:700;color:var(--ink);border-top:1px solid var(--line-2)}
+
+.foot{padding:60px 0 90px;text-align:center;color:var(--ink-3);font-size:13px}
+.foot b{color:var(--ink-2)}
+.foot .brandmark{display:inline-grid;vertical-align:middle;margin-right:8px}
+
+@media (max-width:520px){
+  .cols,.cols--even,.grid2,.tiles{grid-template-columns:1fr}
+  .steps li{flex-basis:100%}
+}
+</style>
+
+<!-- ================= ICON SPRITE ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M9 20v-6h6v6"/></symbol>
+  <symbol id="ic-agenda" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M3 9h18M8 3v3M16 3v3"/><circle cx="8.5" cy="13" r="1"/><circle cx="12" cy="13" r="1"/></symbol>
+  <symbol id="ic-tasks" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3.5"/><path d="M8 12.5l2.5 2.5L16 9"/></symbol>
+  <symbol id="ic-circles" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="7" r="2.4"/><path d="M15.5 13.4A4.6 4.6 0 0 1 20.5 17.6"/></symbol>
+  <symbol id="ic-docs" viewBox="0 0 24 24"><path d="M6 2.5h8l4 4V21H6z" transform="translate(0 .5)"/><path d="M14 3v4h4"/><path d="M9 13h6M9 16.5h4"/></symbol>
+  <symbol id="ic-deadlines" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6.5 2 6.5H4S6 14 6 9Z"/><path d="M10 19a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="ic-notes" viewBox="0 0 24 24"><path d="M5 3.5h14v11l-4.5 4.5H5z"/><path d="M19 14h-4.5V18.5"/><path d="M8.5 8h7M8.5 11h4"/></symbol>
+  <symbol id="ic-lists" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 5.5l1.2 1.2L7.5 4.3M4 11.5l1.2 1.2L7.5 10.3M4 17.5l1.2 1.2L7.5 16.3"/></symbol>
+  <symbol id="ic-directory" viewBox="0 0 24 24"><path d="M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M6 3v18"/><circle cx="12.5" cy="10" r="2.2"/><path d="M9.3 15.5a3.4 3.4 0 0 1 6.4 0"/></symbol>
+  <symbol id="ic-expenses" viewBox="0 0 24 24"><path d="M6 3h12v18l-2.2-1.6L13.5 21l-1.5-1.6L10.5 21l-2.3-1.6L6 21z"/><path d="M14.5 8.5H10a2 2 0 0 0 0 4h1.5a2 2 0 0 1 0 4H9.5"/><path d="M12 7v1.5M12 16.5V18"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="ic-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></symbol>
+  <symbol id="ic-chevron" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="ic-chevrond" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+  <symbol id="ic-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="ic-pin" viewBox="0 0 24 24"><path d="M12 21s-6.5-5.4-6.5-11a6.5 6.5 0 0 1 13 0c0 5.6-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+  <symbol id="ic-repeat" viewBox="0 0 24 24"><path d="M17 2.5l3.2 3.2L17 9"/><path d="M3 11V9.5a3.8 3.8 0 0 1 3.8-3.8h13.4"/><path d="M7 21.5l-3.2-3.2L7 15"/><path d="M21 13v1.5a3.8 3.8 0 0 1-3.8 3.8H3.8"/></symbol>
+  <symbol id="ic-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+  <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></symbol>
+  <symbol id="ic-download" viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 20h16"/></symbol>
+  <symbol id="ic-send" viewBox="0 0 24 24"><path d="M21 3L3 10.5l7 2.5 2.5 7L21 3Z"/></symbol>
+  <symbol id="ic-link" viewBox="0 0 24 24"><path d="M9.5 14.5l5-5"/><path d="M8 12l-2 2a3 3 0 0 0 4.2 4.2l2-2"/><path d="M16 12l2-2a3 3 0 0 0-4.2-4.2l-2 2"/></symbol>
+  <symbol id="ic-phone" viewBox="0 0 24 24"><path d="M6 3h12v18H6z"/><path d="M10 18.5h4"/></symbol>
+  <symbol id="ic-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+  <symbol id="ic-euro" viewBox="0 0 24 24"><path d="M16 6.5A6 6 0 1 0 16 17.5"/><path d="M4 10.5h9M4 13.5h9"/></symbol>
+  <symbol id="ic-wifi" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8 15.5a5 5 0 0 1 8 0"/><circle cx="12" cy="19" r=".6"/></symbol>
+  <symbol id="ic-signal" viewBox="0 0 24 24"><path d="M4 20v-3M9 20v-7M14 20v-11M19 20V6"/></symbol>
+  <symbol id="ic-battery" viewBox="0 0 24 24"><rect x="2.5" y="8" width="16" height="8" rx="2"/><path d="M21 11v2"/><rect x="4.5" y="10" width="10" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="ic-map" viewBox="0 0 24 24"><path d="M9 4L3 6.5v13L9 17l6 2.5 6-2.5v-13L15 6.5 9 4Z"/><path d="M9 4v13M15 6.5v13"/></symbol>
+  <symbol id="ic-hand" viewBox="0 0 24 24"><path d="M8 11V5.5a1.5 1.5 0 0 1 3 0V11"/><path d="M11 10.5V4.5a1.5 1.5 0 0 1 3 0V11"/><path d="M14 11V6a1.5 1.5 0 0 1 3 0v8a6 6 0 0 1-6 6h-1a5 5 0 0 1-4-2l-3-4a1.6 1.6 0 0 1 2.4-2L8 12"/></symbol>
+  <symbol id="ic-split" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 8.5v2a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3v-2M12 13.5v3"/></symbol>
+</svg>
+
+<!-- ================= TEMPLATES ================= -->
+<template id="tpl-statusbar">
+  <div class="statusbar">
+    <span class="mono">9:41</span>
+    <span class="sb-i"><svg class="icon"><use href="#ic-signal"/></svg><svg class="icon"><use href="#ic-wifi"/></svg><svg class="icon"><use href="#ic-battery"/></svg></span>
+  </div>
+</template>
+
+<template id="tpl-tabbar">
+  <nav class="tabbar">
+    <a data-k="home"><svg class="icon"><use href="#ic-home"/></svg>Accueil</a>
+    <a data-k="agenda"><svg class="icon"><use href="#ic-agenda"/></svg>Agenda</a>
+    <a data-k="tasks"><svg class="icon"><use href="#ic-tasks"/></svg>Tâches</a>
+    <a data-k="circles"><svg class="icon"><use href="#ic-circles"/></svg>Cercles</a>
+    <a data-k="more"><svg class="icon"><use href="#ic-more"/></svg>Plus</a>
+  </nav>
+</template>
+
+<template id="tpl-browserbar">
+  <div class="browserbar">
+    <span class="dots"><i></i><i></i><i></i></span>
+    <span class="omni"><svg class="icon"><use href="#ic-eye"/></svg><span data-url>familyos.app</span></span>
+  </div>
+</template>
+
+<template id="tpl-sidebar">
+  <div class="side-brand"><span class="brandmark"><svg class="icon"><use href="#ic-home"/></svg></span><b>family<span>OS</span></b></div>
+  <div class="circle-switch"><span class="badge">C&amp;L</span><span class="cs-t"><b>Foyer · Camille &amp; Léo</b><small>+ 4 autres cercles</small></span><svg class="icon"><use href="#ic-chevrond"/></svg></div>
+  <div class="side-group">Mon espace</div>
+  <a class="side-nav" data-k="home"><svg class="icon"><use href="#ic-home"/></svg>Accueil</a>
+  <a class="side-nav" data-k="agenda"><svg class="icon"><use href="#ic-agenda"/></svg>Mon agenda</a>
+  <div class="side-group">Le foyer</div>
+  <a class="side-nav" data-k="circles"><svg class="icon"><use href="#ic-circles"/></svg>Cercles &amp; personnes</a>
+  <a class="side-nav" data-k="engagements"><svg class="icon"><use href="#ic-hand"/></svg>Intervenants</a>
+  <a class="side-nav" data-k="tasks"><svg class="icon"><use href="#ic-tasks"/></svg>Tâches<span class="pill">3</span></a>
+  <a class="side-nav" data-k="lists"><svg class="icon"><use href="#ic-lists"/></svg>Listes</a>
+  <div class="side-group">Ressources</div>
+  <a class="side-nav" data-k="docs"><svg class="icon"><use href="#ic-docs"/></svg>Documents</a>
+  <a class="side-nav" data-k="deadlines"><svg class="icon"><use href="#ic-deadlines"/></svg>Échéances<span class="pill">2</span></a>
+  <a class="side-nav" data-k="notes"><svg class="icon"><use href="#ic-notes"/></svg>Notes</a>
+  <a class="side-nav" data-k="directory"><svg class="icon"><use href="#ic-directory"/></svg>Annuaire</a>
+  <a class="side-nav" data-k="expenses"><svg class="icon"><use href="#ic-expenses"/></svg>Dépenses</a>
+  <div class="side-foot"><span class="avatar sm who-teal">C</span><span class="name">Camille D.<small>Europe/Paris · EUR</small></span><svg class="icon"><use href="#ic-gear"/></svg></div>
+</template>
+
+<!-- ================================================================ -->
+
+<div class="wrap">
+
+  <!-- ============ MASTHEAD ============ -->
+  <header class="mast">
+    <div class="brandline">
+      <span class="brandmark"><svg class="icon"><use href="#ic-home"/></svg></span>
+      <span class="brandword">family<b>OS</b></span>
+    </div>
+    <div class="eyebrow">Maquettes produit · web &amp; mobile · v0 → v1</div>
+    <h1>L'OS du foyer, vu par chaque personne.</h1>
+    <p class="lede">Un système de coordination familiale où <b>chaque donnée appartient à quelqu'un</b> et n'est visible que du sous-ensemble précis du graphe qui la concerne. Un fait — un créneau, une tâche, un document — <b>existe une fois</b> et se <b>projette différemment</b> selon qui regarde. Voici à quoi ça pourrait ressembler, écran par écran, sur mobile et sur le web.</p>
+    <ul class="principles">
+      <li><span>◆</span> Scoping par ressource, pas par compte</li>
+      <li><span>◆</span> L'agenda comme surface universelle</li>
+      <li><span>◆</span> Informel par design</li>
+      <li><span>◆</span> Historique tracé, jamais écrasé</li>
+      <li><span>◆</span> Faits co-détenus</li>
+    </ul>
+  </header>
+
+  <!-- ============ TOC ============ -->
+  <nav class="toc" aria-label="Sommaire des écrans">
+    <div class="toc__row">
+      <a href="#accueil"><span class="n">01</span>Accueil</a>
+      <a href="#projection"><span class="n">★</span>Un fait, plusieurs regards</a>
+      <a href="#cercles"><span class="n">02</span>Ajouter au cercle</a>
+      <a href="#intervenant"><span class="n">03</span>Rattacher un intervenant</a>
+      <a href="#partage"><span class="n">04</span>Partager un planning</a>
+      <a href="#recap"><span class="n">05</span>Récap mensuel</a>
+      <a href="#taches"><span class="n">06</span>Tâches &amp; courses</a>
+      <a href="#listes"><span class="n">07</span>Listes</a>
+      <a href="#documents"><span class="n">08</span>Documents</a>
+      <a href="#echeances"><span class="n">09</span>Échéances</a>
+      <a href="#notes"><span class="n">10</span>Notes</a>
+      <a href="#annuaire"><span class="n">11</span>Annuaire</a>
+      <a href="#depenses"><span class="n">12</span>Dépenses</a>
+    </div>
+  </nav>
+
+  <!-- ==================================================== 01 ACCUEIL -->
+  <section class="plate" id="accueil">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Modules 1–2</span><span class="bc">Scheduling · Agenda</span></div>
+      <h2>La page d'accueil : mon agenda, tout ce qui me concerne aujourd'hui</h2>
+      <p class="plate__desc">L'écran d'ouverture n'est pas un tableau de bord générique : c'est <b>l'agenda unifié</b>. On y voit la superposition de ce qui nous concerne — ses propres créneaux, les créneaux d'intervenants dans notre scope, les tâches qui nous sont assignées, les rappels d'échéances. <b>Une seule surface</b> pour « qu'est-ce qui se passe chez moi ».</p>
+      <div class="legend" style="margin-top:20px">
+        <span class="who-plum"><i></i>Événement foyer</span>
+        <span class="who-sage"><i></i>Créneau intervenant</span>
+        <span class="who-gold"><i></i>Tâche assignée</span>
+        <span class="who-slate"><i></i>Tâche déléguée</span>
+        <span class="who-ember"><i></i>Rappel d'échéance</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <!-- MOBILE -->
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · mobile-first</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar">
+              <div class="appbar__t">Bonjour, Camille<small>mercredi 22 juillet</small></div>
+              <button class="ib" aria-label="Rechercher"><svg class="icon"><use href="#ic-search"/></svg></button>
+              <span class="avatar sm who-teal">C</span>
+            </div>
+            <div class="pbody fabwrap">
+              <div class="agenda">
+                <div class="slot who-sage"><div class="slot__time">09:00</div><div class="slot__card"><div class="slot__t"><b>Marek — Jardin</b><span class="mono">2 h</span></div><div class="slot__meta"><span class="slot__type">Intervenant</span><span class="chip who-sage"><span class="dot"></span>Marek</span></div></div></div>
+                <div class="nowline"><span class="t">10:14</span><span class="l"></span></div>
+                <div class="slot who-plum"><div class="slot__time">12:30</div><div class="slot__card"><div class="slot__t"><b>Déjeuner chez Mamie Odette</b></div><div class="slot__meta"><span class="slot__type">Foyer</span><span class="chip"><svg class="icon" style="font-size:13px"><use href="#ic-pin"/></svg>Vincennes</span></div></div></div>
+                <div class="slot who-gold"><div class="slot__time">14:30</div><div class="slot__card"><div class="slot__t"><b>RDV pédiatre — Alice</b></div><div class="slot__meta"><span class="slot__type">Ma tâche</span><span class="chip"><svg class="icon" style="font-size:13px"><use href="#ic-pin"/></svg>Dr Roux</span></div></div></div>
+                <div class="slot who-slate"><div class="slot__time">16:45</div><div class="slot__card"><div class="slot__t"><b>Récupérer Jules (foot)</b></div><div class="slot__meta"><span class="slot__type">Délégué → Léo</span><span class="chip who-slate"><span class="dot"></span>Léo</span></div></div></div>
+                <div class="slot who-gold"><div class="slot__time">18:00</div><div class="slot__card"><div class="slot__t"><b>Courses au drive</b></div><div class="slot__meta"><span class="slot__type">Ma tâche</span><span class="chip who-brand"><svg class="icon" style="font-size:12px"><use href="#ic-lists"/></svg>Liste · 8</span></div></div></div>
+                <div class="slot who-ember"><div class="slot__time">20:00</div><div class="slot__card"><div class="slot__t"><b>Assurance habitation à renouveler</b></div><div class="slot__meta"><span class="slot__type">Échéance</span><span class="badge b-ember"><svg class="icon"><use href="#ic-deadlines"/></svg>J-14</span></div></div></div>
+              </div>
+              <button class="fab" aria-label="Ajouter"><svg class="icon"><use href="#ic-plus"/></svg></button>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="home"></div>
+        </div>
+      </figure>
+
+      <!-- WEB -->
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · desktop</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/accueil"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="home"></aside>
+              <div class="workarea">
+                <div class="worktop">
+                  <h3>Accueil<small>mercredi 22 juillet 2026 · Europe/Paris</small></h3>
+                  <div class="spacer"></div>
+                  <span class="worksearch"><svg class="icon"><use href="#ic-search"/></svg>Rechercher partout…</span>
+                  <button class="btn"><svg class="icon"><use href="#ic-plus"/></svg>Ajouter</button>
+                </div>
+                <div class="workmain">
+                  <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-agenda"/></svg>Aujourd'hui</span><span class="v">6 <small>évén.</small></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-tasks"/></svg>Mes tâches</span><span class="v">3 <small>à faire</small></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-hand"/></svg>Intervenants</span><span class="v">2 <small>cette sem.</small></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-deadlines"/></svg>Échéances</span><span class="v">2 <small>&lt; 30 j</small></span></div>
+                  </div>
+                  <div class="cols">
+                    <div class="card">
+                      <div class="card__h"><svg class="icon"><use href="#ic-agenda"/></svg><h4>Ma journée</h4><span class="spacer"></span><span class="muted" style="font-size:12px">Superposition scopée</span></div>
+                      <div class="card__b">
+                        <div class="agenda">
+                          <div class="slot who-sage"><div class="slot__time">09:00</div><div class="slot__card"><div class="slot__t"><b>Marek — Jardin</b><span class="mono">09:00–11:00</span></div><div class="slot__meta"><span class="slot__type">Intervenant</span><span class="chip who-sage"><span class="dot"></span>Marek</span><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-eye"/></svg>Camille, Léo</span></div></div></div>
+                          <div class="nowline"><span class="t">10:14</span><span class="l"></span></div>
+                          <div class="slot who-plum"><div class="slot__time">12:30</div><div class="slot__card"><div class="slot__t"><b>Déjeuner chez Mamie Odette</b><span class="mono">12:30–14:00</span></div><div class="slot__meta"><span class="slot__type">Foyer</span><span class="stack"><span class="avatar sm who-teal">C</span><span class="avatar sm who-slate">L</span><span class="avatar sm who-gold">J</span><span class="avatar sm who-rose">A</span></span></div></div></div>
+                          <div class="slot who-gold"><div class="slot__time">14:30</div><div class="slot__card"><div class="slot__t"><b>RDV pédiatre — Alice</b><span class="mono">14:30</span></div><div class="slot__meta"><span class="slot__type">Ma tâche</span><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-pin"/></svg>Cabinet Dr Roux</span></div></div></div>
+                          <div class="slot who-slate"><div class="slot__time">16:45</div><div class="slot__card"><div class="slot__t"><b>Récupérer Jules au foot</b><span class="mono">16:45</span></div><div class="slot__meta"><span class="slot__type">Délégué à Léo</span><span class="chip who-slate"><span class="dot"></span>Léo</span></div></div></div>
+                          <div class="slot who-gold"><div class="slot__time">18:00</div><div class="slot__card"><div class="slot__t"><b>Courses au drive</b><span class="mono">18:00</span></div><div class="slot__meta"><span class="slot__type">Ma tâche</span><span class="chip who-brand"><svg class="icon" style="font-size:12px"><use href="#ic-lists"/></svg>Liste de courses · 8</span></div></div></div>
+                          <div class="slot who-ember"><div class="slot__time">20:00</div><div class="slot__card"><div class="slot__t"><b>Rappel : assurance habitation</b></div><div class="slot__meta"><span class="slot__type">Échéance</span><span class="badge b-ember"><svg class="icon"><use href="#ic-deadlines"/></svg>Renouveler avant le 5 août</span></div></div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:16px">
+                      <div class="card"><div class="card__h"><svg class="icon"><use href="#ic-circles"/></svg><h4>Chez moi en ce moment</h4></div>
+                        <div class="card__b" style="gap:9px">
+                          <div class="row" style="padding:6px 0"><span class="avatar sm who-sage">M</span><div class="row__main"><b>Marek</b><small>Jardin · jusqu'à 11:00</small></div><span class="badge b-ok">présent</span></div>
+                          <div class="row" style="padding:6px 0"><span class="avatar sm who-slate">L</span><div class="row__main"><b>Léo</b><small>Réunion → dispo 16 h</small></div></div>
+                        </div>
+                      </div>
+                      <div class="card"><div class="card__h"><svg class="icon"><use href="#ic-tasks"/></svg><h4>À faire</h4><span class="spacer"></span><span class="pill" style="font-size:11px;color:var(--ink-3)">3</span></div>
+                        <div class="card__b" style="gap:0">
+                          <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>RDV pédiatre — Alice</span><span class="q">14:30</span></div>
+                          <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Courses au drive</span><span class="q">18:00</span></div>
+                          <div class="check done"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Signer le mot de l'école</span><span class="q">fait</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== ★ PROJECTION -->
+  <section class="plate" id="projection">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Le concept clé</span><span class="bc">Scope · Projection</span></div>
+      <h2>Un seul fait, plusieurs regards</h2>
+      <p class="plate__desc">Le créneau de Marek au jardin, mercredi 9 h–11 h, <b>existe une fois</b>. Camille le voit dans son agenda personnel, entouré de sa vie de famille. Sa sœur Inès, à qui elle a partagé <b>ce planning-là</b>, voit le même créneau — mais rien de la vie du foyer. Marek le voit dans son propre espace, à côté de ses autres chantiers. <b>Choisissez un regard</b> ci-dessous.</p>
+
+      <div class="viewer" id="viewer">
+        <button data-view="camille" class="on"><span class="avatar who-teal">C</span><span>Camille <small>propriétaire du foyer</small></span></button>
+        <button data-view="ines"><span class="avatar who-plum">I</span><span>Inès <small>sœur · dans le scope</small></span></button>
+        <button data-view="marek"><span class="avatar who-sage">M</span><span>Marek <small>intervenant · rattaché</small></span></button>
+      </div>
+      <div class="viewpanel" id="viewnote"><svg class="icon"><use href="#ic-eye"/></svg><span></span></div>
+    </div>
+
+    <div class="stage">
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · vue de <span id="who-m" style="color:var(--brand-2)">Camille</span></figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar">
+              <span class="avatar sm" id="av-m">C</span>
+              <div class="appbar__t" id="title-m">Mon agenda<small>mercredi 22 juillet</small></div>
+              <button class="ib" aria-label="Visibilité"><svg class="icon"><use href="#ic-eye"/></svg></button>
+            </div>
+            <div class="pbody"><div class="agenda" id="agenda-m"></div></div>
+          </div>
+          <div data-shell="tabbar" data-active="agenda"></div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · vue de <span id="who-w" style="color:var(--brand-2)">Camille</span></figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/agenda"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="agenda"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3 id="title-w">Agenda de Camille<small>mercredi 22 juillet 2026</small></h3><div class="spacer"></div><span class="chip chip--brand" id="ctx-w"><svg class="icon" style="font-size:13px"><use href="#ic-eye"/></svg>Vue complète du foyer</span></div>
+                <div class="workmain">
+                  <div class="card"><div class="card__b"><div class="agenda" id="agenda-w"></div></div></div>
+                  <div class="callout"><svg class="icon"><use href="#ic-split"/></svg><span id="callout-w"></span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 02 CERCLES -->
+  <section class="plate" id="cercles">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Socle · Module cercles</span><span class="bc">Identity · Circles</span></div>
+      <h2>Ajouter une personne à un cercle</h2>
+      <p class="plate__desc">On invite quelqu'un par email ou par lien, on précise la <b>nature du lien</b> (conjoint, enfant, proche) et ce que la personne voit <b>par défaut</b>. Une personne déjà inscrite via un autre cercle retrouve tout dans le même espace. L'invitation reste « en attente » — <b>rien n'est partagé tant qu'elle n'a pas rejoint</b>.</p>
+      <ol class="steps">
+        <li><b>Ouvrir le cercle</b> Foyer → « Inviter une personne »</li>
+        <li><b>Identifier</b> email ou lien + nom</li>
+        <li><b>Nature du lien</b> conjoint · enfant · proche</li>
+        <li><b>Scope par défaut</b> ce qu'iel verra en arrivant</li>
+        <li><b>Envoyer</b> → statut « en attente »</li>
+      </ol>
+    </div>
+
+    <div class="stage">
+      <!-- MOBILE : invite sheet -->
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · feuille d'invitation</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar">
+              <button class="ib" aria-label="Retour"><svg class="icon"><use href="#ic-back"/></svg></button>
+              <div class="appbar__t">Inviter une personne<small>Cercle · Foyer Camille &amp; Léo</small></div>
+            </div>
+            <div class="pbody">
+              <div class="field"><label>Email ou téléphone</label><div class="input"><svg class="icon"><use href="#ic-send"/></svg>ines.martin@email.fr</div></div>
+              <div class="field"><label>Nom affiché</label><div class="input">Inès (ma sœur)</div></div>
+              <div class="field"><label>Nature du lien</label>
+                <div class="seg"><button>Conjoint·e</button><button>Enfant</button><button class="on">Proche</button><button>Autre</button></div>
+              </div>
+              <div class="field"><label>Ce qu'Inès verra par défaut</label>
+                <div class="card card--flat"><div class="card__b" style="gap:9px;padding:12px">
+                  <div class="check done"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Planning de Marek (jardin)</span></div>
+                  <div class="check done"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Agenda partagé du foyer</span></div>
+                  <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Mes tâches &amp; mes documents</span></div>
+                </div></div>
+              </div>
+              <div class="callout" style="padding:11px 13px"><svg class="icon"><use href="#ic-eye"/></svg><span>Vous pourrez élargir ou réduire ce scope à tout moment, ressource par ressource.</span></div>
+              <button class="btn btn--block"><svg class="icon"><use href="#ic-send"/></svg>Envoyer l'invitation</button>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="circles"></div>
+        </div>
+      </figure>
+
+      <!-- WEB : circles overview + members -->
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · cercles &amp; membres</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/cercles/foyer"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="circles"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3>Cercles &amp; personnes<small>5 cercles · 9 personnes</small></h3><div class="spacer"></div><button class="btn"><svg class="icon"><use href="#ic-plus"/></svg>Inviter une personne</button></div>
+                <div class="workmain">
+                  <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+                    <div class="tile" style="border-color:color-mix(in srgb,var(--brand) 30%,var(--line))"><span class="k"><svg class="icon"><use href="#ic-home"/></svg>Foyer</span><span class="stack"><span class="avatar sm who-teal">C</span><span class="avatar sm who-slate">L</span><span class="avatar sm who-gold">J</span><span class="avatar sm who-rose">A</span></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-circles"/></svg>Famille élargie</span><span class="stack"><span class="avatar sm who-plum">O</span><span class="avatar sm who-clay">I</span><span class="more">+2</span></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-hand"/></svg>Intervenants</span><span class="stack"><span class="avatar sm who-sage">M</span><span class="avatar sm who-teal">F</span><span class="avatar sm who-gold">S</span></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-circles"/></svg>Amis</span><span class="stack"><span class="avatar sm who-rose">É</span><span class="avatar sm who-slate">T</span></span></div>
+                  </div>
+                  <div class="cols">
+                    <div class="card">
+                      <div class="card__h"><svg class="icon"><use href="#ic-home"/></svg><h4>Foyer · Camille &amp; Léo</h4><span class="spacer"></span><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-map"/></svg>Europe/Paris</span></div>
+                      <div class="card__b" style="gap:0">
+                        <div class="row"><span class="avatar who-teal">C</span><div class="row__main"><b>Camille D. <span class="muted" style="font-weight:500">· vous</span></b><small>Administratrice du cercle</small></div><span class="row__end"><span class="badge b-ok">membre</span></span></div>
+                        <div class="row"><span class="avatar who-slate">L</span><div class="row__main"><b>Léo D.</b><small>Conjoint · accès complet au foyer</small></div><span class="row__end"><span class="badge b-ok">membre</span></span></div>
+                        <div class="row"><span class="avatar who-gold">J</span><div class="row__main"><b>Jules</b><small>Enfant · 10 ans · scope réduit</small></div><span class="row__end"><span class="badge b-plan">enfant</span></span></div>
+                        <div class="row"><span class="avatar who-rose">A</span><div class="row__main"><b>Alice</b><small>Enfant · 7 ans · géré par les parents</small></div><span class="row__end"><span class="badge b-plan">enfant</span></span></div>
+                        <div class="row"><span class="avatar who-plum" style="opacity:.7">I</span><div class="row__main"><b>Inès Martin</b><small>Proche · invitation envoyée il y a 2 min</small></div><span class="row__end"><span class="badge b-warn"><svg class="icon"><use href="#ic-clock"/></svg>en attente</span></span></div>
+                      </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:16px">
+                      <div class="card"><div class="card__h"><svg class="icon"><use href="#ic-link"/></svg><h4>Lien d'invitation</h4></div>
+                        <div class="card__b">
+                          <div class="input ph mono" style="font-size:11.5px">familyos.app/j/aQ7k…2f</div>
+                          <div class="grid2"><button class="btn btn--ghost btn--sm btn--block"><svg class="icon"><use href="#ic-link"/></svg>Copier</button><button class="btn btn--sm btn--block"><svg class="icon"><use href="#ic-send"/></svg>Partager</button></div>
+                          <p class="muted" style="font-size:12px">Toute personne avec ce lien rejoint le cercle en <b>Proche</b>, avec le scope par défaut. Expire dans 7 j.</p>
+                        </div>
+                      </div>
+                      <div class="callout"><svg class="icon"><use href="#ic-circles"/></svg><span><b>Deux natures de lien.</b> L'<b>appartenance</b> (membre du cercle) ouvre la vie du foyer. Le <b>rattachement</b> d'un intervenant n'ouvre que le scope de sa relation → voir l'écran suivant.</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 03 INTERVENANT -->
+  <section class="plate" id="intervenant">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Module 3</span><span class="bc">Engagements</span></div>
+      <h2>Rattacher un intervenant (l'emploi à domicile, version informelle)</h2>
+      <p class="plate__desc">Une femme de ménage, un jardinier, une baby-sitter : on crée une <b>relation</b> — activité, taux horaire, devise, récurrence type « mardi 9 h–12 h » — et on choisit qui voit ce planning. C'est un <b>rattachement temporaire</b>, distinct d'une adhésion : il n'ouvre que le scope de la relation et peut se terminer <b>sans effacer l'histoire</b>. Les créneaux récurrents sont pré-générés.</p>
+      <ol class="steps">
+        <li><b>Nouvel intervenant</b> depuis l'Annuaire ou de zéro</li>
+        <li><b>Activité &amp; paie</b> ménage · 18 €/h · EUR</li>
+        <li><b>Récurrence</b> mardi 9 h–12 h</li>
+        <li><b>Scope du planning</b> qui peut le consulter</li>
+        <li><b>Aperçu</b> des créneaux pré-générés → Créer</li>
+      </ol>
+    </div>
+
+    <div class="stage">
+      <!-- MOBILE : create engagement -->
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · créer la relation</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar">
+              <button class="ib" aria-label="Retour"><svg class="icon"><use href="#ic-back"/></svg></button>
+              <div class="appbar__t">Nouvel intervenant<small>Étape 2 sur 3 · Activité</small></div>
+            </div>
+            <div class="pbody">
+              <div class="row" style="padding:4px 0 12px"><span class="avatar lg who-teal">F</span><div class="row__main"><b style="font-size:15px">Fatou Diallo</b><small>Ménage · déjà dans l'annuaire</small></div></div>
+              <div class="field"><label>Activité</label><div class="input"><svg class="icon"><use href="#ic-hand"/></svg>Ménage &amp; repassage</div></div>
+              <div class="grid2">
+                <div class="field"><label>Taux horaire</label><div class="input mono"><svg class="icon"><use href="#ic-euro"/></svg>18,00</div></div>
+                <div class="field"><label>Devise</label><div class="input">EUR €</div></div>
+              </div>
+              <div class="field"><label>Récurrence</label>
+                <div class="input"><svg class="icon"><use href="#ic-repeat"/></svg>Chaque mardi · 09:00 → 12:00</div>
+              </div>
+              <div class="sheet-title">Aperçu des créneaux générés</div>
+              <div class="card card--flat"><div class="card__b" style="gap:8px;padding:12px">
+                <div class="row" style="padding:5px 0"><span class="badge b-plan">prévu</span><div class="row__main"><b>mar. 28 juil.</b></div><span class="mono muted" style="font-size:12px">09:00–12:00</span></div>
+                <div class="row" style="padding:5px 0"><span class="badge b-plan">prévu</span><div class="row__main"><b>mar. 4 août</b></div><span class="mono muted" style="font-size:12px">09:00–12:00</span></div>
+                <div class="row" style="padding:5px 0"><span class="badge b-plan">prévu</span><div class="row__main"><b>mar. 11 août</b></div><span class="mono muted" style="font-size:12px">09:00–12:00</span></div>
+              </div></div>
+              <button class="btn btn--block"><svg class="icon"><use href="#ic-chevron"/></svg>Continuer vers le scope</button>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="more"></div>
+        </div>
+      </figure>
+
+      <!-- WEB : engagement detail -->
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · détail de la relation</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/intervenants/fatou"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="engagements"></aside>
+              <div class="workarea">
+                <div class="worktop"><span class="avatar lg who-teal">F</span><h3>Fatou Diallo<small>Ménage &amp; repassage · rattachée depuis mars 2026</small></h3><div class="spacer"></div><span class="badge b-ok"><svg class="icon"><use href="#ic-check"/></svg>relation active</span><button class="btn btn--ghost"><svg class="icon"><use href="#ic-more"/></svg></button></div>
+                <div class="workmain">
+                  <div class="cols">
+                    <div class="card">
+                      <div class="card__h"><svg class="icon"><use href="#ic-agenda"/></svg><h4>Créneaux — juillet</h4><span class="spacer"></span><button class="btn btn--ghost btn--sm"><svg class="icon"><use href="#ic-plus"/></svg>Ajouter</button></div>
+                      <div class="card__b" style="gap:0">
+                        <div class="row"><span class="badge b-ok"><svg class="icon"><use href="#ic-check"/></svg>réalisé</span><div class="row__main"><b>mardi 1 juil.</b><small>09:00–12:00 · 3 h</small></div><span class="mono">54,00 €</span></div>
+                        <div class="row"><span class="badge b-ember"><svg class="icon"><use href="#ic-repeat"/></svg>ajusté</span><div class="row__main"><b>mardi 8 juil.</b><small>09:00–<b>12:30</b> · prolongé de 30 min</small></div><span class="mono">63,00 €</span></div>
+                        <div class="row"><span class="badge b-alert">annulé</span><div class="row__main"><b>mardi 15 juil.</b><small>Jour férié — annulé par Fatou</small></div><span class="mono muted">—</span></div>
+                        <div class="row"><span class="badge b-ok"><svg class="icon"><use href="#ic-check"/></svg>réalisé</span><div class="row__main"><b>mardi 22 juil.</b><small>09:00–12:00 · 3 h</small></div><span class="mono">54,00 €</span></div>
+                        <div class="row"><span class="badge b-plan">prévu</span><div class="row__main"><b>mardi 29 juil.</b><small>09:00–12:00 · 3 h</small></div><span class="mono muted">54,00 €</span></div>
+                      </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:16px">
+                      <div class="card"><div class="card__h"><svg class="icon"><use href="#ic-gear"/></svg><h4>Paramètres</h4></div>
+                        <div class="card__b" style="gap:12px">
+                          <div class="row" style="padding:0"><div class="row__main"><small>Taux horaire</small><b class="mono">18,00 € / h</b></div><div class="row__main"><small>Devise</small><b>EUR</b></div></div>
+                          <div class="divide"></div>
+                          <div><small class="muted" style="font-size:11.5px;font-weight:700">RÉCURRENCE</small><div class="row" style="padding:4px 0 0"><svg class="icon" style="color:var(--brand-2)"><use href="#ic-repeat"/></svg><b style="font-size:13px">Chaque mardi · 09:00–12:00</b></div></div>
+                          <div class="divide"></div>
+                          <div><small class="muted" style="font-size:11.5px;font-weight:700;display:block;margin-bottom:7px">QUI VOIT CE PLANNING <svg class="icon" style="font-size:13px;vertical-align:-2px"><use href="#ic-eye"/></svg></small>
+                            <div style="display:flex;flex-wrap:wrap;gap:6px"><span class="chip who-teal chip--scope"><span class="dot"></span>Camille</span><span class="chip who-slate chip--scope"><span class="dot"></span>Léo</span><span class="chip who-plum chip--scope"><span class="dot"></span>Inès</span><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-plus"/></svg>Ajouter</span></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="card"><div class="card__h"><svg class="icon"><use href="#ic-clock"/></svg><h4>Historique tracé</h4></div>
+                        <div class="card__b">
+                          <ul class="tl">
+                            <li class="who-ember"><span class="node"></span><div class="ev"><b>Créneau prolongé</b><p>8 juil. · 12:00 → 12:30 par Camille</p><time>15 juil. 18:22</time></div></li>
+                            <li class="who-sage"><span class="node"></span><div class="ev"><b>Créneau annulé</b><p>15 juil. · « férié » par Fatou</p><time>10 juil. 09:03</time></div></li>
+                            <li class="who-teal"><span class="node"></span><div class="ev"><b>Relation créée</b><p>Taux 18 €/h · récurrence mardi</p><time>2 mars 14:10</time></div></li>
+                          </ul>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 04 PARTAGE -->
+  <section class="plate" id="partage">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Mécanisme transverse</span><span class="bc">Scope · Projection agenda</span></div>
+      <h2>Partager un planning — et le partager ensemble</h2>
+      <p class="plate__desc">Le partage n'est pas « donner accès au compte ». On ouvre <b>une ressource</b> à des personnes ou des cercles, en lecture ou en édition. Dès qu'on ajoute Inès au scope, les créneaux se <b>projettent dans son agenda</b> — automatiquement. Pour un planning <b>co-géré</b> (Camille + Léo sur le foyer), chacun édite ; chaque changement est un événement tracé au nom de son auteur.</p>
+    </div>
+
+    <div class="stage">
+      <!-- MOBILE : share sheet -->
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · éditeur de scope</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar">
+              <button class="ib" aria-label="Retour"><svg class="icon"><use href="#ic-back"/></svg></button>
+              <div class="appbar__t">Partager ce planning<small>Marek · Jardin</small></div>
+            </div>
+            <div class="pbody">
+              <div class="sheet-title">Qui y a accès</div>
+              <div class="rows">
+                <div class="row"><span class="avatar sm who-teal">C</span><div class="row__main"><b>Camille (vous)</b><small>Propriétaire</small></div><span class="chip chip--brand">édite</span></div>
+                <div class="row"><span class="avatar sm who-slate">L</span><div class="row__main"><b>Léo</b><small>Membre du foyer</small></div><span class="chip chip--brand">édite</span></div>
+                <div class="row"><span class="avatar sm who-plum">I</span><div class="row__main"><b>Inès</b><small>Ajoutée à l'instant</small></div><span class="chip">lecture</span></div>
+              </div>
+              <div class="field" style="margin-top:6px"><label>Ajouter une personne ou un cercle</label>
+                <div class="input ph"><svg class="icon"><use href="#ic-search"/></svg>Nom, email, ou cercle…</div>
+                <div style="display:flex;gap:7px;flex-wrap:wrap;margin-top:8px"><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-circles"/></svg>Famille élargie</span><span class="chip who-gold"><span class="dot"></span>Sophie</span><span class="chip who-clay"><span class="dot"></span>Odette</span></div>
+              </div>
+              <div class="callout" style="padding:12px 13px"><svg class="icon"><use href="#ic-agenda"/></svg><span><b>Inès verra ces créneaux</b> dans son propre agenda dès maintenant — sans rien voir d'autre de votre foyer.</span></div>
+              <button class="btn btn--block"><svg class="icon"><use href="#ic-check"/></svg>Enregistrer le partage</button>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="agenda"></div>
+        </div>
+      </figure>
+
+      <!-- WEB : co-managed planning -->
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · planning co-géré (semaine)</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/agenda?vue=foyer"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="agenda"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3>Agenda du foyer<small>Semaine du 20 juillet · co-géré</small></h3><div class="spacer"></div>
+                  <span class="stack" style="margin-right:6px"><span class="avatar sm who-teal">C</span><span class="avatar sm who-slate">L</span></span>
+                  <button class="btn btn--ghost btn--sm"><svg class="icon"><use href="#ic-eye"/></svg>Filtrer les calques</button>
+                  <button class="btn btn--sm"><svg class="icon"><use href="#ic-send"/></svg>Partager</button>
+                </div>
+                <div class="workmain">
+                  <div class="legend" style="margin-bottom:4px">
+                    <span class="who-teal"><i></i>Camille</span><span class="who-slate"><i></i>Léo</span><span class="who-sage"><i></i>Intervenants</span><span class="who-gold"><i></i>Enfants</span>
+                  </div>
+                  <div class="week">
+                    <div class="wh"></div>
+                    <div class="wh">Lun<small>20</small></div><div class="wh">Mar<small>21</small></div><div class="wh today">Mer<small>22</small></div><div class="wh">Jeu<small>23</small></div><div class="wh">Ven<small>24</small></div>
+                    <div class="wtime">09:00</div>
+                      <div class="wcell"></div>
+                      <div class="wcell"><div class="wev who-teal">Fatou · Ménage<small>9–12 h</small></div></div>
+                      <div class="wcell"><div class="wev who-sage">Marek · Jardin<small>9–11 h</small></div></div>
+                      <div class="wcell"></div>
+                      <div class="wcell"><div class="wev soft who-slate">Léo · télétravail</div></div>
+                    <div class="wtime">12:00</div>
+                      <div class="wcell"><div class="wev soft who-teal">Déjeuner équipe</div></div>
+                      <div class="wcell"></div>
+                      <div class="wcell"><div class="wev who-plum">Déj. Mamie O.<small>12:30</small></div></div>
+                      <div class="wcell"></div>
+                      <div class="wcell"></div>
+                    <div class="wtime">14:00</div>
+                      <div class="wcell"></div>
+                      <div class="wcell"><div class="wev who-gold">Alice · danse<small>14 h</small></div></div>
+                      <div class="wcell"><div class="wev who-gold">Pédiatre Alice<small>14:30</small></div></div>
+                      <div class="wcell"><div class="wev soft who-slate">Léo · RDV banque</div></div>
+                      <div class="wcell"><div class="wev who-teal">Camille · dentiste</div></div>
+                    <div class="wtime">16:00</div>
+                      <div class="wcell"><div class="wev who-gold">Jules · foot<small>16:45</small></div></div>
+                      <div class="wcell"></div>
+                      <div class="wcell"><div class="wev who-slate">Léo → récup. Jules<small>16:45</small></div></div>
+                      <div class="wcell"></div>
+                      <div class="wcell"><div class="wev who-gold">Jules · foot</div></div>
+                  </div>
+                  <div class="callout"><svg class="icon"><use href="#ic-clock"/></svg><span><b>Co-gestion.</b> Léo a déplacé « Récupérer Jules » de Camille vers lui-même mercredi — l'événement est enregistré à son nom dans l'historique. Personne ne se marche dessus : chaque calque garde son auteur.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 05 RECAP -->
+  <section class="plate" id="recap">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Module 3 · suite</span><span class="bc">Engagements · MonthlyStatement</span></div>
+      <h2>Le récap mensuel, consultable par les deux parties</h2>
+      <p class="plate__desc">Le récap se construit tout seul : heures réalisées × taux, détail des créneaux, ajustements inclus. Pas de workflow de validation — <b>en cas d'écart perçu, l'historique tranche</b>. Le récap et l'historique sont <b>co-détenus</b> : Camille et Fatou y accèdent toutes les deux, exportable en PDF, mémoire durable de la relation même après sa fin.</p>
+      <div class="callout" style="margin-top:20px"><svg class="icon"><use href="#ic-euro"/></svg><span><b>Aucune donnée légale.</b> Le produit fournit les chiffres et l'historique — pas de cotisations, pas d'impôts, pas de déclaration. L'utilisateur en fait ce qu'il veut.</span></div>
+    </div>
+
+    <div class="stage">
+      <!-- MOBILE : statement -->
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · récap juillet</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar">
+              <button class="ib" aria-label="Retour"><svg class="icon"><use href="#ic-back"/></svg></button>
+              <div class="appbar__t">Récap · Juillet<small>Fatou Diallo · Ménage</small></div>
+              <button class="ib" aria-label="Exporter"><svg class="icon"><use href="#ic-download"/></svg></button>
+            </div>
+            <div class="pbody">
+              <div class="card" style="border-color:color-mix(in srgb,var(--brand) 30%,var(--line))">
+                <div class="card__b" style="align-items:center;text-align:center;gap:5px">
+                  <small class="muted" style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px">Total à titre indicatif</small>
+                  <div style="font-size:34px;font-weight:800;letter-spacing:-.03em" class="mono">225,00 €</div>
+                  <div style="display:flex;gap:8px"><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-clock"/></svg>12,5 h réalisées</span><span class="chip mono">× 18 €/h</span></div>
+                </div>
+              </div>
+              <div class="sheet-title">Détail des créneaux</div>
+              <div class="rows">
+                <div class="row" style="padding:9px 0"><div class="row__main"><b>mar. 1 juil.</b><small>09:00–12:00 · 3 h</small></div><span class="mono">54,00 €</span></div>
+                <div class="row" style="padding:9px 0"><div class="row__main"><b>mar. 8 juil. <span class="badge b-ember" style="margin-left:4px">ajusté</span></b><small>09:00–12:30 · 3,5 h</small></div><span class="mono">63,00 €</span></div>
+                <div class="row" style="padding:9px 0"><div class="row__main"><b>mar. 15 juil. <span class="badge b-alert" style="margin-left:4px">annulé</span></b><small>Jour férié</small></div><span class="mono muted">0,00 €</span></div>
+                <div class="row" style="padding:9px 0"><div class="row__main"><b>mar. 22 juil.</b><small>09:00–12:00 · 3 h</small></div><span class="mono">54,00 €</span></div>
+                <div class="row" style="padding:9px 0"><div class="row__main"><b>mar. 29 juil.</b><small>09:00–12:00 · 3 h</small></div><span class="mono">54,00 €</span></div>
+              </div>
+              <div class="callout" style="padding:11px 13px"><svg class="icon"><use href="#ic-eye"/></svg><span>Visible par <b>Camille</b> et <b>Fatou</b>. Chacune conserve cet historique.</span></div>
+              <button class="btn btn--block"><svg class="icon"><use href="#ic-download"/></svg>Exporter en PDF</button>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="more"></div>
+        </div>
+      </figure>
+
+      <!-- WEB : statement -->
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · récap &amp; consolidation</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/intervenants/fatou/recap/2026-07"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="engagements"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3>Récap mensuel — Juillet 2026<small>Fatou Diallo · Ménage &amp; repassage</small></h3><div class="spacer"></div><button class="btn btn--ghost btn--sm"><svg class="icon"><use href="#ic-chevron"/></svg>Juin</button><button class="btn"><svg class="icon"><use href="#ic-download"/></svg>Exporter en PDF</button></div>
+                <div class="workmain">
+                  <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-clock"/></svg>Heures réalisées</span><span class="v mono">12,5 <small>h</small></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-euro"/></svg>Taux</span><span class="v mono">18,00 <small>€/h</small></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-repeat"/></svg>Ajustements</span><span class="v">2</span></div>
+                    <div class="tile" style="border-color:color-mix(in srgb,var(--brand) 34%,var(--line));background:color-mix(in srgb,var(--brand) 7%,var(--panel))"><span class="k"><svg class="icon"><use href="#ic-euro"/></svg>Total indicatif</span><span class="v mono">225,00 <small>€</small></span></div>
+                  </div>
+                  <div class="tblwrap">
+                    <table class="tbl">
+                      <thead><tr><th>Date</th><th>Horaire</th><th>Statut</th><th class="num">Heures</th><th class="num">Montant</th></tr></thead>
+                      <tbody>
+                        <tr><td><b>mardi 1 juil.</b></td><td class="mono">09:00–12:00</td><td><span class="badge b-ok">réalisé</span></td><td class="num">3,0</td><td class="num">54,00 €</td></tr>
+                        <tr><td><b>mardi 8 juil.</b></td><td class="mono">09:00–12:30</td><td><span class="badge b-ember">ajusté +30 min</span></td><td class="num">3,5</td><td class="num">63,00 €</td></tr>
+                        <tr><td><b>mardi 15 juil.</b></td><td class="mono muted">—</td><td><span class="badge b-alert">annulé (férié)</span></td><td class="num">0,0</td><td class="num muted">0,00 €</td></tr>
+                        <tr><td><b>mardi 22 juil.</b></td><td class="mono">09:00–12:00</td><td><span class="badge b-ok">réalisé</span></td><td class="num">3,0</td><td class="num">54,00 €</td></tr>
+                        <tr><td><b>mardi 29 juil.</b></td><td class="mono">09:00–12:00</td><td><span class="badge b-plan">prévu</span></td><td class="num">3,0</td><td class="num">54,00 €</td></tr>
+                      </tbody>
+                      <tfoot><tr><td colspan="3">Total juillet · co-détenu (Camille &amp; Fatou)</td><td class="num">12,5 h</td><td class="num">225,00 €</td></tr></tfoot>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 06 TACHES -->
+  <section class="plate" id="taches">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Module 4</span><span class="bc">Tasks</span></div>
+      <h2>Tâches &amp; courses assignables</h2>
+      <p class="plate__desc">Une tâche a un intitulé, un horaire (ou une échéance souple), un lieu optionnel et un <b>assigné</b>. « Aller chercher les courses à 18 h au drive », assignée à Camille. Une tâche assignée <b>se projette dans l'agenda de l'assigné</b>. Statut à faire / fait, réassignation, récurrence (« sortir les poubelles le mardi ») — mêmes mécaniques que les créneaux.</p>
+    </div>
+
+    <div class="stage">
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · mes tâches + détail</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar"><div class="appbar__t">Tâches<small>Foyer · 3 à faire aujourd'hui</small></div><button class="ib"><svg class="icon"><use href="#ic-search"/></svg></button></div>
+            <div class="pbody fabwrap">
+              <div class="seg" style="margin-bottom:2px"><button class="on">À faire</button><button>Faites</button><button>Toutes</button></div>
+              <div class="card"><div class="card__b" style="gap:0;padding:6px 14px">
+                <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Courses au drive</span><span class="avatar sm who-teal" style="margin-left:auto">C</span></div>
+                <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>RDV pédiatre — Alice</span><span class="avatar sm who-teal" style="margin-left:auto">C</span></div>
+                <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Récupérer Jules (foot)</span><span class="avatar sm who-slate" style="margin-left:auto">L</span></div>
+                <div class="check done"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Signer le mot de l'école</span><span class="avatar sm who-slate" style="margin-left:auto">L</span></div>
+              </div></div>
+              <div class="sheet-title">Détail · Courses au drive</div>
+              <div class="card"><div class="card__b" style="gap:10px">
+                <div class="slot__t"><b style="font-size:15px">Courses au drive</b><span class="badge b-warn">à faire</span></div>
+                <div class="row" style="padding:2px 0"><svg class="icon" style="color:var(--ink-3)"><use href="#ic-clock"/></svg><span style="font-size:13px">Aujourd'hui · 18:00</span></div>
+                <div class="row" style="padding:2px 0"><svg class="icon" style="color:var(--ink-3)"><use href="#ic-pin"/></svg><span style="font-size:13px">Drive Carrefour Vincennes</span></div>
+                <div class="row" style="padding:2px 0"><svg class="icon" style="color:var(--ink-3)"><use href="#ic-hand"/></svg><span style="font-size:13px">Assignée à <b>Camille</b></span><button class="chip" style="margin-left:auto">Réassigner</button></div>
+                <div class="divide"></div>
+                <a class="row" style="padding:2px 0;text-decoration:none;color:inherit"><svg class="icon" style="color:var(--brand-2)"><use href="#ic-lists"/></svg><div class="row__main"><b style="font-size:13px">Liste de courses</b><small>8 articles · 3 cochés</small></div><svg class="icon" style="color:var(--ink-3)"><use href="#ic-chevron"/></svg></a>
+              </div></div>
+              <button class="fab"><svg class="icon"><use href="#ic-plus"/></svg></button>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="tasks"></div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · tableau des tâches</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/taches"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="tasks"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3>Tâches<small>Foyer Camille &amp; Léo</small></h3><div class="spacer"></div><span class="worksearch"><svg class="icon"><use href="#ic-search"/></svg>Filtrer…</span><button class="btn"><svg class="icon"><use href="#ic-plus"/></svg>Nouvelle tâche</button></div>
+                <div class="workmain">
+                  <div class="cols--even cols">
+                    <div class="card"><div class="card__h"><svg class="icon"><use href="#ic-tasks"/></svg><h4>À faire</h4><span class="spacer"></span><span class="pill" style="font-size:11px;color:var(--ink-3)">3</span></div>
+                      <div class="card__b" style="gap:11px">
+                        <div class="row" style="padding:0"><span class="box" style="width:20px;height:20px;border:2px solid var(--line-2);border-radius:6px;flex:none"></span><div class="row__main"><b>Courses au drive</b><small><svg class="icon"><use href="#ic-clock"/></svg>18:00 · <svg class="icon"><use href="#ic-lists"/></svg>liste jointe</small></div><span class="avatar sm who-teal">C</span></div>
+                        <div class="row" style="padding:0"><span class="box" style="width:20px;height:20px;border:2px solid var(--line-2);border-radius:6px;flex:none"></span><div class="row__main"><b>RDV pédiatre — Alice</b><small><svg class="icon"><use href="#ic-clock"/></svg>14:30 · <svg class="icon"><use href="#ic-pin"/></svg>Dr Roux</small></div><span class="avatar sm who-teal">C</span></div>
+                        <div class="row" style="padding:0"><span class="box" style="width:20px;height:20px;border:2px solid var(--line-2);border-radius:6px;flex:none"></span><div class="row__main"><b>Récupérer Jules (foot)</b><small><svg class="icon"><use href="#ic-clock"/></svg>16:45 · <svg class="icon"><use href="#ic-repeat"/></svg>chaque merc.</small></div><span class="avatar sm who-slate">L</span></div>
+                      </div>
+                    </div>
+                    <div class="card"><div class="card__h"><svg class="icon"><use href="#ic-check"/></svg><h4>Récurrentes &amp; faites</h4></div>
+                      <div class="card__b" style="gap:11px">
+                        <div class="row" style="padding:0"><span class="avatar sm who-gold" style="border-radius:6px"><svg class="icon" style="font-size:13px"><use href="#ic-repeat"/></svg></span><div class="row__main"><b>Sortir les poubelles</b><small>Chaque mardi soir · assigné en alternance</small></div><span class="avatar sm who-gold">J</span></div>
+                        <div class="row" style="padding:0"><span class="box" style="width:20px;height:20px;border-radius:6px;flex:none;background:var(--brand);border:2px solid var(--brand);display:grid;place-items:center;color:var(--on-brand)"><svg class="icon" style="font-size:12px"><use href="#ic-check"/></svg></span><div class="row__main"><b class="muted" style="text-decoration:line-through">Signer le mot de l'école</b><small>Fait par Léo · 08:12</small></div><span class="avatar sm who-slate">L</span></div>
+                        <div class="row" style="padding:0"><span class="box" style="width:20px;height:20px;border-radius:6px;flex:none;background:var(--brand);border:2px solid var(--brand);display:grid;place-items:center;color:var(--on-brand)"><svg class="icon" style="font-size:12px"><use href="#ic-check"/></svg></span><div class="row__main"><b class="muted" style="text-decoration:line-through">Prendre RDV vétérinaire</b><small>Fait par Camille · hier</small></div><span class="avatar sm who-teal">C</span></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="callout"><svg class="icon"><use href="#ic-agenda"/></svg><span>Chaque tâche avec un horaire se <b>projette dans l'agenda de son assigné</b> — « Récupérer Jules » apparaît chez Léo à 16:45, pas chez Camille.</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 07 LISTES -->
+  <section class="plate" id="listes">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Module 8</span><span class="bc">Tasks · List</span></div>
+      <h2>Listes partagées, attachables à une tâche</h2>
+      <p class="plate__desc">Courses, checklists, inventaires légers — scopés par cercle. Une liste peut être <b>le contenu d'une tâche</b> : la liste de courses est le « quoi » de « aller chercher les courses ». Tout le monde dans le scope coche en temps réel.</p>
+    </div>
+
+    <div class="stage">
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · liste de courses</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar"><button class="ib"><svg class="icon"><use href="#ic-back"/></svg></button><div class="appbar__t">Liste de courses<small>Jointe à « Courses au drive »</small></div></div>
+            <div class="pbody fabwrap">
+              <div class="row" style="padding:2px 2px 10px"><span class="chip who-brand"><svg class="icon" style="font-size:12px"><use href="#ic-circles"/></svg>Foyer</span><span class="chip">3 / 8 cochés</span><span class="stack" style="margin-left:auto"><span class="avatar sm who-teal">C</span><span class="avatar sm who-slate">L</span></span></div>
+              <div class="card"><div class="card__b" style="gap:0;padding:6px 14px">
+                <div class="check done"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Lait × 2</span></div>
+                <div class="check done"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Pain de mie</span></div>
+                <div class="check done"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Café</span></div>
+                <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Pommes</span></div>
+                <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Yaourts nature</span></div>
+                <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Pâtes</span></div>
+                <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Lessive</span></div>
+                <div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Croquettes chat</span></div>
+              </div></div>
+              <div class="input ph" style="margin-top:2px"><svg class="icon"><use href="#ic-plus"/></svg>Ajouter un article…</div>
+              <button class="fab"><svg class="icon"><use href="#ic-plus"/></svg></button>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="tasks"></div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · listes du foyer</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/listes"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="lists"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3>Listes<small>4 listes partagées</small></h3><div class="spacer"></div><button class="btn"><svg class="icon"><use href="#ic-plus"/></svg>Nouvelle liste</button></div>
+                <div class="workmain">
+                  <div class="cols">
+                    <div class="card"><div class="card__h"><svg class="icon"><use href="#ic-lists"/></svg><h4>Liste de courses</h4><span class="spacer"></span><span class="chip who-brand"><svg class="icon" style="font-size:12px"><use href="#ic-link"/></svg>Tâche · 18 h</span></div>
+                      <div class="card__b" style="gap:0">
+                        <div class="grid2" style="gap:0 24px">
+                          <div><div class="check done"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Lait × 2</span></div><div class="check done"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Pain de mie</span></div><div class="check done"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Café</span></div><div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Pommes</span></div></div>
+                          <div><div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Yaourts nature</span></div><div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Pâtes</span></div><div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Lessive</span></div><div class="check"><span class="box"><svg class="icon"><use href="#ic-check"/></svg></span><span>Croquettes chat</span></div></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:14px">
+                      <div class="filetile who-sage" style="flex-direction:row;align-items:center;gap:12px"><span class="ft-ic"><svg class="icon"><use href="#ic-lists"/></svg></span><div class="row__main"><b>Valise vacances</b><small>0 / 14 · Cercle Foyer</small></div></div>
+                      <div class="filetile who-clay" style="flex-direction:row;align-items:center;gap:12px"><span class="ft-ic"><svg class="icon"><use href="#ic-lists"/></svg></span><div class="row__main"><b>Consignes Fatou</b><small>Checklist ménage · 6 points</small></div></div>
+                      <div class="filetile who-plum" style="flex-direction:row;align-items:center;gap:12px"><span class="ft-ic"><svg class="icon"><use href="#ic-lists"/></svg></span><div class="row__main"><b>Pharmacie maison</b><small>Inventaire · 9 articles</small></div></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 08 DOCUMENTS -->
+  <section class="plate" id="documents">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Module 5</span><span class="bc">Documents</span></div>
+      <h2>Coffre documents, partage scopé</h2>
+      <p class="plate__desc">Stockage personnel + partage précis : <b>ce document est visible de telle personne ou tel cercle, point.</b> Le contrat de Fatou est co-détenu avec elle ; le carnet de santé d'Alice ne sort pas du foyer ; l'attestation d'assurance est reliée à son échéance.</p>
+    </div>
+
+    <div class="stage">
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · coffre</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar"><div class="appbar__t">Documents<small>Coffre · 24 fichiers</small></div><button class="ib"><svg class="icon"><use href="#ic-search"/></svg></button></div>
+            <div class="pbody fabwrap">
+              <div class="seg" style="margin-bottom:2px"><button class="on">Tous</button><button>Foyer</button><button>Intervenants</button><button>Perso</button></div>
+              <div class="tiles">
+                <div class="filetile who-teal"><span class="ft-ic"><svg class="icon"><use href="#ic-docs"/></svg></span><b>Contrat Fatou</b><small>PDF · 240 Ko</small><span class="chip who-teal chip--scope" style="align-self:flex-start"><span class="dot"></span>Camille + Fatou</span></div>
+                <div class="filetile who-ember"><span class="ft-ic"><svg class="icon"><use href="#ic-docs"/></svg></span><b>Assurance habitation</b><small>PDF · échéance liée</small><span class="badge b-ember" style="align-self:flex-start"><svg class="icon"><use href="#ic-deadlines"/></svg>J-14</span></div>
+                <div class="filetile who-rose"><span class="ft-ic"><svg class="icon"><use href="#ic-docs"/></svg></span><b>Carnet santé Alice</b><small>Dossier · 6 pièces</small><span class="chip who-brand" style="align-self:flex-start"><svg class="icon" style="font-size:11px"><use href="#ic-home"/></svg>Foyer</span></div>
+                <div class="filetile who-slate"><span class="ft-ic"><svg class="icon"><use href="#ic-docs"/></svg></span><b>Bail appartement</b><small>PDF · 1,2 Mo</small><span class="chip who-slate chip--scope" style="align-self:flex-start"><span class="dot"></span>Camille + Léo</span></div>
+              </div>
+              <button class="fab"><svg class="icon"><use href="#ic-plus"/></svg></button>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="more"></div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · coffre + panneau de partage</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/documents"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="docs"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3>Documents<small>Coffre du foyer &amp; personnel</small></h3><div class="spacer"></div><span class="worksearch"><svg class="icon"><use href="#ic-search"/></svg>Rechercher un document…</span><button class="btn"><svg class="icon"><use href="#ic-download"/></svg>Importer</button></div>
+                <div class="workmain">
+                  <div class="cols">
+                    <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+                      <div class="filetile who-teal"><span class="ft-ic"><svg class="icon"><use href="#ic-docs"/></svg></span><b>Contrat Fatou.pdf</b><small>Modifié 2 mars</small></div>
+                      <div class="filetile who-ember"><span class="ft-ic"><svg class="icon"><use href="#ic-docs"/></svg></span><b>Assurance habitation 2026.pdf</b><small>Échéance liée · 5 août</small></div>
+                      <div class="filetile who-rose"><span class="ft-ic"><svg class="icon"><use href="#ic-docs"/></svg></span><b>Carnet santé — Alice</b><small>Dossier · 6 pièces</small></div>
+                      <div class="filetile who-slate"><span class="ft-ic"><svg class="icon"><use href="#ic-docs"/></svg></span><b>Bail appartement.pdf</b><small>Modifié 12 janv.</small></div>
+                      <div class="filetile who-gold"><span class="ft-ic"><svg class="icon"><use href="#ic-docs"/></svg></span><b>Facture chaudière.pdf</b><small>Garantie · 2 ans</small></div>
+                      <div class="filetile who-plum"><span class="ft-ic"><svg class="icon"><use href="#ic-docs"/></svg></span><b>Passeports famille</b><small>Dossier · 4 pièces</small></div>
+                    </div>
+                    <div class="card">
+                      <div class="card__h"><svg class="icon"><use href="#ic-eye"/></svg><h4>Partage · Contrat Fatou</h4></div>
+                      <div class="card__b">
+                        <div class="rows">
+                          <div class="row" style="padding:8px 0"><span class="avatar sm who-teal">C</span><div class="row__main"><b>Camille</b><small>Propriétaire</small></div><span class="chip chip--brand">édite</span></div>
+                          <div class="row" style="padding:8px 0"><span class="avatar sm who-teal">F</span><div class="row__main"><b>Fatou</b><small>Co-détenu</small></div><span class="chip">lecture</span></div>
+                        </div>
+                        <div class="input ph"><svg class="icon"><use href="#ic-plus"/></svg>Ajouter une personne ou un cercle…</div>
+                        <div class="callout" style="padding:11px 13px"><svg class="icon"><use href="#ic-hand"/></svg><span>Ce document reste accessible à Fatou <b>même après la fin de la relation</b>.</span></div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 09 ECHEANCES -->
+  <section class="plate" id="echeances">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Module 6</span><span class="bc">Deadlines</span></div>
+      <h2>Échéances &amp; rappels, projetés dans l'agenda</h2>
+      <p class="plate__desc">Dates d'expiration et de renouvellement — papiers, assurances, contrats, entretiens — liées à un document ou autonomes. Le rappel arrive <b>aux bonnes personnes</b>, projeté dans leur agenda. Pas besoin d'y penser : ça remonte tout seul le bon jour.</p>
+    </div>
+
+    <div class="stage">
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · échéances</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar"><div class="appbar__t">Échéances<small>2 dans les 30 jours</small></div><button class="ib"><svg class="icon"><use href="#ic-plus"/></svg></button></div>
+            <div class="pbody">
+              <div class="card" style="border-left:3px solid var(--alert)"><div class="card__b" style="gap:8px">
+                <div class="slot__t"><b style="font-size:14px">Assurance habitation</b><span class="badge b-alert">J-14</span></div>
+                <small class="muted">À renouveler avant le <b style="color:var(--ink)">5 août 2026</b></small>
+                <div class="row" style="padding:2px 0"><svg class="icon" style="color:var(--brand-2)"><use href="#ic-docs"/></svg><span style="font-size:12.5px">Assurance habitation 2026.pdf</span></div>
+                <div class="row" style="padding:2px 0"><svg class="icon" style="color:var(--ink-3)"><use href="#ic-deadlines"/></svg><span style="font-size:12.5px">Rappel à Camille &amp; Léo · aujourd'hui 20 h</span></div>
+              </div></div>
+              <div class="card" style="border-left:3px solid var(--warn)"><div class="card__b" style="gap:8px">
+                <div class="slot__t"><b style="font-size:14px">Contrôle technique voiture</b><span class="badge b-warn">J-26</span></div>
+                <small class="muted">Avant le <b style="color:var(--ink)">17 août 2026</b></small>
+                <div class="row" style="padding:2px 0"><svg class="icon" style="color:var(--ink-3)"><use href="#ic-deadlines"/></svg><span style="font-size:12.5px">Rappel à Léo · 10 août</span></div>
+              </div></div>
+              <div class="card"><div class="card__b" style="gap:8px">
+                <div class="slot__t"><b style="font-size:14px">Passeport — Jules</b><span class="badge b-plan">J-92</span></div>
+                <small class="muted">Expire le <b style="color:var(--ink)">22 oct. 2026</b> · pièce jointe</small>
+              </div></div>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="more"></div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · échéances + rappel</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/echeances"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="deadlines"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3>Échéances &amp; rappels<small>7 suivies · 2 imminentes</small></h3><div class="spacer"></div><button class="btn"><svg class="icon"><use href="#ic-plus"/></svg>Nouvelle échéance</button></div>
+                <div class="workmain">
+                  <div class="cols">
+                    <div class="tblwrap">
+                      <table class="tbl">
+                        <thead><tr><th>Échéance</th><th>Document lié</th><th>Rappel à</th><th class="num">Date</th></tr></thead>
+                        <tbody>
+                          <tr><td><b>Assurance habitation</b><br><span class="badge b-alert" style="margin-top:4px">J-14</span></td><td><span class="chip who-ember"><svg class="icon" style="font-size:12px"><use href="#ic-docs"/></svg>Attestation 2026</span></td><td><span class="stack"><span class="avatar sm who-teal">C</span><span class="avatar sm who-slate">L</span></span></td><td class="num">05/08</td></tr>
+                          <tr><td><b>Contrôle technique</b><br><span class="badge b-warn" style="margin-top:4px">J-26</span></td><td class="muted">—</td><td><span class="avatar sm who-slate">L</span></td><td class="num">17/08</td></tr>
+                          <tr><td><b>Passeport Jules</b><br><span class="badge b-plan" style="margin-top:4px">J-92</span></td><td><span class="chip who-plum"><svg class="icon" style="font-size:12px"><use href="#ic-docs"/></svg>Passeports</span></td><td><span class="avatar sm who-teal">C</span></td><td class="num">22/10</td></tr>
+                          <tr><td><b>Révision chaudière</b><br><span class="badge b-plan" style="margin-top:4px">J-140</span></td><td><span class="chip who-gold"><svg class="icon" style="font-size:12px"><use href="#ic-docs"/></svg>Facture</span></td><td><span class="avatar sm who-slate">L</span></td><td class="num">15/12</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:14px">
+                      <div class="card"><div class="card__h"><svg class="icon"><use href="#ic-agenda"/></svg><h4>Dans l'agenda</h4></div><div class="card__b">
+                        <div class="slot who-ember" style="grid-template-columns:1fr"><div class="slot__card"><div class="slot__t"><b>Rappel : assurance habitation</b></div><div class="slot__meta"><span class="slot__type">Aujourd'hui · 20:00</span></div></div></div>
+                        <p class="muted" style="font-size:12.5px">Le rappel n'est pas une notification perdue : c'est un <b>événement dans l'agenda</b> des personnes concernées, comme tout le reste.</p>
+                      </div></div>
+                      <div class="callout"><svg class="icon"><use href="#ic-link"/></svg><span>Une échéance peut être <b>autonome</b> ou <b>reliée à un document</b> du coffre — la pièce est à un clic quand le rappel tombe.</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 10 NOTES -->
+  <section class="plate" id="notes">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Module 7</span><span class="bc">Notes</span></div>
+      <h2>Notes &amp; infos pratiques du foyer</h2>
+      <p class="plate__desc">Le code wifi, le digicode, les consignes pour un intervenant, les adresses utiles — <b>scopés</b>. Fatou voit les consignes de ménage et le digicode ; elle ne voit pas le reste. L'info est là où on la cherche, pour qui doit la voir.</p>
+    </div>
+
+    <div class="stage">
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · notes</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar"><div class="appbar__t">Notes &amp; infos<small>Foyer · scopées</small></div><button class="ib"><svg class="icon"><use href="#ic-search"/></svg></button></div>
+            <div class="pbody fabwrap">
+              <div class="tiles">
+                <div class="note who-teal"><h5>Code Wifi</h5><span class="val">Maison_5G</span><span class="val" style="font-size:13px;color:var(--ink-2)">clé : soleil-2024-orange</span><span class="chip who-brand" style="align-self:flex-start;margin-top:2px"><svg class="icon" style="font-size:11px"><use href="#ic-home"/></svg>Foyer + intervenants</span></div>
+                <div class="note who-clay"><h5>Digicode entrée</h5><span class="val">B 24 A 91</span><p>Portail : tourner la clé vers la gauche.</p><span class="chip who-clay chip--scope" style="align-self:flex-start"><span class="dot"></span>+ Fatou, Marek</span></div>
+                <div class="note who-plum"><h5>Consignes Fatou</h5><p>Produits sous l'évier. Ne pas ouvrir le bureau (fermé). Chat = ne pas laisser sortir.</p><span class="chip who-teal chip--scope" style="align-self:flex-start"><span class="dot"></span>Camille + Fatou</span></div>
+                <div class="note who-sage"><h5>Vétérinaire</h5><p>Dr Lemoine · 01 43 xx xx xx<br>28 rue des Lilas</p></div>
+              </div>
+              <button class="fab"><svg class="icon"><use href="#ic-plus"/></svg></button>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="more"></div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · notes du foyer</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/notes"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="notes"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3>Notes &amp; infos<small>12 notes · foyer</small></h3><div class="spacer"></div><span class="worksearch"><svg class="icon"><use href="#ic-search"/></svg>Rechercher…</span><button class="btn"><svg class="icon"><use href="#ic-plus"/></svg>Nouvelle note</button></div>
+                <div class="workmain">
+                  <div class="tiles" style="grid-template-columns:repeat(3,1fr)">
+                    <div class="note who-teal"><h5>Code Wifi</h5><span class="val">Maison_5G</span><p class="mono" style="color:var(--ink-2)">soleil-2024-orange</p><span class="chip who-brand" style="align-self:flex-start"><svg class="icon" style="font-size:11px"><use href="#ic-eye"/></svg>Foyer + intervenants</span></div>
+                    <div class="note who-clay"><h5>Digicode entrée</h5><span class="val">B 24 A 91</span><p>Tourner la clé vers la gauche.</p><span class="chip who-clay chip--scope" style="align-self:flex-start"><span class="dot"></span>+ Fatou, Marek</span></div>
+                    <div class="note who-plum"><h5>Consignes Fatou</h5><p>Produits sous l'évier. Bureau fermé — ne pas ouvrir. Ne pas laisser sortir le chat.</p><span class="chip who-teal chip--scope" style="align-self:flex-start"><span class="dot"></span>Camille + Fatou</span></div>
+                    <div class="note who-sage"><h5>Vétérinaire</h5><p>Dr Lemoine · 01 43 xx xx xx · 28 rue des Lilas</p></div>
+                    <div class="note who-gold"><h5>Compteurs</h5><p>Électrique : placard entrée. Eau : cave, à droite.</p><span class="chip who-slate chip--scope" style="align-self:flex-start"><span class="dot"></span>Camille + Léo</span></div>
+                    <div class="note who-rose"><h5>Allergies enfants</h5><p>Alice : arachide. Jules : pollen (printemps).</p><span class="chip who-brand" style="align-self:flex-start"><svg class="icon" style="font-size:11px"><use href="#ic-home"/></svg>Foyer</span></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 11 ANNUAIRE -->
+  <section class="plate" id="annuaire">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Module 9</span><span class="bc">Directory</span></div>
+      <h2>Annuaire — contacts &amp; prestataires du foyer</h2>
+      <p class="plate__desc">Tous les contacts du foyer, <b>reliés</b> à leurs plannings, leurs tâches et leurs documents. Une fiche prestataire mène à sa relation d'intervenant, ses créneaux, ses factures. On crée un intervenant directement depuis un contact.</p>
+    </div>
+
+    <div class="stage">
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · annuaire + fiche</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar"><div class="appbar__t">Annuaire<small>18 contacts</small></div><button class="ib"><svg class="icon"><use href="#ic-search"/></svg></button></div>
+            <div class="pbody fabwrap">
+              <div class="input ph"><svg class="icon"><use href="#ic-search"/></svg>Rechercher un contact…</div>
+              <div class="card"><div class="card__b" style="gap:0;padding:4px 14px">
+                <div class="row"><span class="avatar sm who-teal">F</span><div class="row__main"><b>Fatou Diallo</b><small>Ménage · intervenante</small></div><span class="badge b-ok">actif</span></div>
+                <div class="row"><span class="avatar sm who-sage">M</span><div class="row__main"><b>Marek Nowak</b><small>Jardin · intervenant</small></div><span class="badge b-ok">actif</span></div>
+                <div class="row"><span class="avatar sm who-gold">S</span><div class="row__main"><b>Sophie Berger</b><small>Soutien scolaire</small></div><span class="badge b-ok">actif</span></div>
+                <div class="row"><span class="avatar sm who-slate">R</span><div class="row__main"><b>Dr Roux</b><small>Pédiatre · Alice &amp; Jules</small></div></div>
+                <div class="row"><span class="avatar sm who-clay">P</span><div class="row__main"><b>Plomberie Vincennes</b><small>Prestataire</small></div></div>
+              </div></div>
+              <div class="sheet-title">Fiche · Fatou Diallo</div>
+              <div class="card"><div class="card__b" style="gap:10px">
+                <div class="row" style="padding:0"><span class="avatar lg who-teal">F</span><div class="row__main"><b style="font-size:15px">Fatou Diallo</b><small>fatou.d@email.fr · 06 xx xx xx xx</small></div></div>
+                <div class="grid2">
+                  <a class="filetile who-teal" style="text-decoration:none;color:inherit"><span class="k" style="font-size:10.5px;color:var(--ink-3);text-transform:uppercase;font-weight:700">Relation</span><b>Ménage · 18 €/h</b></a>
+                  <a class="filetile who-sage" style="text-decoration:none;color:inherit"><span class="k" style="font-size:10.5px;color:var(--ink-3);text-transform:uppercase;font-weight:700">Ce mois</span><b>12,5 h · 225 €</b></a>
+                </div>
+                <a class="row" style="padding:2px 0;text-decoration:none;color:inherit"><svg class="icon" style="color:var(--brand-2)"><use href="#ic-docs"/></svg><div class="row__main"><b style="font-size:13px">Contrat Fatou.pdf</b></div><svg class="icon" style="color:var(--ink-3)"><use href="#ic-chevron"/></svg></a>
+              </div></div>
+              <button class="fab"><svg class="icon"><use href="#ic-plus"/></svg></button>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="more"></div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · annuaire relié</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/annuaire/fatou"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="directory"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3>Annuaire<small>18 contacts · 3 intervenants actifs</small></h3><div class="spacer"></div><span class="worksearch"><svg class="icon"><use href="#ic-search"/></svg>Rechercher…</span><button class="btn"><svg class="icon"><use href="#ic-plus"/></svg>Nouveau contact</button></div>
+                <div class="workmain">
+                  <div class="cols">
+                    <div class="card"><div class="card__b" style="gap:0">
+                      <div class="row"><span class="avatar who-teal">F</span><div class="row__main"><b>Fatou Diallo</b><small>Ménage · intervenante active</small></div><span class="row__end"><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-hand"/></svg>Relation</span><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-docs"/></svg>1</span></span></div>
+                      <div class="row"><span class="avatar who-sage">M</span><div class="row__main"><b>Marek Nowak</b><small>Jardin · intervenant actif</small></div><span class="row__end"><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-hand"/></svg>Relation</span></span></div>
+                      <div class="row"><span class="avatar who-gold">S</span><div class="row__main"><b>Sophie Berger</b><small>Soutien scolaire · Jules</small></div><span class="row__end"><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-hand"/></svg>Relation</span></span></div>
+                      <div class="row"><span class="avatar who-slate">R</span><div class="row__main"><b>Dr Roux</b><small>Pédiatre</small></div><span class="row__end"><span class="chip"><svg class="icon" style="font-size:12px"><use href="#ic-agenda"/></svg>2 RDV</span></span></div>
+                      <div class="row"><span class="avatar who-clay">P</span><div class="row__main"><b>Plomberie Vincennes</b><small>Prestataire ponctuel</small></div></div>
+                    </div></div>
+                    <div class="card">
+                      <div class="card__h"><span class="avatar sm who-teal">F</span><h4>Fatou Diallo</h4></div>
+                      <div class="card__b" style="gap:12px">
+                        <small class="muted" style="font-size:12.5px">fatou.d@email.fr · 06 xx xx xx xx</small>
+                        <div class="divide"></div>
+                        <a class="row" style="padding:0;text-decoration:none;color:inherit"><svg class="icon" style="color:var(--brand-2)"><use href="#ic-hand"/></svg><div class="row__main"><b style="font-size:13px">Relation intervenante</b><small>Ménage · 18 €/h · mardi</small></div><svg class="icon" style="color:var(--ink-3)"><use href="#ic-chevron"/></svg></a>
+                        <a class="row" style="padding:0;text-decoration:none;color:inherit"><svg class="icon" style="color:var(--brand-2)"><use href="#ic-agenda"/></svg><div class="row__main"><b style="font-size:13px">Planning</b><small>Prochain : mar. 29 juil.</small></div><svg class="icon" style="color:var(--ink-3)"><use href="#ic-chevron"/></svg></a>
+                        <a class="row" style="padding:0;text-decoration:none;color:inherit"><svg class="icon" style="color:var(--brand-2)"><use href="#ic-docs"/></svg><div class="row__main"><b style="font-size:13px">Contrat Fatou.pdf</b><small>Co-détenu</small></div><svg class="icon" style="color:var(--ink-3)"><use href="#ic-chevron"/></svg></a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ==================================================== 12 DEPENSES -->
+  <section class="plate" id="depenses">
+    <div class="plate__head">
+      <div class="plate__kicker"><span class="tag">Module 10</span><span class="bc">Expenses</span></div>
+      <h2>Dépenses simples — sans comptabilité</h2>
+      <p class="plate__desc">Des montants attachés à des créneaux, des tâches ou des listes : heures × taux d'un intervenant, courses partagées. <b>Aucune comptabilité, aucune dimension fiscale</b> — juste une trace claire de ce qui a été dépensé, et à propos de quoi.</p>
+    </div>
+
+    <div class="stage">
+      <figure class="frame frame--mobile">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-phone"/></svg>Mobile · dépenses du mois</figcaption>
+        <div class="phone">
+          <div data-shell="statusbar"></div>
+          <div class="phone__screen">
+            <div class="appbar"><div class="appbar__t">Dépenses<small>Juillet · foyer</small></div><button class="ib"><svg class="icon"><use href="#ic-plus"/></svg></button></div>
+            <div class="pbody">
+              <div class="card" style="border-color:color-mix(in srgb,var(--brand) 26%,var(--line))"><div class="card__b" style="align-items:center;gap:4px">
+                <small class="muted" style="font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px">Total du mois</small>
+                <div class="mono" style="font-size:30px;font-weight:800;letter-spacing:-.03em">411,50 €</div>
+                <small class="muted">6 dépenses · sans valeur fiscale</small>
+              </div></div>
+              <div class="rows">
+                <div class="row"><span class="avatar sm who-teal" style="border-radius:8px"><svg class="icon" style="font-size:14px"><use href="#ic-hand"/></svg></span><div class="row__main"><b>Ménage — Fatou</b><small>12,5 h × 18 € · récap lié</small></div><span class="mono">225,00 €</span></div>
+                <div class="row"><span class="avatar sm who-gold" style="border-radius:8px"><svg class="icon" style="font-size:14px"><use href="#ic-lists"/></svg></span><div class="row__main"><b>Courses au drive</b><small>Liste · 22 juil.</small></div><span class="mono">84,30 €</span></div>
+                <div class="row"><span class="avatar sm who-sage" style="border-radius:8px"><svg class="icon" style="font-size:14px"><use href="#ic-hand"/></svg></span><div class="row__main"><b>Jardin — Marek</b><small>4 h × 22 €</small></div><span class="mono">88,00 €</span></div>
+                <div class="row"><span class="avatar sm who-slate" style="border-radius:8px"><svg class="icon" style="font-size:14px"><use href="#ic-agenda"/></svg></span><div class="row__main"><b>Pharmacie</b><small>Tâche · 8 juil.</small></div><span class="mono">14,20 €</span></div>
+              </div>
+            </div>
+          </div>
+          <div data-shell="tabbar" data-active="more"></div>
+        </div>
+      </figure>
+
+      <figure class="frame frame--web">
+        <figcaption class="frame__cap"><svg class="icon"><use href="#ic-monitor"/></svg>Web · dépenses reliées</figcaption>
+        <div class="stage__scroll">
+          <div class="desktop">
+            <div data-shell="browserbar" data-url="familyos.app/depenses"></div>
+            <div class="dbody">
+              <aside class="sidebar" data-shell="sidebar" data-active="expenses"></aside>
+              <div class="workarea">
+                <div class="worktop"><h3>Dépenses<small>Juillet 2026 · vue simple</small></h3><div class="spacer"></div><button class="btn btn--ghost btn--sm"><svg class="icon"><use href="#ic-download"/></svg>Exporter</button><button class="btn"><svg class="icon"><use href="#ic-plus"/></svg>Ajouter</button></div>
+                <div class="workmain">
+                  <div class="tiles" style="grid-template-columns:repeat(4,1fr)">
+                    <div class="tile" style="border-color:color-mix(in srgb,var(--brand) 34%,var(--line));background:color-mix(in srgb,var(--brand) 7%,var(--panel))"><span class="k"><svg class="icon"><use href="#ic-euro"/></svg>Total juillet</span><span class="v mono">411,50 <small>€</small></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-hand"/></svg>Intervenants</span><span class="v mono">313,00 <small>€</small></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-lists"/></svg>Courses</span><span class="v mono">84,30 <small>€</small></span></div>
+                    <div class="tile"><span class="k"><svg class="icon"><use href="#ic-tasks"/></svg>Divers</span><span class="v mono">14,20 <small>€</small></span></div>
+                  </div>
+                  <div class="tblwrap">
+                    <table class="tbl">
+                      <thead><tr><th>Dépense</th><th>Rattachée à</th><th>Date</th><th class="num">Montant</th></tr></thead>
+                      <tbody>
+                        <tr><td><b>Ménage — Fatou</b></td><td><span class="chip who-teal"><svg class="icon" style="font-size:12px"><use href="#ic-hand"/></svg>Récap juillet · 12,5 h</span></td><td class="mono">31/07</td><td class="num">225,00 €</td></tr>
+                        <tr><td><b>Jardin — Marek</b></td><td><span class="chip who-sage"><svg class="icon" style="font-size:12px"><use href="#ic-agenda"/></svg>Créneaux · 4 h</span></td><td class="mono">31/07</td><td class="num">88,00 €</td></tr>
+                        <tr><td><b>Courses au drive</b></td><td><span class="chip who-gold"><svg class="icon" style="font-size:12px"><use href="#ic-lists"/></svg>Liste de courses</span></td><td class="mono">22/07</td><td class="num">84,30 €</td></tr>
+                        <tr><td><b>Pharmacie</b></td><td><span class="chip who-slate"><svg class="icon" style="font-size:12px"><use href="#ic-tasks"/></svg>Tâche</span></td><td class="mono">08/07</td><td class="num">14,20 €</td></tr>
+                      </tbody>
+                      <tfoot><tr><td colspan="3">Total — indicatif, sans comptabilité ni fiscalité</td><td class="num">411,50 €</td></tr></tfoot>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ============ FOOT ============ -->
+  <footer class="foot">
+    <p><span class="brandmark" style="width:26px;height:26px"><svg class="icon" style="font-size:15px"><use href="#ic-home"/></svg></span><b>familyOS</b> — maquettes de travail</p>
+    <p style="margin-top:8px;max-width:56ch;margin-inline:auto">Écrans conceptuels pour explorer les workflows du socle (v0 : agenda, plannings partagés, intervenants) et des modules v1+. Noms, montants et données sont fictifs. Palette « couleur = personne », scope par ressource, historique tracé.</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $=function(s,r){return (r||document).querySelector(s);};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
+
+  function clone(id){var t=document.getElementById(id);return t&&t.content?t.content.cloneNode(true):null;}
+
+  // Inject shells
+  $$('[data-shell="statusbar"]').forEach(function(el){var c=clone('tpl-statusbar');if(c)el.replaceWith(c);});
+  $$('[data-shell="browserbar"]').forEach(function(el){
+    var c=clone('tpl-browserbar'); if(!c)return;
+    var url=el.getAttribute('data-url'); if(url){var u=c.querySelector('[data-url]'); if(u)u.textContent=url;}
+    el.replaceWith(c);
+  });
+  $$('[data-shell="tabbar"]').forEach(function(el){
+    var c=clone('tpl-tabbar'); if(!c)return;
+    var active=el.getAttribute('data-active');
+    if(active){var a=c.querySelector('[data-k="'+active+'"]'); if(a)a.classList.add('on');}
+    el.replaceWith(c);
+  });
+  $$('[data-shell="sidebar"]').forEach(function(el){
+    var c=clone('tpl-sidebar'); if(!c){return;}
+    var active=el.getAttribute('data-active');
+    if(active){var a=c.querySelector('.side-nav[data-k="'+active+'"]'); if(a)a.classList.add('on');}
+    // move classes onto the aside itself, keep it as container
+    el.textContent='';
+    el.appendChild(c);
+  });
+
+  // ---- Fit desktop mockups to their column (scale-to-fit, fully visible) ----
+  var DESK_W=1040;
+  function fitDesktops(){
+    $$('.stage__scroll').forEach(function(fit){
+      var desk=fit.querySelector('.desktop'); if(!desk)return;
+      desk.style.transform='none';
+      var s=Math.min(1, fit.clientWidth/DESK_W);
+      desk.style.transform='scale('+s+')';
+      fit.style.height=(desk.offsetHeight*s)+'px';
+    });
+  }
+  var rt;
+  window.addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fitDesktops,120);});
+
+  // ---- Interactive projection ----
+  var DATA={
+    camille:{
+      who:'Camille', av:'C', avc:'who-teal',
+      titleM:'Mon agenda', titleW:'Agenda de Camille',
+      ctx:'Vue complète du foyer',
+      note:'<b>Camille voit tout ce qui la concerne</b> : le créneau de Marek, sa vie de famille, ses tâches. Le jardin n’est qu’une ligne parmi d’autres.',
+      callout:'Pour Camille, le créneau de Marek se fond dans une journée pleine : déjeuner de famille, RDV pédiatre, tâches déléguées.',
+      slots:[
+        {t:'09:00',c:'sage',b:'Marek — Jardin',m:'Intervenant',x:'09:00–11:00',now:false},
+        {t:'12:30',c:'plum',b:'Déjeuner chez Mamie Odette',m:'Foyer',x:'12:30'},
+        {t:'14:30',c:'gold',b:'RDV pédiatre — Alice',m:'Ma tâche',x:'14:30'},
+        {t:'16:45',c:'slate',b:'Récupérer Jules (foot)',m:'Délégué à Léo',x:'16:45'},
+        {t:'18:00',c:'gold',b:'Courses au drive',m:'Ma tâche',x:'18:00'}
+      ], nowAfter:0
+    },
+    ines:{
+      who:'Inès', av:'I', avc:'who-plum',
+      titleM:'Agenda partagé', titleW:'Ce qu’Inès voit du foyer de Camille',
+      ctx:'1 planning partagé',
+      note:'<b>Inès ne voit qu’un seul créneau</b> : le planning de Marek, que Camille lui a partagé. Rien de la vie privée du foyer — ni le déjeuner, ni les RDV, ni les tâches.',
+      callout:'Même fait, cadre radicalement différent : Inès a une lecture seule sur le jardin, et son agenda à elle reste vide pour le reste de la journée de Camille.',
+      slots:[
+        {t:'09:00',c:'sage',b:'Marek — Jardin (chez Camille)',m:'Partagé · lecture',x:'09:00–11:00'}
+      ], nowAfter:1, emptyHint:'Le reste de la journée de Camille n’existe pas pour Inès.'
+    },
+    marek:{
+      who:'Marek', av:'M', avc:'who-sage',
+      titleM:'Mon planning', titleW:'Espace de Marek — tous foyers confondus',
+      ctx:'Multi-foyers',
+      note:'<b>Marek voit ses propres chantiers</b>, chez Camille et ailleurs. Il ne voit rien de la vie du foyer de Camille — seulement son créneau et les consignes qu’on lui partage.',
+      callout:'Le créneau est co-détenu : Marek le garde dans son espace, avec ses autres clients, même après la fin du rattachement.',
+      slots:[
+        {t:'09:00',c:'sage',b:'Jardin — chez Camille &amp; Léo',m:'Mon créneau',x:'09:00–11:00'},
+        {t:'14:00',c:'clay',b:'Taille de haie — M. Bernard',m:'Autre foyer',x:'14:00–16:00'},
+        {t:'17:00',c:'gold',b:'Tonte — Résidence Les Tilleuls',m:'Autre foyer',x:'17:00–18:30'}
+      ], nowAfter:1
+    }
+  };
+
+  function slotHTML(s){
+    return '<div class="slot who-'+s.c+'"><div class="slot__time">'+s.t+'</div>'+
+      '<div class="slot__card"><div class="slot__t"><b>'+s.b+'</b>'+(s.x?'<span class="mono">'+s.x+'</span>':'')+'</div>'+
+      '<div class="slot__meta"><span class="slot__type">'+s.m+'</span></div></div></div>';
+  }
+  function nowHTML(){return '<div class="nowline"><span class="t">10:14</span><span class="l"></span></div>';}
+  function emptyHTML(txt){return '<div class="callout" style="margin-top:10px;padding:11px 13px"><svg class="icon"><use href="#ic-eye"/></svg><span>'+txt+'</span></div>';}
+
+  function render(view){
+    var d=DATA[view]; if(!d)return;
+    var body='';
+    d.slots.forEach(function(s,i){
+      if(d.nowAfter===i){body+=nowHTML();}
+      body+=slotHTML(s);
+    });
+    if(d.nowAfter>=d.slots.length){body+=nowHTML();}
+    var am=$('#agenda-m'), aw=$('#agenda-w');
+    if(am)am.innerHTML=body;
+    if(aw)aw.innerHTML=body;
+    if(d.emptyHint){ if(am)am.insertAdjacentHTML('beforeend',emptyHTML(d.emptyHint)); }
+
+    var avm=$('#av-m'); if(avm){avm.className='avatar sm '+d.avc; avm.textContent=d.av;}
+    var tm=$('#title-m'); if(tm)tm.innerHTML=d.titleM+'<small>mercredi 22 juillet</small>';
+    var tw=$('#title-w'); if(tw)tw.innerHTML=d.titleW+'<small>mercredi 22 juillet 2026</small>';
+    var wm=$('#who-m'); if(wm)wm.textContent=d.who;
+    var ww=$('#who-w'); if(ww)ww.textContent=d.who;
+    var cw=$('#ctx-w'); if(cw)cw.innerHTML='<svg class="icon" style="font-size:13px"><use href="#ic-eye"/></svg>'+d.ctx;
+    var nn=$('#viewnote span'); if(nn)nn.innerHTML=d.note;
+    var co=$('#callout-w'); if(co)co.innerHTML=d.callout;
+
+    $$('#viewer button').forEach(function(b){b.classList.toggle('on', b.getAttribute('data-view')===view);});
+    fitDesktops();
+  }
+
+  $$('#viewer button').forEach(function(b){
+    b.addEventListener('click',function(){render(b.getAttribute('data-view'));});
+  });
+  render('camille');
+  fitDesktops();
+  window.addEventListener('load',fitDesktops);
+})();
+</script>
